@@ -413,7 +413,6 @@ export function exportRestrictedSql(options: {
   const upstreamTypes = new Map<ColumnName, SqlValueType>();
   const stageByTarget = new Map<ColumnName, number>();
 
-  // Multi-pass resolution respects dependencies even if dependencyOrder ties exist
   const remaining = [...orderedPolicies];
   let progressed = true;
   while (remaining.length > 0 && progressed) {
@@ -502,7 +501,6 @@ export function exportRestrictedSql(options: {
     }
   }
 
-  // Any remaining policies form a dependency cycle
   for (const item of remaining) {
     planByTarget.set(item.policy.targetColumn, {
       policy: item.policy,

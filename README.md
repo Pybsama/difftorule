@@ -6,6 +6,8 @@ Teams export operational tables from ERPs, clean columns by hand in Excel, apply
 
 DiffToRule aligns raw and final spreadsheets by strict business key, searches a bounded deterministic rule space, finds where top rules disagree on unseen rows, asks one targeted question to separate competing policies, and executes future cycles across three governed lanes with an independent permission gate.
 
+![DiffToRule Ambiguity Arena showing Q(x) clarification and BPI-2019 holdout results](./docs/assets/workbench-ambiguity-arena.png)
+
 ## The perfect holdout trap
 
 Passing a training split and a blind holdout split is not proof that a learned rule is safe.

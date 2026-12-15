@@ -9,7 +9,6 @@
   --ink-secondary: #475569;
   --ink-muted: #64748b;
 
-  /* Semantic tokens ONLY for the 3 Lanes & Permission Gate */
   --lane1-fg: #1d4ed8;
   --lane1-bg: #eff6ff;
   --lane1-border: #bfdbfe;
@@ -70,7 +69,6 @@ textarea {
   font-variant-numeric: tabular-nums;
 }
 
-/* Header & Navigation */
 .wb-header {
   position: sticky;
   top: 0;
@@ -145,18 +143,17 @@ textarea {
 
 .wb-tabs {
   display: flex;
+  flex-wrap: wrap;
   align-items: stretch;
   gap: 4px;
-  overflow-x: auto;
-  scrollbar-width: thin;
   margin-bottom: -1px;
 }
 
 .wb-tab {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 9px 14px;
+  gap: 7px;
+  padding: 9px 11px;
   border: 1px solid transparent;
   border-bottom: 2px solid transparent;
   background: transparent;
@@ -195,7 +192,6 @@ textarea {
   text-transform: uppercase;
 }
 
-/* Epistemic Legend Bar */
 .wb-legend-bar {
   background: var(--bg-canvas);
   border-bottom: 1px solid var(--border-hairline);
@@ -271,7 +267,6 @@ textarea {
   color: var(--allow-fg);
 }
 
-/* Main Container */
 .wb-main {
   max-width: 1400px;
   margin: 0 auto;
@@ -332,7 +327,6 @@ textarea {
   font-size: 13px;
 }
 
-/* Section Card */
 .wb-panel {
   background: var(--bg-surface);
   border: 1px solid var(--border-hairline);
@@ -393,7 +387,6 @@ textarea {
   gap: 14px;
 }
 
-/* Summary Strip / Metric Grid */
 .wb-stat-strip {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
@@ -451,7 +444,6 @@ textarea {
   font-variant-numeric: tabular-nums;
 }
 
-/* Semantic Pills */
 .wb-pill {
   display: inline-flex;
   align-items: center;
@@ -508,7 +500,6 @@ textarea {
   border-color: var(--border-hairline);
 }
 
-/* Controls & Buttons */
 .wb-btn {
   display: inline-flex;
   align-items: center;
@@ -570,7 +561,13 @@ textarea {
   color: var(--lane2-fg);
 }
 
-.wb-btn-warn.is-active {
+.wb-btn-warn:hover:not(:disabled) {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.wb-btn-warn.is-active,
+.wb-btn-warn.is-active:hover:not(:disabled) {
   background: var(--lane2-fg);
   border-color: var(--lane2-fg);
   color: #ffffff;
@@ -612,7 +609,6 @@ textarea {
   outline-offset: 1px;
 }
 
-/* Tables */
 .wb-table-wrap {
   width: 100%;
   max-height: 360px;
@@ -669,7 +665,6 @@ textarea {
   color: var(--ink-muted);
 }
 
-/* Callouts & Arena */
 .wb-callout {
   padding: 12px 14px;
   border-radius: var(--radius-md);
@@ -749,7 +744,6 @@ textarea {
   gap: 10px;
 }
 
-/* X-Ray Cards */
 .wb-xray-list {
   display: flex;
   flex-direction: column;
@@ -824,7 +818,6 @@ textarea {
   margin-top: 2px;
 }
 
-/* SQL & Code Block */
 .wb-code-block {
   margin: 0;
   padding: 14px;
@@ -839,7 +832,6 @@ textarea {
   max-height: 320px;
 }
 
-/* Upload Grid */
 .wb-upload-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));

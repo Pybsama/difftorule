@@ -9,7 +9,7 @@ All measurements below were collected by running the Vitest suite and `@difftoru
 Command executed:
 
 ```bash
-pnpm --filter @difftorule/core test
+pnpm test
 ```
 
 Measured test suite summary:
@@ -22,8 +22,9 @@ Measured test suite summary:
 | `packages/core/test/evaluate.test.ts` | End-to-end discovery, freeze, 3-lane execution, holdout on operational packs | `2/2` passed |
 | `packages/core/test/synthesize-ambiguity.test.ts` | Multi-predicate synthesis, `AND` synthesis, mapping abstention, `unknown` escalation | `4/4` passed |
 | `packages/core/test/bpi-holdout-trap.test.ts` | BPI-2019 `678`-predicate scan, Jan 2 flip sensitivity, Mar blind holdout, `Q(x)` fix | `3/3` passed |
+| `packages/cli/test/cli.test.ts` | Real subprocess E2E (`demo`, `discover`, `clarify`, `eval`, `apply`, `export-sql`, `.xlsx` roundtrip, `recipes/*/recipe.json`) | `7/7` passed |
 
-Deterministic core checks pass at `43/43` across `6` test files. Note that `packages/cli` currently contains no test files (`pnpm -r test` exits non-zero at `@difftorule/cli` until CLI tests are added).
+All workspace checks pass at `50/50` tests across `7` test files (`43` in `@difftorule/core` and `7` E2E tests in `@difftorule/cli`).
 
 ## BPI-2019 perfect holdout trap benchmark
 
@@ -91,14 +92,19 @@ To evaluate DiffToRule's deterministic discovery and grounded Lane 2 verificatio
 
 ### Reproduction command
 
-Export an OpenAI-compatible API endpoint, key, and model, build the workspace, and run the live comparison runner once live runner scripts are configured:
+Export an OpenAI-compatible API endpoint, key, and model, build the workspace, and run the frozen recipes with `OpenAICompatibleExtractor`:
 
 ```bash
-export DIFFTORULE_LLM_ENDPOINT="https://api.openai.com/v1"
 export DIFFTORULE_LLM_API_KEY="sk-..."
-export DIFFTORULE_LLM_MODEL="gpt-4o-mini"
 pnpm build
-pnpm cli benchmark --live --arms a,b,c --packs bpi2019,supplier-rescheduling,finance-reconciliation
+node packages/cli/dist/index.js apply \
+  --recipe recipes/supplier-rescheduling/recipe.json \
+  --input packages/fixtures/supplier-rescheduling/mar-raw.csv \
+  --notes packages/fixtures/supplier-rescheduling/mar-notes.csv \
+  --llm-url https://api.openai.com/v1 \
+  --llm-model gpt-4o-mini \
+  --llm-key-env DIFFTORULE_LLM_API_KEY \
+  --report supplier-live-report.json
 ```
 
 ### Results table (`[PENDING LIVE RUN]`)

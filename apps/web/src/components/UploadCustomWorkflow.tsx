@@ -141,7 +141,6 @@ export function UploadCustomWorkflow({
     const firstCol = cols[0];
     const nextKeys = firstCol !== undefined ? [String(firstCol)] : [];
 
-    // Heuristic: pick columns present in after that differ or were added
     const beforeSet = new Set<string>(beforeTable.columns);
     const addedCols = cols.filter((c) => !beforeSet.has(c)).map(String);
     const lastCol = cols[cols.length - 1];

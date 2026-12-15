@@ -1,5 +1,3 @@
-/// <reference lib="webworker" />
-
 import {
   OpenAICompatibleExtractor,
   RecordedEvidenceExtractor,

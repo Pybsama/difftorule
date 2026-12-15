@@ -136,8 +136,6 @@ export function createInitialTargetStates(
   for (const report of discovery.orderedReports) {
     const defaultCand = report.candidates[0] ?? null;
     const isBpiFlag = scenarioId === "bpi2019" && report.targetColumn === "high_volume_flag";
-    // On BPI-2019, pick the top candidate initially so Holdout Trap is immediately demonstrable,
-    // while keeping clarification unanswered until the user resolves Q(x).
     const initialCand = isBpiFlag
       ? (report.candidates.find((c) => c.readableFormula.includes("goods_received >= 1")) ??
         defaultCand)

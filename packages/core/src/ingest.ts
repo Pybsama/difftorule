@@ -122,10 +122,6 @@ export function parseCsvTable(options: {
 
 export function parseNotesCsv(csvText: string): readonly EvidenceNote[] {
   const matrix = parseRawCsvMatrix(csvText);
-  if (matrix.length === 0) {
-    return [];
-  }
-
   const [headerRow, ...dataRows] = matrix;
   if (headerRow === undefined) {
     return [];

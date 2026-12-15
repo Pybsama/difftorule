@@ -84,12 +84,7 @@ export async function evaluateHoldout(options: {
         }
 
         const trace = traceIndex.get(`${pair.key}\u001f${policy.targetColumn}`);
-        const isAutomatic =
-          trace !== undefined &&
-          trace.permission === "ALLOW" &&
-          trace.proposedValue !== null;
-
-        if (isAutomatic && trace !== undefined && trace.proposedValue !== null) {
+        if (trace !== undefined && trace.permission === "ALLOW" && trace.proposedValue !== null) {
           automaticAppliedCount += 1;
           if (trace.lane === "lane1_deterministic") {
             lane1AutoCount += 1;

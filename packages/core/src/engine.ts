@@ -306,7 +306,6 @@ export async function executeNextCycle(options: {
   const sortedPolicies = sortColumnPoliciesTopological(recipe.columnPolicies);
   const targetColumnSet = new Set<ColumnName>(sortedPolicies.map((p) => p.targetColumn));
 
-  // Verify key columns exist
   const rawColSet = new Set<ColumnName>(rawTable.columns);
   for (const k of recipe.keyColumns) {
     if (!rawColSet.has(k)) {
@@ -314,7 +313,6 @@ export async function executeNextCycle(options: {
     }
   }
 
-  // Group notes by business key
   const notesByKey = new Map<BusinessKey, EvidenceNote[]>();
   for (const note of notes) {
     const existing = notesByKey.get(note.businessKey);
@@ -325,7 +323,6 @@ export async function executeNextCycle(options: {
     }
   }
 
-  // Index rows by key to detect duplicate/missing keys
   const quarantined: QuarantinedRowEvent[] = [];
   const rowsByKey = new Map<BusinessKey, TableRow[]>();
   const rowKeyByIndex = new Map<number, BusinessKey | null>();
@@ -403,10 +400,7 @@ export async function executeNextCycle(options: {
     const isDuplicateKey = key !== null && duplicateKeys.has(key);
 
     if (isMissingKey || isDuplicateKey) {
-      const syntheticKey =
-        key ??
-        encodeCompositeKey([`__missing_${row.rowIndex}`]) ??
-        parseBusinessKey(`__missing_${row.rowIndex}`);
+      const syntheticKey = key ?? parseBusinessKey(`__missing_${row.rowIndex}`);
       for (const policy of sortedPolicies) {
         const trace = evaluatePermissionGate({
           cycleId: rawTable.cycleId,
@@ -484,9 +478,11 @@ export async function executeNextCycle(options: {
         unresolvedTargets.has(d),
       );
 
-      const useExtraction =
+      const activeExtraction =
         verifiedExtraction !== undefined &&
-        shouldApplyExtractionToPolicy(policy, verifiedExtraction);
+        shouldApplyExtractionToPolicy(policy, verifiedExtraction)
+          ? verifiedExtraction
+          : undefined;
 
       const deterministicOutcome = evaluateExpr(policy.expr, {
         row,
@@ -502,9 +498,7 @@ export async function executeNextCycle(options: {
         policy,
         upstreamUnresolvedColumns,
         deterministicOutcome,
-        ...(useExtraction && verifiedExtraction !== undefined
-          ? { extractionProposal: verifiedExtraction }
-          : {}),
+        ...(activeExtraction !== undefined ? { extractionProposal: activeExtraction } : {}),
         epistemicTag: rawTable.epistemicTag,
       });
 

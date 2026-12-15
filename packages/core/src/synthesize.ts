@@ -246,9 +246,7 @@ function buildNumericThresholds(
       if (next !== undefined) {
         const mid = (v + next) / 2;
         addThreshold(mid);
-        if (Number.isInteger(mid)) {
-          addThreshold(mid);
-        } else {
+        if (!Number.isInteger(mid)) {
           addThreshold(Math.round(mid));
         }
       }
@@ -440,7 +438,6 @@ export function synthesizeCore(
     });
   };
 
-  // 1. Identity, text normalization, and constant literals
   for (const col of allColumnsToNormalize) {
     registerExpr({ kind: "identity", sourceColumn: col }, "identity");
     registerExpr(
@@ -463,7 +460,6 @@ export function synthesizeCore(
     }
   }
 
-  // 2. Date operations (DATE_DIFF_DAYS & DATE_OFFSET)
   for (const endCol of datePredictors) {
     for (const startCol of datePredictors) {
       if (endCol !== startCol) {
@@ -494,7 +490,6 @@ export function synthesizeCore(
     }
   }
 
-  // 3. Basic numeric ops
   const allTargetsAreNumbers = expectedOutputs.every((v) => parseStrictNumber(v) !== null);
   if (allTargetsAreNumbers && numericPredictors.length > 0) {
     for (const leftCol of numericPredictors) {
@@ -536,7 +531,6 @@ export function synthesizeCore(
     }
   }
 
-  // 4. Categorical mapping & string equality conditionals
   for (const col of discretePredictors) {
     const countsByInput = new Map<string, Map<string, number>>();
     for (let i = 0; i < pairs.length; i += 1) {
@@ -587,7 +581,6 @@ export function synthesizeCore(
         resolvedPredictorRows,
       );
 
-      // Discrete string equality predicates
       for (const col of discretePredictors) {
         const seenVals = new Set<string>();
         for (let i = 0; i < pairs.length; i += 1) {
@@ -633,7 +626,6 @@ export function synthesizeCore(
         }
       }
 
-      // 5. Bounded numeric predicate enumeration
       for (const col of numericPredictors) {
         const colValues: number[] = [];
         const rowNums: (number | null)[] = [];
@@ -694,7 +686,6 @@ export function synthesizeCore(
         }
       }
 
-      // 6. Two-condition AND/OR conjunctions (when single-predicate rules haven't solved perfectly)
       if (bestErrorsSoFar > 0 && atomicShortlistPool.length >= 2) {
         const sortedShortlist = [...atomicShortlistPool]
           .sort((a, b) => a.bestErrors - b.bestErrors)
@@ -725,7 +716,6 @@ export function synthesizeCore(
       }
     }
   } else if (distinctTargets.length >= 3 && distinctTargets.length <= 5) {
-    // 7. Tiered multi-threshold rules (tiered_conditional) for ordered classes (e.g. NONE/WATCH/ESCALATE)
     for (const col of numericPredictors) {
       const colValues: number[] = [];
       for (let i = 0; i < pairs.length; i += 1) {
@@ -792,7 +782,6 @@ export function synthesizeCore(
     }
   }
 
-  // Sort deterministically by (trainErrors asc, complexity asc, readableFormula asc)
   evaluatedRules.sort((a, b) => {
     if (a.trainErrors !== b.trainErrors) return a.trainErrors - b.trainErrors;
     if (a.complexity !== b.complexity) return a.complexity - b.complexity;
@@ -805,7 +794,7 @@ export function synthesizeCore(
 
   const nearOptimalRules = evaluatedRules.filter((r) => r.trainErrors <= nearOptimalCutoff);
 
-  // Retain all equivalence-group representatives + best-error rules, up to safe cap of 50 top candidates
+  const MAX_RETAINED_CANDIDATES = 50;
   const retainedMap = new Map<string, (typeof nearOptimalRules)[number]>();
   const seenSignatures = new Set<string>();
 
@@ -825,7 +814,7 @@ export function synthesizeCore(
   }
 
   for (const r of nearOptimalRules) {
-    if (retainedMap.size >= 50) break;
+    if (retainedMap.size >= MAX_RETAINED_CANDIDATES) break;
     if (!retainedMap.has(r.readableFormula)) {
       retainedMap.set(r.readableFormula, r);
     }

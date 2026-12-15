@@ -148,7 +148,6 @@ export function verifyExtractionProposal(options: {
     };
   }
 
-  // Check multi-note contradictions (e.g. supplier confirmation vs planner waiver/hold)
   if (keyNotes.length > 1) {
     const otherConflicting = keyNotes.filter(
       (n) =>
@@ -173,7 +172,6 @@ export function verifyExtractionProposal(options: {
     }
   }
 
-  // Check quantity conservation if extracted quantities and expected total exist
   const expectedFromRow =
     options.row !== undefined && options.expectedTotalColumn !== undefined
       ? parseStrictNumber(options.row.cells[options.expectedTotalColumn])
@@ -183,8 +181,7 @@ export function verifyExtractionProposal(options: {
   if (
     validated.extractedQuantities !== undefined &&
     validated.extractedQuantities.length > 0 &&
-    expectedTotal !== null &&
-    expectedTotal !== undefined
+    expectedTotal !== null
   ) {
     const sum = validated.extractedQuantities.reduce((acc, q) => acc + q, 0);
     if (Math.abs(sum - expectedTotal) > 1e-6) {

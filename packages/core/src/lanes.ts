@@ -248,7 +248,6 @@ export function evaluatePermissionGate(input: PermissionGateInput): CellDecision
     };
   }
 
-  // Exact (cycleId, key) dated exception matching — never leaks across cycles or keys
   const exactException = policy.datedExceptions.find(
     (ex) =>
       ex.cycleId === cycleId &&
@@ -339,7 +338,6 @@ export function evaluatePermissionGate(input: PermissionGateInput): CellDecision
       };
     }
 
-    // Model proposals NEVER self-promote into ALLOW without humanApprovedAutoApply + verified evidence
     const permission = policy.humanApprovedAutoApply ? "ALLOW" : "REVIEW";
     return {
       key,

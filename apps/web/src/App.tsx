@@ -53,10 +53,7 @@ function pickDefaultArenaTarget(discovery: DiscoveryPipelineResult): ColumnName 
 
 export function App() {
   const clientRef = useRef<EngineWorkerClient | null>(null);
-  if (clientRef.current === null) {
-    clientRef.current = new EngineWorkerClient();
-  }
-
+  const [workerClient, setWorkerClient] = useState<EngineWorkerClient | null>(null);
   const generationRef = useRef<number>(0);
 
   const [activeTab, setActiveTab] = useState<ScenarioTabId>("bpi2019");
@@ -65,14 +62,8 @@ export function App() {
   const [workerBusy, setWorkerBusy] = useState<boolean>(true);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [liveConfig, setLiveConfig] = useState<LiveLlmSettings>(createEmptyLiveConfig);
-
-  useEffect(() => {
-    const client = clientRef.current;
-    return () => {
-      client?.dispose();
-      clientRef.current = null;
-    };
-  }, []);
+  const liveConfigRef = useRef<LiveLlmSettings>(liveConfig);
+  liveConfigRef.current = liveConfig;
 
   const recomputeExecutionAndOutputs = useCallback(
     async (options: {
@@ -265,7 +256,7 @@ export function App() {
           simulateJan2Flip: flipJan2,
           extractorMode: bundle.nextCycleNotes.length > 0 ? "recorded" : "none",
           spuriousComparisonReport,
-          liveCfg: liveConfig,
+          liveCfg: liveConfigRef.current,
         });
       } catch (err: unknown) {
         if (gen !== generationRef.current) return;
@@ -273,14 +264,23 @@ export function App() {
         setWorkerBusy(false);
       }
     },
-    [liveConfig, recomputeExecutionAndOutputs],
+    [recomputeExecutionAndOutputs],
   );
 
   useEffect(() => {
+    const client = new EngineWorkerClient();
+    clientRef.current = client;
+    setWorkerClient(client);
     void loadBuiltinScenario("bpi2019", false);
-    // Load initial BPI-2019 scenario once on mount
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+    return () => {
+      generationRef.current += 1;
+      client.dispose();
+      if (clientRef.current === client) {
+        clientRef.current = null;
+      }
+      setWorkerClient((prev) => (prev === client ? null : prev));
+    };
+  }, [loadBuiltinScenario]);
 
   const handleSelectTab = (tab: ScenarioTabId): void => {
     setActiveTab(tab);
@@ -583,9 +583,9 @@ export function App() {
       />
 
       <main className="wb-main">
-        {activeTab === "custom" && (
+        {activeTab === "custom" && workerClient !== null && (
           <UploadCustomWorkflow
-            client={clientRef.current}
+            client={workerClient}
             onRunDiscovery={handleCustomRunDiscovery}
             busy={workerBusy}
           />

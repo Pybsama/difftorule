@@ -282,7 +282,6 @@ export function generateDistinguishingQuestion(options: {
     }
   };
 
-  // 1. Real historical rows
   const effectiveRows = pairs.map((pair, idx) =>
     buildEffectiveRowCells(pair, idx, resolvedPredictorRows),
   );
@@ -299,14 +298,12 @@ export function generateDistinguishingQuestion(options: {
     });
   }
 
-  // 2. Minimal counterfactual threshold-adjacent perturbations
   const { numericThresholds, stringLiterals } = extractCandidateThresholds(primaryPool);
 
   for (const [col, thresholds] of numericThresholds.entries()) {
     const colIdx = predictorColumns.indexOf(col);
     const changedColIndex = colIdx >= 0 ? colIdx : Number.MAX_SAFE_INTEGER;
     for (const threshold of thresholds) {
-      // Pick up to 4 anchor rows closest to this threshold + minimum row
       const rankedAnchors = effectiveRows
         .map((row, idx) => {
           const val = parseStrictNumber(row[col]);
