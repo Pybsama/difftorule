@@ -18,7 +18,7 @@ import type {
   SqlExportResult,
   TableData,
   TrainCycleInput,
-} from "@difftorule/core";
+} from "difftorule-core";
 
 export type ExtractorMode = "recorded" | "live_llm" | "none";
 

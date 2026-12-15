@@ -1,4 +1,4 @@
-import { exportRestrictedSql } from "@difftorule/core";
+import { exportRestrictedSql } from "difftorule-core";
 import { formatSqlExportSummary } from "../format.js";
 import { loadFrozenRecipeFile, writeTextFile } from "../io.js";
 import { parseExportSqlOptions } from "../validate.js";

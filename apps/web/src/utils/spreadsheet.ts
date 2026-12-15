@@ -1,4 +1,4 @@
-import type { ColumnName, FrozenRecipe, TableRow } from "@difftorule/core";
+import type { ColumnName, FrozenRecipe, TableRow } from "difftorule-core";
 import readXlsxFile, { type CellValue, type Sheet } from "read-excel-file/browser";
 import writeXlsxFile, { type Row } from "write-excel-file/browser";
 

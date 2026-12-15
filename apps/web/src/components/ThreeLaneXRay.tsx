@@ -7,7 +7,7 @@ import type {
   EvidenceNote,
   FrozenRecipe,
   NextCycleExecutionResult,
-} from "@difftorule/core";
+} from "difftorule-core";
 import {
   formatLaneLabel,
   formatUsd,

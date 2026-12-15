@@ -6,7 +6,7 @@ import {
   type EvidenceExtractor,
   type ExprIR,
   type FrozenRecipe,
-} from "@difftorule/core";
+} from "difftorule-core";
 
 export type ExtractorMode = "live_llm" | "recorded" | "none";
 

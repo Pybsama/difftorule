@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { FIXTURE_PACKS } from "@difftorule/fixtures";
+import { FIXTURE_PACKS } from "difftorule-fixtures";
 import {
   OpenAICompatibleExtractor,
   RecordedEvidenceExtractor,

@@ -21,8 +21,8 @@ import {
   type TableData,
   type TargetSynthesisReport,
   type TrainCycleInput,
-} from "@difftorule/core";
-import { FIXTURE_PACKS, type FixturePackId } from "@difftorule/fixtures";
+} from "difftorule-core";
+import { FIXTURE_PACKS, type FixturePackId } from "difftorule-fixtures";
 import type { ExtractorMode, LiveLlmSettings, ParsedScenarioBundle } from "../worker/protocol";
 
 export type ScenarioTabId = FixturePackId | "custom";

@@ -32,9 +32,9 @@ jobs:
 
       - name: Build workspace packages
         run: |
-          pnpm --filter @difftorule/fixtures build
-          pnpm --filter @difftorule/core build
-          pnpm --filter @difftorule/web exec vite build --base=/difftorule/
+          pnpm --filter difftorule-fixtures build
+          pnpm --filter difftorule-core build
+          pnpm --filter difftorule-web exec vite build --base=/difftorule/
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3

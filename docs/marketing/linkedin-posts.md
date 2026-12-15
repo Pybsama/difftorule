@@ -61,6 +61,6 @@ Bu problemi incelemek icin acik kaynakli **DiffToRule** projesini gelistirdim. D
 
 BPI Challenge 2019 veri setindeki (`365` gunluk kayit) olculen testte, egitim ve Mart kor testini `31/31` hatasiz gecen yanlis bir kural Nisan-Aralik arasinda `14` hata uretti. DiffToRule'un karsi-olgu (`Q(x)`) sorusu bu belirsizligi uretim oncesinde yakalayip hatayi `0`'a indirdi.
 
-`@difftorule/core` cekirdek paketinde `43/43` birim ve entegrasyon testi cevirimdisi olarak gecmektedir. Incelemek ve geri bildirim paylasmak isteyenler icin depo baglantisi burada, [link to repo].
+`difftorule-core` cekirdek paketinde `43/43` birim ve entegrasyon testi cevirimdisi olarak gecmektedir. Incelemek ve geri bildirim paylasmak isteyenler icin depo baglantisi burada, [link to repo].
 
 #VeriMuhendisligi #YapayZeka #AcikKaynak #SupplyChain #TypeScript

@@ -6,7 +6,7 @@ Contributions are welcome for anonymized operational fixtures, SQL dialect adapt
 
 - `packages/core`: Key alignment, IR evaluator, candidate synthesis, equivalence-group & `Q(x)` ambiguity resolver, 3-lane permission gate, holdout evaluator, and restricted SQL exporter.
 - `packages/fixtures`: Embedded sanitized CSV packs (`bpi2019`, `supplier-rescheduling`, `finance-reconciliation`).
-- `packages/cli`: `@difftorule/cli` binary (`difftorule`) supporting CSV and `.xlsx` I/O.
+- `packages/cli`: `difftorule` binary (`difftorule`) supporting CSV and `.xlsx` I/O.
 - `recipes`: Frozen `recipe.json` manifests validated against `FrozenRecipeSchema`.
 - `skills/difftorule`: Agent skill instructions for Claude Code, Codex, and Cursor.
 
@@ -15,10 +15,10 @@ Contributions are welcome for anonymized operational fixtures, SQL dialect adapt
 Run typecheck, build, and tests across workspaces:
 
 ```bash
-pnpm --filter @difftorule/core test
-pnpm --filter @difftorule/cli build
-pnpm --filter @difftorule/cli typecheck
-pnpm --filter @difftorule/cli test
+pnpm --filter difftorule-core test
+pnpm --filter difftorule build
+pnpm --filter difftorule typecheck
+pnpm --filter difftorule test
 ```
 
 Keep TypeScript strict:

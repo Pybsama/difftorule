@@ -1,5 +1,5 @@
 {
-  "name": "@difftorule/web",
+  "name": "difftorule-web",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -10,8 +10,8 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@difftorule/core": "workspace:*",
-    "@difftorule/fixtures": "workspace:*",
+    "difftorule-core": "workspace:*",
+    "difftorule-fixtures": "workspace:*",
     "lucide-react": "^1.92.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",

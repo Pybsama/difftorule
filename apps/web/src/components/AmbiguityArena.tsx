@@ -4,7 +4,7 @@ import type {
   DistinguishingQuestion,
   HoldoutMetricsReport,
   TargetSynthesisReport,
-} from "@difftorule/core";
+} from "difftorule-core";
 import {
   resolveActiveCandidate,
   type ScenarioTabId,

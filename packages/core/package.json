@@ -1,7 +1,36 @@
 {
-  "name": "@difftorule/core",
+  "name": "difftorule-core",
   "version": "0.1.0",
-  "private": true,
+  "description": "Pure TypeScript rule synthesis, Q(x) ambiguity resolution, 3-lane workflow execution, deterministic verifier, and restricted SQL export engine for DiffToRule.",
+  "license": "MIT",
+  "author": "Muhammet Mustafa Cor",
+  "homepage": "https://codercor.github.io/difftorule/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/codercor/difftorule.git",
+    "directory": "packages/core"
+  },
+  "keywords": [
+    "difftorule",
+    "spreadsheet",
+    "rule-synthesis",
+    "erp",
+    "governance",
+    "sql",
+    "ai-agents",
+    "decision-mining"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -21,7 +50,7 @@
     "zod": "^3.24.2"
   },
   "devDependencies": {
-    "@difftorule/fixtures": "workspace:*",
+    "difftorule-fixtures": "workspace:*",
     "@types/papaparse": "^5.3.15",
     "typescript": "^5.8.2",
     "vitest": "^3.0.9"

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { FIXTURE_PACKS } from "@difftorule/fixtures";
+import { FIXTURE_PACKS } from "difftorule-fixtures";
 import { alignTables } from "../src/align.js";
 import { diffAlignedPairs } from "../src/diff.js";
 import {

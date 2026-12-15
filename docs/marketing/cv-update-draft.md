@@ -33,7 +33,7 @@ Suggested `ProjectEntry` fields matching `build_detailed_data()`:
 
 Draft bullets (`BulletItem` tuple):
 
-1. > Engineered a TypeScript monorepo (`@difftorule/core`) aligning before-and-after ERP spreadsheets by strict **URL-encoded composite keys**, quarantining duplicate keys without positional fallback, and compiling deterministic rules into **ANSI/Postgres CTE SQL** verified row-for-row against `node:sqlite`.
+1. > Engineered a TypeScript monorepo (`difftorule-core`) aligning before-and-after ERP spreadsheets by strict **URL-encoded composite keys**, quarantining duplicate keys without positional fallback, and compiling deterministic rules into **ANSI/Postgres CTE SQL** verified row-for-row against `node:sqlite`.
 2. > Designed a bounded rule synthesizer and counterfactual **Q(x)** ambiguity resolver; across **365** BPI Challenge 2019 daily counts (`678` predicates scanned), caught a spurious rule that passed **59/59** train and **31/31** March holdout rows before committing **14** Apr to Dec errors, reducing follow-up errors to **0** at **0** LLM tokens.
 3. > Implemented an independent **ALLOW, REVIEW, and BLOCK** permission gate over a topological column DAG with deterministic **verbatim-quote**, **conflict**, and **quantity-conservation** checks for unstructured notes, verified by **50/50** core unit and CLI end-to-end tests.
 

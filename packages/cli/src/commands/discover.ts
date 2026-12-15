@@ -4,7 +4,7 @@ import {
   buildPolicyFromCandidate,
   runDiscoveryPipeline,
   type ApprovedColumnPolicy,
-} from "@difftorule/core";
+} from "difftorule-core";
 import { formatTargetDiscoverySummary } from "../format.js";
 import {
   deriveCycleIdFromPath,

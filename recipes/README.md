@@ -44,4 +44,4 @@ Starter frozen recipes validated against `FrozenRecipeSchema` (`kind: "frozen_re
    ```bash
    difftorule export-sql --recipe recipes/my-pack/recipe.json --table raw_input
    ```
-6. **Validate and open a PR.** Ensure `parseFrozenRecipe` passes (`pnpm --filter @difftorule/cli test` validates every `recipes/*/recipe.json` automatically) and document the source domain and epistemic label (`observed` or `illustrative`) in your PR description.
+6. **Validate and open a PR.** Ensure `parseFrozenRecipe` passes (`pnpm --filter difftorule test` validates every `recipes/*/recipe.json` automatically) and document the source domain and epistemic label (`observed` or `illustrative`) in your PR description.

@@ -1,5 +1,5 @@
 {
-  "name": "difftorule",
+  "name": "difftorule-workspace",
   "version": "0.1.0",
   "private": true,
   "description": "Learn recurring business decisions from historical spreadsheet diffs, resolve rule ambiguity with surgical questions, and run next-cycle workflows with deterministic code, grounded AI, and human governance.",
@@ -12,7 +12,7 @@
     "typecheck": "pnpm -r typecheck",
     "test": "pnpm -r test",
     "build": "pnpm -r build",
-    "dev": "pnpm --filter @difftorule/web dev",
-    "cli": "pnpm --filter @difftorule/cli exec difftorule"
+    "dev": "pnpm --filter difftorule-web dev",
+    "cli": "pnpm --filter difftorule exec difftorule"
   }
 }

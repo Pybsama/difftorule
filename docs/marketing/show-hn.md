@@ -36,4 +36,4 @@ DiffToRule handles this in three steps:
 
 DiffToRule is not a general ML library. It caps tables at `10,000` rows and `50` columns, and SQL export explicitly refuses any rule that relies on `abstain` or unstructured evidence. Also note that while BPI-2019 daily counts are observed data under CC BY 4.0, the `high_volume_flag` policy and the two operational fixture packs (`supplier-rescheduling` and `finance-reconciliation`) are illustrative scenarios, and live 3-arm LLM benchmark runs are still marked `[PENDING LIVE RUN]` until executed with API keys.
 
-All 43 unit and integration tests in `@difftorule/core` run locally offline, and the React workbench runs in the browser with no backend. I would love feedback on the `Q(x)` tie-breaking criteria and the SQL export boundary.
+All 43 unit and integration tests in `difftorule-core` run locally offline, the CLI runs via `npx difftorule demo bpi2019`, and the React workbench runs in the browser at `https://codercor.github.io/difftorule/` with no backend. I would love feedback on the `Q(x)` tie-breaking criteria and the SQL export boundary.

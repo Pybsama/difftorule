@@ -4,7 +4,7 @@ This report separates directly measured deterministic engine benchmarks from liv
 
 ## Deterministic core verification
 
-All measurements below were collected by running the Vitest suite and `@difftorule/core` pipeline against the workspace packages at `packages/core` and `packages/fixtures`.
+All measurements below were collected by running the Vitest suite and `difftorule-core` pipeline against the workspace packages at `packages/core` and `packages/fixtures`.
 
 Command executed:
 
@@ -24,11 +24,11 @@ Measured test suite summary:
 | `packages/core/test/bpi-holdout-trap.test.ts` | BPI-2019 `678`-predicate scan, Jan 2 flip sensitivity, Mar blind holdout, `Q(x)` fix | `3/3` passed |
 | `packages/cli/test/cli.test.ts` | Real subprocess E2E (`demo`, `discover`, `clarify`, `eval`, `apply`, `export-sql`, `.xlsx` roundtrip, `recipes/*/recipe.json`) | `7/7` passed |
 
-All workspace checks pass at `50/50` tests across `7` test files (`43` in `@difftorule/core` and `7` E2E tests in `@difftorule/cli`).
+All workspace checks pass at `50/50` tests across `7` test files (`43` in `difftorule-core` and `7` E2E tests in `difftorule`).
 
 ## BPI-2019 perfect holdout trap benchmark
 
-- **Data source.** `packages/fixtures/bpi2019-daily/` (`365` daily rows across `2018-01-01` to `2018-12-31`). Daily operational counts are **observed** data from BPI Challenge 2019 (CC BY 4.0). The target `high_volume_flag` (`po_lines_created >= 10`) is an **illustrative** policy. All counts and error rates below are **measured** outputs of `@difftorule/core`.
+- **Data source.** `packages/fixtures/bpi2019-daily/` (`365` daily rows across `2018-01-01` to `2018-12-31`). Daily operational counts are **observed** data from BPI Challenge 2019 (CC BY 4.0). The target `high_volume_flag` (`po_lines_created >= 10`) is an **illustrative** policy. All counts and error rates below are **measured** outputs of `difftorule-core`.
 
 | Evaluation metric | Spurious rule (`goods_received >= 1`) | Clarified rule (`po_lines_created >= 10`) |
 | --- | --- | --- |

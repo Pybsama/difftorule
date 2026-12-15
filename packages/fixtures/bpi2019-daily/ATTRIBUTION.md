@@ -6,4 +6,4 @@
 - **Epistemic Boundary:**
   - **Observed:** `date`, `po_lines_created`, `goods_received`, `invoices_received`, `invoices_cleared` daily counts.
   - **Illustrative:** The target label policy (`high_volume_flag` = `po_lines_created >= 10`) used in the Perfect Holdout Trap demonstration is an illustrative policy authored for this experiment, not a historical BPI human annotation.
-  - **Measured:** All candidate counts (`678`), surviving rules, blind holdout errors (`14`), and flip-sensitivity outputs are measured directly by running the `@difftorule/core` engine on this dataset.
+  - **Measured:** All candidate counts (`678`), surviving rules, blind holdout errors (`14`), and flip-sensitivity outputs are measured directly by running the `difftorule-core` engine on this dataset.

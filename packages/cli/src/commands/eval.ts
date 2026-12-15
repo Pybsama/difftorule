@@ -1,4 +1,4 @@
-import { evaluateHoldout, parseCycleId } from "@difftorule/core";
+import { evaluateHoldout, parseCycleId } from "difftorule-core";
 import { formatHoldoutReport } from "../format.js";
 import {
   deriveCycleIdFromPath,

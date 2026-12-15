@@ -4,7 +4,7 @@ import type {
   ColumnName,
   QuarantinedRowEvent,
   RowDiff,
-} from "@difftorule/core";
+} from "difftorule-core";
 
 interface DiffAlignmentPanelProps {
   readonly keyColumns: readonly ColumnName[];

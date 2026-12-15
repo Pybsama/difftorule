@@ -12,7 +12,7 @@ import {
   runDiscoveryPipeline,
   tableFromRows,
   type EvidenceExtractor,
-} from "@difftorule/core";
+} from "difftorule-core";
 import {
   isEngineRequestMessage,
   type EngineRequestMessage,

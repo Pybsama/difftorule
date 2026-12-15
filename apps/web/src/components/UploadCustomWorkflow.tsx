@@ -1,5 +1,5 @@
 import { useMemo, useState, type DragEvent } from "react";
-import { INPUT_LIMITS, type EvidenceNote, type TableData } from "@difftorule/core";
+import { INPUT_LIMITS, type EvidenceNote, type TableData } from "difftorule-core";
 import {
   readUploadedSpreadsheet,
   type ParsedXlsxSheet,

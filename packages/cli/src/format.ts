@@ -3,7 +3,7 @@ import type {
   NextCycleExecutionResult,
   SqlExportResult,
   TargetSynthesisReport,
-} from "@difftorule/core";
+} from "difftorule-core";
 
 export function formatAsciiTable(
   headers: readonly string[],

@@ -10,7 +10,7 @@ I open-sourced **DiffToRule** to stop spreadsheet automation workflows from ship
 
 ## Post 2 (The 3 indistinguishable rules + 1-row flip)
 
-On Jan to Feb BPI-2019 daily counts (`59` rows) with illustrative label `po_lines_created >= 10`, `@difftorule/core` scanned `678` predicates.
+On Jan to Feb BPI-2019 daily counts (`59` rows) with illustrative label `po_lines_created >= 10`, `difftorule-core` scanned `678` predicates.
 
 `3` rules fit `59/59` with zero errors (`po_lines_created >= 10`, `>= 11`, and `goods_received >= 1`).
 
@@ -48,8 +48,8 @@ After clarification, every next-cycle cell runs through 3 governed lanes and an 
 
 ## Post 6 (Test status + repo CTA)
 
-`@difftorule/core` passes `43/43` offline unit and integration tests across `6` suites, including ANSI vs `node:sqlite` SQL parity and mocked/recorded LLM verification checks.
+`difftorule-core` passes `43/43` offline unit and integration tests across `6` suites, including ANSI vs `node:sqlite` SQL parity and mocked/recorded LLM verification checks.
 
-Run the workbench locally (`pnpm dev`) or inspect the engine source. Live 3-arm LLM benchmark runs are documented with `[PENDING LIVE RUN]` markers in `docs/benchmark-report.md`.
+Run the CLI instantly (`npx difftorule demo bpi2019`), open the live workbench at `https://codercor.github.io/difftorule/`, or run locally (`pnpm dev`). Live 3-arm LLM benchmark runs are documented with `[PENDING LIVE RUN]` markers in `docs/benchmark-report.md`.
 
 Read the code and benchmark report at [link to repo].

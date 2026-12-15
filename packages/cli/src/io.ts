@@ -16,7 +16,7 @@ import {
   type FrozenRecipe,
   type TableData,
   type TableRow,
-} from "@difftorule/core";
+} from "difftorule-core";
 
 export function formatExcelCell(value: CellValue | null | undefined): string {
   if (value === null || value === undefined) {

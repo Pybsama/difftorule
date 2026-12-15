@@ -1,4 +1,4 @@
-import { executeNextCycle } from "@difftorule/core";
+import { executeNextCycle } from "difftorule-core";
 import { formatNextCycleSummary } from "../format.js";
 import {
   deriveCycleIdFromPath,

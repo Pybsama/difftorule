@@ -14,7 +14,7 @@ I built **DiffToRule**, a TypeScript monorepo that extracts recurring rules out 
 
 Most table diff tools break on two mundane edge cases:
 
-1. **Silent numeric coercion.** Parsing `00001001` as `1001` or `1000.00` as `1000` destroys ERP keys and formatting diffs. `@difftorule/core` uses `papaparse` with `dynamicTyping: false`, URL-encodes multi-column composite keys before joining with `|`, and quarantines duplicate keys (`duplicate_key`) instead of falling back to row position.
+1. **Silent numeric coercion.** Parsing `00001001` as `1001` or `1000.00` as `1000` destroys ERP keys and formatting diffs. `difftorule-core` uses `papaparse` with `dynamicTyping: false`, URL-encodes multi-column composite keys before joining with `|`, and quarantines duplicate keys (`duplicate_key`) instead of falling back to row position.
 2. **The perfect holdout trap.** On `365` daily rows from BPI Challenge 2019 (CC BY 4.0) with an illustrative target policy `po_lines_created >= 10`, our bounded synthesizer scanned `678` predicates over Jan to Feb (`59` rows) and found `3` different `0`-error rules. One spurious rule (`goods_received >= 1`) passed the `31`-row March blind holdout `31/31`, then produced `14` errors across Apr to Dec (`275` rows). Flipping one label (`2018-01-02`) expanded perfect rules from `3` to `9`.
 
 DiffToRule detects multiple equivalence groups, scores counterfactual probes with `Q(x) = (N^2 - sum(|B_v|^2)) / 2`, and asks one edge-case question (`po_lines_created=10, goods_received=0`). Answering it isolates `po_lines_created >= 10` and eliminates all `14` Apr to Dec errors at `0` LLM tokens.
@@ -53,4 +53,4 @@ I open-sourced **DiffToRule** to separate what belongs in deterministic code fro
 
 In `packages/core`, all `43/43` unit and integration tests pass offline using `RecordedEvidenceExtractor` and mocked `fetch` tests for `OpenAICompatibleExtractor`. Live 3-arm benchmarks comparing single-shot LLM prompting against DiffToRule are documented in `docs/benchmark-report.md` as `[PENDING LIVE RUN]`.
 
-Read the repository and benchmark report at [link to repo].
+Read the repository, run `npx difftorule demo bpi2019`, or open the live workbench (`https://codercor.github.io/difftorule/`) at [link to repo].

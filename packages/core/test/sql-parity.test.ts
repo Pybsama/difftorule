@@ -1,6 +1,6 @@
 import { DatabaseSync } from "node:sqlite";
 import { describe, expect, it } from "vitest";
-import { FIXTURE_PACKS } from "@difftorule/fixtures";
+import { FIXTURE_PACKS } from "difftorule-fixtures";
 import { parseCsvTable } from "../src/ingest.js";
 import { evaluateExpr } from "../src/ir.js";
 import { exportRestrictedSql } from "../src/sql-export.js";

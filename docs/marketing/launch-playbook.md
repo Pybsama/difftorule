@@ -43,7 +43,7 @@ Use the following text if generating a 1280x640 Open Graph card:
 
 ## Static deployment for apps/web/dist
 
-`apps/web` compiles into static assets with zero backend dependency because `@difftorule/core` runs in browser memory. Build the workspace first:
+`apps/web` compiles into static assets with zero backend dependency because `difftorule-core` runs in browser memory. It is also published on npm (`npx difftorule demo bpi2019`). Build the workspace first:
 
 ```bash
 pnpm install

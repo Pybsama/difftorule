@@ -13,8 +13,8 @@ import {
   parseCsvTable,
   parseCycleId,
   parseFrozenRecipe,
-} from "@difftorule/core";
-import { FIXTURE_PACKS } from "@difftorule/fixtures";
+} from "difftorule-core";
+import { FIXTURE_PACKS } from "difftorule-fixtures";
 
 const execFileAsync = promisify(execFile);
 
@@ -105,7 +105,7 @@ async function writeCsvAsXlsx(options: {
   ).toFile(options.filePath);
 }
 
-describe("@difftorule/cli E2E", () => {
+describe("difftorule E2E", () => {
   let tmpDir = "";
 
   beforeAll(async () => {

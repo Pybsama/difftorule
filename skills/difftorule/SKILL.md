@@ -7,6 +7,8 @@ description: Discover recurring operational rules from before/after CSV or XLSX 
 
 Use `difftorule` whenever a user has paired before/after spreadsheets (`.csv` or `.xlsx`) and wants to turn recurring manual edits into a verified, auditable rule recipe or SQL model.
 
+Run via `npx difftorule ...` or install globally with `npm install -g difftorule`.
+
 ## Core Rules
 
 1. Never guess a single rule silently when multiple equivalence groups fit the training diff. Inspect `equivalenceGroups` and `flipSensitivities` first.

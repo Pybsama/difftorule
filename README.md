@@ -2,7 +2,7 @@
 
 DiffToRule turns historical before-and-after spreadsheet edits into governed workflows.
 
-Live browser workbench: [https://codercor.github.io/difftorule/](https://codercor.github.io/difftorule/) (runs `@difftorule/core` locally inside a browser Web Worker with zero login or server upload).
+Live browser workbench: [https://codercor.github.io/difftorule/](https://codercor.github.io/difftorule/) (runs `difftorule-core` locally inside a browser Web Worker with zero login or server upload).
 
 Teams export operational tables from ERPs, clean columns by hand in Excel, apply recurring thresholds, read supplier emails or controller notes for exceptions, and upload the finished sheet back into production. Most automation projects fail because historical edits look straightforward while hiding ambiguous thresholds, single-row fragility, duplicate keys, and unstructured exceptions.
 
@@ -16,7 +16,7 @@ Passing a training split and a blind holdout split is not proof that a learned r
 
 The `bpi2019` fixture pack uses 365 daily operational rows (`date`, `po_lines_created`, `goods_received`, `invoices_received`, `invoices_cleared`) from BPI Challenge 2019 under CC BY 4.0, paired with an illustrative target policy `high_volume_flag` defined as `po_lines_created >= 10`.
 
-Running `@difftorule/core` on the Jan to Feb training window (`59` rows) produces three distinct equivalence groups that all achieve `0` training errors out of `678` scanned predicates:
+Running `difftorule-core` on the Jan to Feb training window (`59` rows) produces three distinct equivalence groups that all achieve `0` training errors out of `678` scanned predicates:
 
 | Metric or stage | Measured result | Notes |
 | --- | --- | --- |
@@ -53,40 +53,41 @@ AI proposals in `lane2_ai_grounded` never self-promote to `ALLOW`. The determini
 
 ## 60-second quickstart
 
-Requires Node.js `>=20.0.0` and `pnpm@10.26.2`.
+Requires Node.js `>=20.0.0`.
 
-1. Install dependencies and verify the core engine:
+1. Run the CLI demo straight from npm with zero setup:
+
+```bash
+npx difftorule demo bpi2019
+```
+
+2. Or install the CLI / core engine into your workflow or project:
+
+```bash
+npm install -g difftorule
+npm install difftorule-core
+```
+
+3. For local monorepo development and the Vite browser workbench (`pnpm@10.26.2`):
 
 ```bash
 pnpm install
-pnpm --filter @difftorule/core test
-```
-
-2. Launch the browser workbench to inspect the BPI-2019 holdout trap, upload CSV or Excel files, answer `Q(x)` clarifications, and export results:
-
-```bash
+pnpm --filter difftorule-core test
 pnpm dev
 ```
 
-3. Run the CLI demo directly on the BPI-2019 dataset or the operational packs:
-
-```bash
-pnpm build
-pnpm cli demo bpi2019
-```
-
-For coding agents in Claude Code, Codex, or Cursor, load [SKILL.md](file:///Users/codercor/.gemini/antigravity/scratch/difftorule/skills/difftorule/SKILL.md) to run DiffToRule workflows from natural language.
+For coding agents in Claude Code, Codex, or Cursor, load [SKILL.md](./skills/difftorule/SKILL.md) to run DiffToRule workflows from natural language.
 
 ## Architecture overview
 
 The repository is structured as a TypeScript monorepo with strict boundary separation between pure computation, fixture data, CLI automation, and browser UI:
 
-- [packages/core](file:///Users/codercor/.gemini/antigravity/scratch/difftorule/packages/core/src/index.ts) holds CSV ingestion, strict key alignment, typed IR evaluation, bounded synthesis, `Q(x)` ambiguity scoring, 3-lane DAG execution, deterministic evidence verification, blind holdout evaluation, and restricted SQL export.
-- [packages/fixtures](file:///Users/codercor/.gemini/antigravity/scratch/difftorule/packages/fixtures/src/index.ts) embeds the `bpi2019`, `supplier-rescheduling`, and `finance-reconciliation` CSV packs for offline tests and demos.
-- `packages/cli` provides the `difftorule` terminal runner for discovery, clarification, next-cycle execution, and SQL generation.
-- `apps/web` provides a local-first React workbench that executes `@difftorule/core` directly in the browser.
+- [packages/core](./packages/core/src/index.ts) (`difftorule-core` on npm) holds CSV ingestion, strict key alignment, typed IR evaluation, bounded synthesis, `Q(x)` ambiguity scoring, 3-lane DAG execution, deterministic evidence verification, blind holdout evaluation, and restricted SQL export.
+- [packages/fixtures](./packages/fixtures/src/index.ts) (`difftorule-fixtures` on npm) embeds the `bpi2019`, `supplier-rescheduling`, and `finance-reconciliation` CSV packs for offline tests and demos.
+- [packages/cli](./packages/cli/src/index.ts) (`difftorule` on npm) provides the terminal runner for discovery, clarification, next-cycle execution, and SQL generation.
+- [apps/web](./apps/web/src/App.tsx) provides a local-first React workbench that executes `difftorule-core` directly in the browser.
 
-Read [architecture.md](file:///Users/codercor/.gemini/antigravity/scratch/difftorule/docs/architecture.md) for full invariants and module contracts. Read [benchmark-report.md](file:///Users/codercor/.gemini/antigravity/scratch/difftorule/docs/benchmark-report.md) for measured engine benchmarks and the 3-arm LLM evaluation protocol.
+Read [architecture.md](./docs/architecture.md) for full invariants and module contracts. Read [benchmark-report.md](./docs/benchmark-report.md) for measured engine benchmarks and the 3-arm LLM evaluation protocol.
 
 ## Explicit non-goals and limitations
 
@@ -99,8 +100,8 @@ DiffToRule is a rule synthesis and governance tool, not a general machine learni
 
 ## BPI-2019 attribution
 
-The operational counts in `packages/fixtures/bpi2019-daily/bpi2019-daily-counts.csv` come from BPI Challenge 2019 by Boudewijn van Dongen at Eindhoven University of Technology, DOI `10.4121/uuid:d06aff4b-79f0-45e6-8ec8-e19730c248f1`, aggregated daily in `fortunexbt/queueglass` and redistributed under Creative Commons Attribution 4.0 International (CC BY 4.0). See [ATTRIBUTION.md](file:///Users/codercor/.gemini/antigravity/scratch/difftorule/packages/fixtures/bpi2019-daily/ATTRIBUTION.md) for epistemic boundaries separating observed counts, illustrative policy labels, and measured engine results.
+The operational counts in `packages/fixtures/bpi2019-daily/bpi2019-daily-counts.csv` come from BPI Challenge 2019 by Boudewijn van Dongen at Eindhoven University of Technology, DOI `10.4121/uuid:d06aff4b-79f0-45e6-8ec8-e19730c248f1`, aggregated daily in `fortunexbt/queueglass` and redistributed under Creative Commons Attribution 4.0 International (CC BY 4.0). See [ATTRIBUTION.md](./packages/fixtures/bpi2019-daily/ATTRIBUTION.md) for epistemic boundaries separating observed counts, illustrative policy labels, and measured engine results.
 
 ## Contributing
 
-Read [CONTRIBUTING.md](file:///Users/codercor/.gemini/antigravity/scratch/difftorule/CONTRIBUTING.md) before opening a pull request. Every core logic change must preserve strict key alignment, zero-`eval` IR execution, deterministic verifier checks, and SQL parity tests in `@difftorule/core`.
+Read [CONTRIBUTING.md](./CONTRIBUTING.md) before opening a pull request. Every core logic change must preserve strict key alignment, zero-`eval` IR execution, deterministic verifier checks, and SQL parity tests in `difftorule-core`.

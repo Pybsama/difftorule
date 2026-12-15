@@ -15,8 +15,8 @@ import {
   type EvidenceEpistemicTag,
   type HoldoutCycleInput,
   type TargetSynthesisReport,
-} from "@difftorule/core";
-import { FIXTURE_PACKS, type FixturePackId } from "@difftorule/fixtures";
+} from "difftorule-core";
+import { FIXTURE_PACKS, type FixturePackId } from "difftorule-fixtures";
 import {
   formatHoldoutReport,
   formatNextCycleSummary,

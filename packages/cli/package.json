@@ -1,8 +1,38 @@
 {
-  "name": "@difftorule/cli",
+  "name": "difftorule",
   "version": "0.1.0",
   "description": "CLI for DiffToRule: discover recurring rules from spreadsheet diffs, resolve ambiguity with Q(x), apply 3-lane workflows, and export restricted SQL.",
   "license": "MIT",
+  "author": "Muhammet Mustafa Cor",
+  "homepage": "https://codercor.github.io/difftorule/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/codercor/difftorule.git",
+    "directory": "packages/cli"
+  },
+  "keywords": [
+    "difftorule",
+    "cli",
+    "spreadsheet",
+    "excel",
+    "csv",
+    "erp",
+    "rule-synthesis",
+    "sql",
+    "ai-agents",
+    "governance"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
   "type": "module",
   "bin": {
     "difftorule": "./dist/index.js"
@@ -12,11 +42,11 @@
   "scripts": {
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "build": "tsc"
+    "build": "tsc && node -e \"import('node:fs').then(fs => fs.chmodSync('dist/index.js', 0o755))\""
   },
   "dependencies": {
-    "@difftorule/core": "workspace:*",
-    "@difftorule/fixtures": "workspace:*",
+    "difftorule-core": "workspace:*",
+    "difftorule-fixtures": "workspace:*",
     "commander": "^15.1.0",
     "papaparse": "^5.5.2",
     "read-excel-file": "^9.3.28",

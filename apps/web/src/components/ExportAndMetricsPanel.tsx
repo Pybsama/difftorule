@@ -4,7 +4,7 @@ import type {
   HoldoutMetricsReport,
   NextCycleExecutionResult,
   SqlExportResult,
-} from "@difftorule/core";
+} from "difftorule-core";
 import { formatPercent, formatUsd } from "../model/workbench";
 import {
   downloadCsvFile,

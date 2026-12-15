@@ -1,15 +1,15 @@
 # DiffToRule architecture
 
-This document specifies the module boundaries, data contracts, safety invariants, and execution guarantees of `@difftorule/core` and its surrounding workspace packages.
+This document specifies the module boundaries, data contracts, safety invariants, and execution guarantees of `difftorule-core` and its surrounding workspace packages.
 
 ## Monorepo layout
 
 The workspace organizes code by responsibility so the core rule engine runs identically in Node.js, the CLI, and browser environments with zero server dependency.
 
-- `packages/core` (`@difftorule/core`) contains pure TypeScript modules for ingestion, strict key alignment, diff extraction, typed IR, bounded synthesis, `Q(x)` ambiguity resolution, 3-lane DAG execution, deterministic LLM verification, holdout evaluation, and ANSI/Postgres SQL export.
-- `packages/fixtures` (`@difftorule/fixtures`) contains static CSV data and metadata for `bpi2019`, `supplier-rescheduling`, and `finance-reconciliation`, synced into TypeScript strings via `packages/fixtures/scripts/sync.mjs`.
-- `packages/cli` (`@difftorule/cli`) provides a Commander CLI wrapping `@difftorule/core` and Excel/CSV parsers (`papaparse`, `read-excel-file`, `write-excel-file`).
-- `apps/web` (`@difftorule/web`) provides a React 19 and Vite 6 client-side workbench running `@difftorule/core` locally in browser memory.
+- `packages/core` (`difftorule-core`) contains pure TypeScript modules for ingestion, strict key alignment, diff extraction, typed IR, bounded synthesis, `Q(x)` ambiguity resolution, 3-lane DAG execution, deterministic LLM verification, holdout evaluation, and ANSI/Postgres SQL export.
+- `packages/fixtures` (`difftorule-fixtures`) contains static CSV data and metadata for `bpi2019`, `supplier-rescheduling`, and `finance-reconciliation`, synced into TypeScript strings via `packages/fixtures/scripts/sync.mjs`.
+- `packages/cli` (`difftorule`) provides a Commander CLI wrapping `difftorule-core` and Excel/CSV parsers (`papaparse`, `read-excel-file`, `write-excel-file`).
+- `apps/web` (`difftorule-web`) provides a React 19 and Vite 6 client-side workbench running `difftorule-core` locally in browser memory.
 
 ## Input validation and limits
 
@@ -123,7 +123,7 @@ Every `TableData` and `CellDecisionTrace` carries an `EvidenceEpistemicTag` (`ob
 
 - `observed` marks raw historical operational measurements such as BPI Challenge 2019 daily counts.
 - `illustrative` marks authored demonstration policies and operational packs (`high_volume_flag`, `supplier-rescheduling`, `finance-reconciliation`).
-- `measured` marks deterministic outputs produced by `@difftorule/core` execution and test suites.
+- `measured` marks deterministic outputs produced by `difftorule-core` execution and test suites.
 - `recorded_model` marks deterministic replay outputs from `RecordedEvidenceExtractor`.
 - `live_model` marks outputs retrieved from a live `OpenAICompatibleExtractor` endpoint.
 

@@ -8,8 +8,8 @@ import {
   type DiscoveryPipelineResult,
   type DistinguishingQuestion,
   type HoldoutMetricsReport,
-} from "@difftorule/core";
-import { FIXTURE_PACKS, type FixturePackId } from "@difftorule/fixtures";
+} from "difftorule-core";
+import { FIXTURE_PACKS, type FixturePackId } from "difftorule-fixtures";
 import { AmbiguityArena } from "./components/AmbiguityArena";
 import { DiffAlignmentPanel } from "./components/DiffAlignmentPanel";
 import { ExportAndMetricsPanel } from "./components/ExportAndMetricsPanel";

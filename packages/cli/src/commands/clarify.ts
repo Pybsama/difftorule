@@ -5,7 +5,7 @@ import {
   parseColumnName,
   runDiscoveryPipeline,
   type ApprovedColumnPolicy,
-} from "@difftorule/core";
+} from "difftorule-core";
 import {
   deriveCycleIdFromPath,
   loadFrozenRecipeFile,
