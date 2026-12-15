@@ -1,0 +1,9 @@
+po_line_id,supplier_code,requested_date,delivery_date,ordered_qty,delay_days,escalation_level,commercial_override
+00001021, sup-alpha ,2026-03-10,2026-03-10,200,0,NONE,NO
+00001022,sup-beta,2026-03-12,2026-03-15,160,0,NONE,NO
+00001023,SUP-GAMMA,2026-03-14,2026-03-14,200,0,NONE,NO
+00001024,sup-delta,2026-03-15,2026-03-15,300,0,NONE,NO
+00001025, sup-alpha,2026-03-16,2026-03-16,150,0,NONE,NO
+00001026,sup-beta,2026-03-18,2026-03-18,500,0,NONE,NO
+00001099,sup-gamma,2026-03-19,2026-03-21,100,0,NONE,NO
+00001099,sup-gamma,2026-03-19,2026-03-26,100,0,NONE,NO

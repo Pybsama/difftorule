@@ -1,0 +1,3 @@
+evidence_id,business_key,timestamp,source,text
+EV-901,00904303,2026-03-10T10:00:00Z,credit_memo_email,"Issued credit memo CM-441 for 1200.00 against invoice 00904303; revised net payable is 6000.00."
+EV-902,00904304,2026-03-11T15:30:00Z,controller_note,"Hold pending tax-exemption certificate verification."

@@ -1,0 +1,6 @@
+evidence_id,business_key,timestamp,source,text
+EV-301,00001023,2026-03-13T09:15:00Z,supplier_email,"We can still deliver the first 120 pieces on Friday 2026-03-20. The remaining 80 will follow on Tuesday 2026-03-24. Disregard our earlier confirmation."
+EV-302,00001024,2026-03-14T11:40:00Z,supplier_email,"Partial lot of 180 units ships 2026-03-20. Balance of 90 units is delayed pending raw material."
+EV-303,00001025,2026-03-15T14:05:00Z,supplier_email,"Confirmed shipment of 150 units on 2026-03-22."
+EV-304,00001025,2026-03-15T16:20:00Z,planner_note,"Sales VP requested a commercial air-freight waiver instead; do not auto-escalate without executive sign-off."
+EV-305,00001026,2026-03-16T08:30:00Z,erp_comment,"See customer escalation log, schedule TBD by vendor."
