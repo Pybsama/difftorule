@@ -48,5 +48,5 @@ Suggested `InlineLink` entries on bullets 1 to 3:
 Only update the bullets above after running these verification steps:
 
 1. Run `node packages/cli/dist/index.js apply --llm-url ... --llm-model ... --llm-key-env ...` against real API credentials and commit the recorded benchmark output log.
-2. Confirm `apps/web` and `packages/cli` builds and tests pass in CI (`pnpm -r test` and `pnpm build`).
-3. Replace placeholder `github.com/codercor/difftorule` links only after pushing the repository public.
+2. Confirm `apps/web` and `packages/cli` builds and tests pass in CI (`pnpm test` and `pnpm build`).
+3. Verify the public repository (`https://github.com/codercor/difftorule`) and live browser workbench (`https://codercor.github.io/difftorule/`) are reachable.

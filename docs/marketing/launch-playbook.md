@@ -22,7 +22,7 @@ Set the repository description, homepage URL, and topics after the workbench dep
 ```bash
 gh repo edit codercor/difftorule \
   --description "Turn historical spreadsheet edits into governed workflows across deterministic code, grounded AI, and human review." \
-  --homepage "https://difftorule.pages.dev" \
+  --homepage "https://codercor.github.io/difftorule/" \
   --add-topic "rule-synthesis" \
   --add-topic "spreadsheets" \
   --add-topic "data-engineering" \
@@ -74,7 +74,7 @@ npx vercel --cwd apps/web dist --prod --yes
 | Day 7 | Publish LinkedIn Post 2 (Shadow Excel 3-Lane) | `docs/marketing/linkedin-posts.md` | Reach AI transformation consulting and FDE teams |
 | Day 9 | Publish `r/ClaudeAI` workflow post | `docs/marketing/reddit-posts.md` | Share `SKILL.md` workflow and verifier pattern |
 | Day 11 | Publish LinkedIn Post 3 (Turkish summary) | `docs/marketing/linkedin-posts.md` | Share project with Turkish engineering network |
-| Day 14 | Triage issues, run live 3-arm benchmark, update `docs/benchmark-report.md` | `pnpm cli benchmark --live` | Replace `[PENDING LIVE RUN]` with recorded logs |
+| Day 14 | Triage issues, run live 3-arm benchmark, update `docs/benchmark-report.md` | `difftorule apply --llm-url` | Replace `[PENDING LIVE RUN]` with recorded logs |
 
 ## Six good first issue templates
 

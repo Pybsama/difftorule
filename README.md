@@ -2,6 +2,8 @@
 
 DiffToRule turns historical before-and-after spreadsheet edits into governed workflows.
 
+Live browser workbench: [https://codercor.github.io/difftorule/](https://codercor.github.io/difftorule/) (runs `@difftorule/core` locally inside a browser Web Worker with zero login or server upload).
+
 Teams export operational tables from ERPs, clean columns by hand in Excel, apply recurring thresholds, read supplier emails or controller notes for exceptions, and upload the finished sheet back into production. Most automation projects fail because historical edits look straightforward while hiding ambiguous thresholds, single-row fragility, duplicate keys, and unstructured exceptions.
 
 DiffToRule aligns raw and final spreadsheets by strict business key, searches a bounded deterministic rule space, finds where top rules disagree on unseen rows, asks one targeted question to separate competing policies, and executes future cycles across three governed lanes with an independent permission gate.

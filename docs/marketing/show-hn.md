@@ -12,7 +12,7 @@ Option 2:
 
 ## Submission URL
 
-Point the submission URL to the GitHub repository or the live static workbench at `https://difftorule.pages.dev`.
+Point the submission URL to the GitHub repository (`https://github.com/codercor/difftorule`) or the live static workbench at `https://codercor.github.io/difftorule/`.
 
 ## Maker comment
 
