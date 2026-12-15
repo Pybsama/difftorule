@@ -1,0 +1,31 @@
+{
+  "name": "@difftorule/cli",
+  "version": "0.1.0",
+  "description": "CLI for DiffToRule: discover recurring rules from spreadsheet diffs, resolve ambiguity with Q(x), apply 3-lane workflows, and export restricted SQL.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "difftorule": "./dist/index.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "build": "tsc"
+  },
+  "dependencies": {
+    "@difftorule/core": "workspace:*",
+    "@difftorule/fixtures": "workspace:*",
+    "commander": "^15.1.0",
+    "papaparse": "^5.5.2",
+    "read-excel-file": "^9.3.28",
+    "write-excel-file": "^4.1.17"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.10",
+    "@types/papaparse": "^5.3.15",
+    "typescript": "^5.8.2",
+    "vitest": "^3.0.9"
+  }
+}

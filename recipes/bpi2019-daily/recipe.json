@@ -1,0 +1,44 @@
+{
+  "kind": "frozen_recipe_v1",
+  "recipeId": "bpi2019_daily",
+  "createdAt": "2026-01-01T00:00:00.000Z",
+  "keyColumns": [
+    "date"
+  ],
+  "predictorColumns": [
+    "po_lines_created",
+    "goods_received",
+    "invoices_received",
+    "invoices_cleared"
+  ],
+  "columnPolicies": [
+    {
+      "targetColumn": "high_volume_flag",
+      "dependencyOrder": 0,
+      "dependsOn": [],
+      "expr": {
+        "kind": "conditional",
+        "predicate": {
+          "kind": "compare_num",
+          "column": "po_lines_created",
+          "op": ">=",
+          "threshold": 10
+        },
+        "thenExpr": {
+          "kind": "literal",
+          "value": "FLAG"
+        },
+        "elseExpr": {
+          "kind": "literal",
+          "value": "NORMAL"
+        }
+      },
+      "readableFormula": "IF po_lines_created >= 10 THEN \"FLAG\" ELSE \"NORMAL\"",
+      "family": "conditional",
+      "preferredLane": "lane1_deterministic",
+      "humanApprovedAutoApply": true,
+      "datedExceptions": [],
+      "approvedCandidateId": "high_volume_flag_cand_2"
+    }
+  ]
+}

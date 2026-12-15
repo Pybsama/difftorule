@@ -1,0 +1,61 @@
+{
+  "kind": "frozen_recipe_v1",
+  "recipeId": "finance_reconciliation_v1",
+  "createdAt": "2026-01-01T00:00:00.000Z",
+  "keyColumns": [
+    "invoice_id"
+  ],
+  "predictorColumns": [
+    "cost_center",
+    "gross_amount",
+    "net_amount",
+    "credit_memo_applied"
+  ],
+  "columnPolicies": [
+    {
+      "targetColumn": "cost_center",
+      "dependencyOrder": 0,
+      "dependsOn": [],
+      "expr": {
+        "kind": "text_normalize",
+        "sourceColumn": "cost_center",
+        "trim": true,
+        "casing": "upper"
+      },
+      "readableFormula": "TRIM.UPPER(cost_center)",
+      "family": "text",
+      "preferredLane": "lane1_deterministic",
+      "humanApprovedAutoApply": true,
+      "datedExceptions": [],
+      "approvedCandidateId": "cost_center_cand_1"
+    },
+    {
+      "targetColumn": "audit_status",
+      "dependencyOrder": 1,
+      "dependsOn": [],
+      "expr": {
+        "kind": "conditional",
+        "predicate": {
+          "kind": "compare_num",
+          "column": "gross_amount",
+          "op": ">=",
+          "threshold": 5000
+        },
+        "thenExpr": {
+          "kind": "literal",
+          "value": "FINANCE_REVIEW"
+        },
+        "elseExpr": {
+          "kind": "literal",
+          "value": "AUTO_CLEAR"
+        }
+      },
+      "readableFormula": "IF gross_amount >= 5000 THEN \"FINANCE_REVIEW\" ELSE \"AUTO_CLEAR\"",
+      "family": "conditional",
+      "preferredLane": "lane1_deterministic",
+      "humanApprovedAutoApply": true,
+      "datedExceptions": [],
+      "approvedCandidateId": "audit_status_cand_2"
+    }
+  ]
+}

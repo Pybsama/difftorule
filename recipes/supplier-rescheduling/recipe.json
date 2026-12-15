@@ -1,0 +1,96 @@
+{
+  "kind": "frozen_recipe_v1",
+  "recipeId": "supplier_rescheduling_v1",
+  "createdAt": "2026-01-01T00:00:00.000Z",
+  "keyColumns": [
+    "po_line_id"
+  ],
+  "predictorColumns": [
+    "supplier_code",
+    "requested_date",
+    "delivery_date",
+    "ordered_qty",
+    "delay_days"
+  ],
+  "columnPolicies": [
+    {
+      "targetColumn": "supplier_code",
+      "dependencyOrder": 0,
+      "dependsOn": [],
+      "expr": {
+        "kind": "text_normalize",
+        "sourceColumn": "supplier_code",
+        "trim": true,
+        "casing": "upper"
+      },
+      "readableFormula": "TRIM.UPPER(supplier_code)",
+      "family": "text",
+      "preferredLane": "lane1_deterministic",
+      "humanApprovedAutoApply": true,
+      "datedExceptions": [],
+      "approvedCandidateId": "supplier_code_cand_1"
+    },
+    {
+      "targetColumn": "delay_days",
+      "dependencyOrder": 1,
+      "dependsOn": [],
+      "expr": {
+        "kind": "date_diff_days",
+        "endColumn": "delivery_date",
+        "startColumn": "requested_date"
+      },
+      "readableFormula": "DATE_DIFF_DAYS(delivery_date, requested_date)",
+      "family": "date",
+      "preferredLane": "lane1_deterministic",
+      "humanApprovedAutoApply": true,
+      "datedExceptions": [],
+      "approvedCandidateId": "delay_days_cand_1"
+    },
+    {
+      "targetColumn": "escalation_level",
+      "dependencyOrder": 2,
+      "dependsOn": [
+        "delay_days"
+      ],
+      "expr": {
+        "kind": "tiered_conditional",
+        "branches": [
+          {
+            "predicate": {
+              "kind": "compare_num",
+              "column": "delay_days",
+              "op": ">=",
+              "threshold": 5
+            },
+            "expr": {
+              "kind": "literal",
+              "value": "ESCALATE"
+            }
+          },
+          {
+            "predicate": {
+              "kind": "compare_num",
+              "column": "delay_days",
+              "op": ">=",
+              "threshold": 3
+            },
+            "expr": {
+              "kind": "literal",
+              "value": "WATCH"
+            }
+          }
+        ],
+        "elseExpr": {
+          "kind": "literal",
+          "value": "NONE"
+        }
+      },
+      "readableFormula": "IF delay_days >= 5 THEN \"ESCALATE\" ELSE IF delay_days >= 3 THEN \"WATCH\" ELSE \"NONE\"",
+      "family": "tiered",
+      "preferredLane": "lane1_deterministic",
+      "humanApprovedAutoApply": true,
+      "datedExceptions": [],
+      "approvedCandidateId": "escalation_level_cand_1"
+    }
+  ]
+}
