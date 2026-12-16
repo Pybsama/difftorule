@@ -1,5 +1,11 @@
 # DiffToRule
 
+[![CI](https://github.com/codercor/difftorule/actions/workflows/ci.yml/badge.svg)](https://github.com/codercor/difftorule/actions/workflows/ci.yml)
+[![npm difftorule](https://img.shields.io/npm/v/difftorule?label=npm%20difftorule&color=0F766E)](https://www.npmjs.com/package/difftorule)
+[![npm difftorule-core](https://img.shields.io/npm/v/difftorule-core?label=difftorule-core&color=132D43)](https://www.npmjs.com/package/difftorule-core)
+[![License: MIT](https://img.shields.io/badge/license-MIT-486070)](./LICENSE)
+[![Live Workbench](https://img.shields.io/badge/workbench-live-0F766E)](https://codercor.github.io/difftorule/)
+
 DiffToRule turns historical before-and-after spreadsheet edits into governed workflows.
 
 Live browser workbench: [https://codercor.github.io/difftorule/](https://codercor.github.io/difftorule/) (runs `difftorule-core` locally inside a browser Web Worker with zero login or server upload).
@@ -76,7 +82,11 @@ pnpm --filter difftorule-core test
 pnpm dev
 ```
 
-For coding agents in Claude Code, Codex, or Cursor, load [SKILL.md](./skills/difftorule/SKILL.md) to run DiffToRule workflows from natural language.
+For coding agents in Claude Code, Codex, or Cursor, install or load [SKILL.md](./skills/difftorule/SKILL.md) to run DiffToRule workflows from natural language:
+
+```bash
+npx skills add codercor/difftorule
+```
 
 ## Architecture overview
 

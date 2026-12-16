@@ -1,0 +1,22 @@
+{
+  "name": "difftorule",
+  "owner": {
+    "name": "codercor",
+    "url": "https://github.com/codercor"
+  },
+  "metadata": {
+    "description": "Turn before-and-after spreadsheet edits into deterministic rules, counterfactual Q(x) clarification, 3-lane workflows, and ANSI/Postgres CTE SQL.",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "difftorule",
+      "source": "./",
+      "description": "Discover recurring rules from CSV/XLSX diffs, resolve ambiguity with Q(x), apply 3-lane ALLOW/REVIEW/BLOCK gates, and export CTE SQL via npx difftorule.",
+      "version": "0.1.0",
+      "license": "MIT",
+      "homepage": "https://codercor.github.io/difftorule/",
+      "repository": "https://github.com/codercor/difftorule"
+    }
+  ]
+}

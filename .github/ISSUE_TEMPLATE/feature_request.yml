@@ -1,0 +1,17 @@
+name: Feature Request / Adapter
+description: Propose a new ERP adapter, SQL dialect check, fixture pack, or CLI flag
+title: "feat: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed capability
+      description: Describe the ERP format, SQL rule, or governance behavior needed.
+    validations:
+      required: true
+  - type: textarea
+    id: boundaries
+    attributes:
+      label: Invariants & verification
+      description: Explain how key alignment, zero-eval IR, or deterministic verification should be tested.

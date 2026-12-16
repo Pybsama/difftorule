@@ -52,4 +52,4 @@ After clarification, every next-cycle cell runs through 3 governed lanes and an 
 
 Run the CLI instantly (`npx difftorule demo bpi2019`), open the live workbench at `https://codercor.github.io/difftorule/`, or run locally (`pnpm dev`). Live 3-arm LLM benchmark runs are documented with `[PENDING LIVE RUN]` markers in `docs/benchmark-report.md`.
 
-Read the code and benchmark report at [link to repo].
+Read the code and benchmark report at https://github.com/codercor/difftorule.

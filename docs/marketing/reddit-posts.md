@@ -53,4 +53,4 @@ I open-sourced **DiffToRule** to separate what belongs in deterministic code fro
 
 In `packages/core`, all `43/43` unit and integration tests pass offline using `RecordedEvidenceExtractor` and mocked `fetch` tests for `OpenAICompatibleExtractor`. Live 3-arm benchmarks comparing single-shot LLM prompting against DiffToRule are documented in `docs/benchmark-report.md` as `[PENDING LIVE RUN]`.
 
-Read the repository, run `npx difftorule demo bpi2019`, or open the live workbench (`https://codercor.github.io/difftorule/`) at [link to repo].
+Read the repository (`https://github.com/codercor/difftorule`), run `npx difftorule demo bpi2019`, or open the live workbench (`https://codercor.github.io/difftorule/`).

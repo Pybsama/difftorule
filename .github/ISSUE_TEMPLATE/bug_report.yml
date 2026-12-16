@@ -1,0 +1,24 @@
+name: Bug Report
+description: Report a bug in difftorule CLI, difftorule-core, or the browser workbench
+title: "fix: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: Describe the unexpected behavior and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal reproduction
+      description: Paste sample CSV rows, CLI command, or browser steps (anonymized data only).
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      placeholder: "Node.js 22 / Chrome 131 / difftorule 0.1.0"

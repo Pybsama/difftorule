@@ -19,7 +19,7 @@ Even more fragile, flipping a single label on `2018-01-02` caused `9` wrong rule
 
 Training accuracy and blind holdouts cannot detect when two different business rules agree on recent weeks by coincidence. DiffToRule resolves this before deployment by computing a partition score `Q(x)` across surviving equivalence groups and asking one minimal counterfactual question (`po_lines_created=10, goods_received=0`). Answering that single edge case drops Apr to Dec errors from `14` to `0` using pure deterministic code and `0` LLM tokens.
 
-Repository and measured test suite (`43/43` core checks passing) at [link to repo].
+Repository and measured test suite (`43/43` core checks passing) at https://github.com/codercor/difftorule.
 
 #DataEngineering #AIEngineering #SupplyChain #DeterministicAI #OpenSource
 
@@ -43,7 +43,7 @@ DiffToRule splits before-and-after spreadsheet automation into three explicit la
 
 Built in TypeScript as a local-first workbench and CLI. Happy to compare notes with teams replacing manual ERP-to-Excel workflows.
 
-Read the source and tests at [link to repo].
+Read the source and tests at https://github.com/codercor/difftorule.
 
 #AITransformation #ForwardDeployedEngineering #DataGovernance #SAP #EnterpriseAI
 
@@ -61,6 +61,6 @@ Bu problemi incelemek icin acik kaynakli **DiffToRule** projesini gelistirdim. D
 
 BPI Challenge 2019 veri setindeki (`365` gunluk kayit) olculen testte, egitim ve Mart kor testini `31/31` hatasiz gecen yanlis bir kural Nisan-Aralik arasinda `14` hata uretti. DiffToRule'un karsi-olgu (`Q(x)`) sorusu bu belirsizligi uretim oncesinde yakalayip hatayi `0`'a indirdi.
 
-`difftorule-core` cekirdek paketinde `43/43` birim ve entegrasyon testi cevirimdisi olarak gecmektedir. Incelemek ve geri bildirim paylasmak isteyenler icin depo baglantisi burada, [link to repo].
+`difftorule-core` cekirdek paketinde `43/43` birim ve entegrasyon testi cevirimdisi olarak gecmektedir. Incelemek ve geri bildirim paylasmak isteyenler icin depo baglantisi burada: https://github.com/codercor/difftorule.
 
 #VeriMuhendisligi #YapayZeka #AcikKaynak #SupplyChain #TypeScript

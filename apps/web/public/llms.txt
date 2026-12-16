@@ -1,0 +1,40 @@
+# DiffToRule
+
+> Open-source TypeScript engine, CLI, Agent Skill, and zero-backend browser workbench that learns recurring business rules from historical before-and-after spreadsheets, resolves policy ambiguity with counterfactual Q(x) questions, and runs governed 3-lane workflows.
+
+## Primary Links
+
+- Live Browser Workbench: https://codercor.github.io/difftorule/
+- GitHub Repository: https://github.com/codercor/difftorule
+- CLI Package (npm): https://www.npmjs.com/package/difftorule
+- Core Engine (npm): https://www.npmjs.com/package/difftorule-core
+- Fixtures Pack (npm): https://www.npmjs.com/package/difftorule-fixtures
+- Agent Skill (`SKILL.md`): https://raw.githubusercontent.com/codercor/difftorule/main/skills/difftorule/SKILL.md
+
+## Quickstart
+
+```bash
+npx difftorule demo bpi2019
+npm install -g difftorule
+npm install difftorule-core
+npx skills add codercor/difftorule
+```
+
+## Architecture & Guarantees
+
+- Strict composite-key alignment (`dynamicTyping: false`) quarantining duplicate and missing business keys (`BLOCK`).
+- Bounded zero-`eval` `ExprIR` and `PredicateIR` synthesis with equivalence-group clustering and `Q(x)` counterfactual disambiguation.
+- Three execution lanes (`lane1_deterministic` at 0 LLM tokens, `lane2_ai_grounded` with verbatim quote and quantity conservation verifiers, `lane3_human`) behind an independent `ALLOW`/`REVIEW`/`BLOCK` permission gate.
+- Restricted ANSI/Postgres multi-stage CTE SQL export verified row-for-row against `node:sqlite`.
+
+## Measured Benchmark (BPI Challenge 2019 + Illustrative Policy)
+
+- Training split (`59` rows, Jan to Feb): `678` predicates scanned, `3` perfect `0`-error equivalence groups.
+- Blind holdout trap (`31` rows, Mar): spurious rule `goods_received >= 1` passes `31/31`, then produces `14` critical errors across Apr to Dec (`275` rows).
+- Counterfactual `Q(x)` clarification (`po_lines_created=10, goods_received=0`): cuts Apr to Dec errors to `0` at `0` LLM tokens (`50/50` core + CLI E2E tests passing offline).
+
+## Documentation
+
+- README: https://github.com/codercor/difftorule/blob/main/README.md
+- Architecture Spec: https://github.com/codercor/difftorule/blob/main/docs/architecture.md
+- Benchmark Report: https://github.com/codercor/difftorule/blob/main/docs/benchmark-report.md
