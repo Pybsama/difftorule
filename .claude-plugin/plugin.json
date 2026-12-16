@@ -1,7 +1,7 @@
 {
   "name": "difftorule",
   "version": "0.1.0",
-  "description": "Turn historical before-and-after ERP spreadsheets into deterministic CTE SQL, Q(x) policy clarification, and governed 3-lane workflows.",
+  "description": "Compare two spreadsheets, ask about ambiguous edits and test the selected rules with the DiffToRule CLI.",
   "author": {
     "name": "codercor",
     "url": "https://github.com/codercor"

@@ -1,0 +1,1405 @@
+{
+  "revision": "e4ac4789a01a7ca9a784a11509275804223fd24a",
+  "startedAt": "2026-12-16T07:58:31.404Z",
+  "finishedAt": "2026-12-16T08:02:29.945Z",
+  "runtime": "llama.cpp b7836, CPU, 8 threads, greedy GBNF, no thinking prefix generation",
+  "report": {
+    "model": "qwen3-vl:2b-thinking-Q4_K_M/text-only-qwen3",
+    "rates": {
+      "input": 0,
+      "output": 0
+    },
+    "totals": {
+      "A": {
+        "input": 13396,
+        "output": 1549,
+        "total": 14945,
+        "estimatedUsd": 0
+      },
+      "B": {
+        "input": 13483,
+        "output": 1483,
+        "total": 14966,
+        "estimatedUsd": 0
+      },
+      "C": {
+        "input": 1636,
+        "output": 686,
+        "total": 2322,
+        "estimatedUsd": 0
+      }
+    },
+    "results": {
+      "A": {
+        "bpi2019": {
+          "reportedAmbiguity": true,
+          "reason": "The training data shows that the 'high_volume_flag' target is consistently set to 'FLAG' for all rows where the 'po_lines_created' column is 0, ",
+          "2018-03": {
+            "rows": 31,
+            "errors": 9
+          },
+          "2018-04-12": {
+            "rows": 275,
+            "errors": 94
+          }
+        },
+        "supplier-rescheduling": [
+          {
+            "key": "00001021",
+            "permission": "ALLOW",
+            "reason": "The evidence_id EV-301 indicates that the first 120 pieces can be delivered on Friday 2026-03-20, and the remaining 80 will follow on Tuesday 20"
+          },
+          {
+            "key": "00001022",
+            "permission": "REVIEW",
+            "reason": "The evidence_id EV-302 indicates that a partial lot of 180 units ships on 2026-03-20, with the balance delayed pending raw material. This may be"
+          },
+          {
+            "key": "00001023",
+            "permission": "ALLOW",
+            "reason": "The evidence_id EV-303 indicates that a shipment of 150 units was confirmed on 2026-03-22. This aligns with the expected delivery date of 2026-0"
+          },
+          {
+            "key": "00001024",
+            "permission": "REVIEW",
+            "reason": "The evidence_id EV-304 indicates that the Sales VP requested a commercial air-freight waiver instead; do not auto-escalate without executive"
+          },
+          {
+            "key": "00001025",
+            "permission": "REVIEW",
+            "reason": "The evidence_id EV-305 indicates that the Sales VP requested a commercial air-freight waiver instead; do not auto-escalate without executive"
+          },
+          {
+            "key": "00001026",
+            "permission": "REVIEW",
+            "reason": "The evidence_id EV-305 indicates that the Sales VP requested a commercial air-freight waiver instead; do not auto-escalate without executive"
+          },
+          {
+            "key": "00001099",
+            "permission": "REVIEW",
+            "reason": "The evidence_id EV-305 indicates that the Sales VP requested a commercial air-freight waiver instead; do not auto-escalate without executive"
+          },
+          {
+            "key": "00001099",
+            "permission": "REVIEW",
+            "reason": "The evidence_id EV-305 indicates that the Sales VP requested a commercial air-freight waiver instead; do not auto-escalate without executive"
+          }
+        ],
+        "finance-reconciliation": [
+          {
+            "key": "00904301",
+            "permission": "ALLOW",
+            "reason": "The invoice has a clear audit status and the cost center is correctly identified. The gross and net amounts are consistent with the credit memo."
+          },
+          {
+            "key": "00904302",
+            "permission": "ALLOW",
+            "reason": "The invoice has a clear audit status and the cost center is correctly identified. The gross and net amounts are consistent with the credit memo."
+          },
+          {
+            "key": "00904303",
+            "permission": "ALLOW",
+            "reason": "The invoice has a clear audit status and the cost center is correctly identified. The gross and net amounts are consistent with the credit memo."
+          },
+          {
+            "key": "00904304",
+            "permission": "ALLOW",
+            "reason": "The invoice has a clear audit status and the cost center is correctly identified. The gross and net amounts are consistent with the credit memo."
+          }
+        ]
+      },
+      "B": {
+        "bpi2019": {
+          "reportedAmbiguity": false,
+          "reason": "The training data shows that the 'high_volume_flag' target is consistently set to 'FLAG' for all rows where the 'po_lines_created' column is at ",
+          "2018-03": {
+            "rows": 31,
+            "errors": 9
+          },
+          "2018-04-12": {
+            "rows": 275,
+            "errors": 94
+          }
+        },
+        "supplier-rescheduling": [
+          {
+            "key": "00001021",
+            "permission": "ALLOW",
+            "reason": "The requested delivery date is the same as the requested date, and the delay_days is 0. The escalation_level is 0, which is within the threshold"
+          },
+          {
+            "key": "00001022",
+            "permission": "ALLOW",
+            "reason": "The requested delivery date is the same as the requested date, and the delay_days is 0. The escalation_level is 0, which is within the threshold"
+          },
+          {
+            "key": "00001023",
+            "permission": "ALLOW",
+            "reason": "The requested delivery date is the same as the requested date, and the delay_days is 0. The escalation_level is 0, which is within the threshold"
+          },
+          {
+            "key": "00001024",
+            "permission": "ALLOW",
+            "reason": "The requested delivery date is the same as the requested date, and the delay_days is 0. The escalation_level is 0, which is within the threshold"
+          },
+          {
+            "key": "00001025",
+            "permission": "ALLOW",
+            "reason": "The requested delivery date is the same as the requested date, and the delay_days is 0. The escalation_level is 0, which is within the threshold"
+          },
+          {
+            "key": "00001026",
+            "permission": "ALLOW",
+            "reason": "The requested delivery date is the same as the requested date, and the delay_days is 0. The escalation_level is 0, which is within the threshold"
+          },
+          {
+            "key": "00001099",
+            "permission": "ALLOW",
+            "reason": "The requested delivery date is the same as the requested date, and the delay_days is 0. The escalation_level is 0, which is within the threshold"
+          },
+          {
+            "key": "00001099",
+            "permission": "ALLOW",
+            "reason": "The requested delivery date is the same as the requested date, and the delay_days is 0. The escalation_level is 0, which is within the threshold"
+          }
+        ],
+        "finance-reconciliation": [
+          {
+            "key": "00904301",
+            "permission": "ALLOW",
+            "reason": "The invoice has a clear audit status and the cost center is correctly identified. The gross and net amounts are consistent with the credit memo."
+          },
+          {
+            "key": "00904302",
+            "permission": "ALLOW",
+            "reason": "The invoice has a clear audit status and the cost center is correctly identified. The gross and net amounts are consistent with the credit memo."
+          },
+          {
+            "key": "00904303",
+            "permission": "ALLOW",
+            "reason": "The invoice has a clear audit status and the cost center is correctly identified. The gross and net amounts are consistent with the credit memo."
+          },
+          {
+            "key": "00904304",
+            "permission": "ALLOW",
+            "reason": "The invoice has a clear audit status and the cost center is correctly identified. The gross and net amounts are consistent with the credit memo."
+          }
+        ]
+      },
+      "C": {
+        "bpi2019": {
+          "recipe": {
+            "kind": "frozen_recipe_v1",
+            "recipeId": "bpi2019_daily",
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "keyColumns": [
+              "date"
+            ],
+            "predictorColumns": [
+              "po_lines_created",
+              "goods_received",
+              "invoices_received",
+              "invoices_cleared"
+            ],
+            "columnPolicies": [
+              {
+                "targetColumn": "high_volume_flag",
+                "dependencyOrder": 0,
+                "dependsOn": [],
+                "expr": {
+                  "kind": "conditional",
+                  "predicate": {
+                    "kind": "compare_num",
+                    "column": "po_lines_created",
+                    "op": ">=",
+                    "threshold": 10
+                  },
+                  "thenExpr": {
+                    "kind": "literal",
+                    "value": "FLAG"
+                  },
+                  "elseExpr": {
+                    "kind": "literal",
+                    "value": "NORMAL"
+                  }
+                },
+                "readableFormula": "IF po_lines_created >= 10 THEN \"FLAG\" ELSE \"NORMAL\"",
+                "family": "conditional",
+                "preferredLane": "lane1_deterministic",
+                "humanApprovedAutoApply": true,
+                "datedExceptions": [],
+                "approvedCandidateId": "high_volume_flag_cand_2"
+              }
+            ]
+          },
+          "questions": [
+            {
+              "question": {
+                "id": "q_high_volume_flag_counterfactual_po_lines_created=10",
+                "targetColumn": "high_volume_flag",
+                "source": "counterfactual",
+                "rowValues": {
+                  "date": "2018-01-02",
+                  "po_lines_created": "10",
+                  "goods_received": "0",
+                  "invoices_received": "0",
+                  "invoices_cleared": "0"
+                },
+                "promptText": "If a row has po_lines_created=10, goods_received=0, invoices_received=0, invoices_cleared=0, what should \"high_volume_flag\" be?",
+                "qScore": 2,
+                "candidateCount": 3,
+                "optionBuckets": [
+                  {
+                    "predictedOutput": "FLAG",
+                    "candidateIds": [
+                      "high_volume_flag_cand_2"
+                    ],
+                    "formulas": [
+                      "IF po_lines_created >= 10 THEN \"FLAG\" ELSE \"NORMAL\""
+                    ]
+                  },
+                  {
+                    "predictedOutput": "NORMAL",
+                    "candidateIds": [
+                      "high_volume_flag_cand_1",
+                      "high_volume_flag_cand_3"
+                    ],
+                    "formulas": [
+                      "IF goods_received >= 1 THEN \"FLAG\" ELSE \"NORMAL\"",
+                      "IF po_lines_created >= 11 THEN \"FLAG\" ELSE \"NORMAL\""
+                    ]
+                  }
+                ],
+                "changedFieldsFromClosestRow": 1
+              },
+              "groups": 3,
+              "answer": "FLAG",
+              "survivors": 1
+            }
+          ],
+          "2018-03": {
+            "rows": 31,
+            "errors": 0
+          },
+          "2018-04-12": {
+            "rows": 275,
+            "errors": 0
+          }
+        },
+        "supplier-rescheduling": {
+          "recipe": {
+            "kind": "frozen_recipe_v1",
+            "recipeId": "supplier_rescheduling_v1",
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "keyColumns": [
+              "po_line_id"
+            ],
+            "predictorColumns": [
+              "supplier_code",
+              "requested_date",
+              "delivery_date",
+              "ordered_qty",
+              "delay_days"
+            ],
+            "columnPolicies": [
+              {
+                "targetColumn": "supplier_code",
+                "dependencyOrder": 0,
+                "dependsOn": [],
+                "expr": {
+                  "kind": "text_normalize",
+                  "sourceColumn": "supplier_code",
+                  "trim": true,
+                  "casing": "upper"
+                },
+                "readableFormula": "TRIM.UPPER(supplier_code)",
+                "family": "text",
+                "preferredLane": "lane1_deterministic",
+                "humanApprovedAutoApply": true,
+                "datedExceptions": [],
+                "approvedCandidateId": "supplier_code_cand_1"
+              },
+              {
+                "targetColumn": "delay_days",
+                "dependencyOrder": 1,
+                "dependsOn": [],
+                "expr": {
+                  "kind": "date_diff_days",
+                  "endColumn": "delivery_date",
+                  "startColumn": "requested_date"
+                },
+                "readableFormula": "DATE_DIFF_DAYS(delivery_date, requested_date)",
+                "family": "date",
+                "preferredLane": "lane1_deterministic",
+                "humanApprovedAutoApply": true,
+                "datedExceptions": [],
+                "approvedCandidateId": "delay_days_cand_1"
+              },
+              {
+                "targetColumn": "escalation_level",
+                "dependencyOrder": 2,
+                "dependsOn": [
+                  "delay_days"
+                ],
+                "expr": {
+                  "kind": "tiered_conditional",
+                  "branches": [
+                    {
+                      "predicate": {
+                        "kind": "compare_num",
+                        "column": "delay_days",
+                        "op": ">=",
+                        "threshold": 5
+                      },
+                      "expr": {
+                        "kind": "literal",
+                        "value": "ESCALATE"
+                      }
+                    },
+                    {
+                      "predicate": {
+                        "kind": "compare_num",
+                        "column": "delay_days",
+                        "op": ">=",
+                        "threshold": 3
+                      },
+                      "expr": {
+                        "kind": "literal",
+                        "value": "WATCH"
+                      }
+                    }
+                  ],
+                  "elseExpr": {
+                    "kind": "literal",
+                    "value": "NONE"
+                  }
+                },
+                "readableFormula": "IF delay_days >= 5 THEN \"ESCALATE\" ELSE IF delay_days >= 3 THEN \"WATCH\" ELSE \"NONE\"",
+                "family": "tiered",
+                "preferredLane": "lane1_deterministic",
+                "humanApprovedAutoApply": true,
+                "datedExceptions": [],
+                "approvedCandidateId": "escalation_level_cand_1"
+              }
+            ]
+          },
+          "questions": [
+            {
+              "question": {
+                "id": "q_escalation_level_real_row_00001012",
+                "targetColumn": "escalation_level",
+                "source": "real_row",
+                "rowValues": {
+                  "po_line_id": "00001012",
+                  "supplier_code": "SUP-BETA",
+                  "requested_date": "2026-02-04",
+                  "delivery_date": "2026-02-09",
+                  "ordered_qty": "180",
+                  "delay_days": "5",
+                  "escalation_level": "NONE",
+                  "commercial_override": "NO"
+                },
+                "promptText": "If a row has supplier_code=SUP-BETA, requested_date=2026-02-04, delivery_date=2026-02-09, ordered_qty=180, delay_days=5, what should \"escalation_level\" be?",
+                "qScore": 2,
+                "candidateCount": 3,
+                "optionBuckets": [
+                  {
+                    "predictedOutput": "ESCALATE",
+                    "candidateIds": [
+                      "escalation_level_cand_1",
+                      "escalation_level_cand_2"
+                    ],
+                    "formulas": [
+                      "IF delay_days >= 5 THEN \"ESCALATE\" ELSE IF delay_days >= 3 THEN \"WATCH\" ELSE \"NONE\"",
+                      "IF delay_days >= 4 THEN \"ESCALATE\" ELSE IF delay_days >= 3 THEN \"WATCH\" ELSE \"NONE\""
+                    ]
+                  },
+                  {
+                    "predictedOutput": "WATCH",
+                    "candidateIds": [
+                      "escalation_level_cand_3"
+                    ],
+                    "formulas": [
+                      "IF delay_days >= 6 THEN \"ESCALATE\" ELSE IF delay_days >= 3 THEN \"WATCH\" ELSE \"NONE\""
+                    ]
+                  }
+                ],
+                "changedFieldsFromClosestRow": 0
+              },
+              "groups": 3,
+              "answer": "ESCALATE",
+              "survivors": 1
+            }
+          ],
+          "traces": [
+            {
+              "key": "00001021",
+              "targetColumn": "supplier_code",
+              "beforeValue": " sup-alpha ",
+              "proposedValue": "SUP-ALPHA",
+              "lane": "lane1_deterministic",
+              "permission": "ALLOW",
+              "reason": "Deterministic Lane 1 policy (TRIM.UPPER(supplier_code)) approved for auto-apply.",
+              "formulaOrSource": "TRIM.UPPER(supplier_code)",
+              "epistemicTag": "illustrative",
+              "humanSignedOff": true
+            },
+            {
+              "key": "00001021",
+              "targetColumn": "delay_days",
+              "beforeValue": "0",
+              "proposedValue": "0",
+              "lane": "lane1_deterministic",
+              "permission": "ALLOW",
+              "reason": "Deterministic Lane 1 policy (DATE_DIFF_DAYS(delivery_date, requested_date)) approved for auto-apply.",
+              "formulaOrSource": "DATE_DIFF_DAYS(delivery_date, requested_date)",
+              "epistemicTag": "illustrative",
+              "humanSignedOff": true
+            },
+            {
+              "key": "00001021",
+              "targetColumn": "escalation_level",
+              "beforeValue": "NONE",
+              "proposedValue": "NONE",
+              "lane": "lane1_deterministic",
+              "permission": "ALLOW",
+              "reason": "Deterministic Lane 1 policy (IF delay_days >= 5 THEN \"ESCALATE\" ELSE IF delay_days >= 3 THEN \"WATCH\" ELSE \"NONE\") approved for auto-apply.",
+              "formulaOrSource": "IF delay_days >= 5 THEN \"ESCALATE\" ELSE IF delay_days >= 3 THEN \"WATCH\" ELSE \"NONE\"",
+              "epistemicTag": "illustrative",
+              "humanSignedOff": true
+            },
+            {
+              "key": "00001022",
+              "targetColumn": "supplier_code",
+              "beforeValue": "sup-beta",
+              "proposedValue": "SUP-BETA",
+              "lane": "lane1_deterministic",
+              "permission": "ALLOW",
+              "reason": "Deterministic Lane 1 policy (TRIM.UPPER(supplier_code)) approved for auto-apply.",
+              "formulaOrSource": "TRIM.UPPER(supplier_code)",
+              "epistemicTag": "illustrative",
+              "humanSignedOff": true
+            },
+            {
+              "key": "00001022",
+              "targetColumn": "delay_days",
+              "beforeValue": "0",
+              "proposedValue": "3",
+              "lane": "lane1_deterministic",
+              "permission": "ALLOW",
+              "reason": "Deterministic Lane 1 policy (DATE_DIFF_DAYS(delivery_date, requested_date)) approved for auto-apply.",
+              "formulaOrSource": "DATE_DIFF_DAYS(delivery_date, requested_date)",
+              "epistemicTag": "illustrative",
+              "humanSignedOff": true
+            },
+            {
+              "key": "00001022",
+              "targetColumn": "escalation_level",
+              "beforeValue": "NONE",
+              "proposedValue": "WATCH",
+              "lane": "lane1_deterministic",
+              "permission": "ALLOW",
+              "reason": "Deterministic Lane 1 policy (IF delay_days >= 5 THEN \"ESCALATE\" ELSE IF delay_days >= 3 THEN \"WATCH\" ELSE \"NONE\") approved for auto-apply.",
+              "formulaOrSource": "IF delay_days >= 5 THEN \"ESCALATE\" ELSE IF delay_days >= 3 THEN \"WATCH\" ELSE \"NONE\"",
+              "epistemicTag": "illustrative",
+              "humanSignedOff": true
+            },
+            {
+              "key": "00001023",
+              "targetColumn": "supplier_code",
+              "beforeValue": "SUP-GAMMA",
+              "proposedValue": "SUP-GAMMA",
+              "lane": "lane1_deterministic",
+              "permission": "ALLOW",
+              "reason": "Deterministic Lane 1 policy (TRIM.UPPER(supplier_code)) approved for auto-apply.",
+              "formulaOrSource": "TRIM.UPPER(supplier_code)",
+              "epistemicTag": "illustrative",
+              "humanSignedOff": true
+            },
+            {
+              "key": "00001023",
+              "targetColumn": "delay_days",
+              "beforeValue": "0",
+              "proposedValue": "0",
+              "lane": "lane1_deterministic",
+              "permission": "ALLOW",
+              "reason": "Deterministic Lane 1 policy (DATE_DIFF_DAYS(delivery_date, requested_date)) approved for auto-apply.",
+              "formulaOrSource": "DATE_DIFF_DAYS(delivery_date, requested_date)",
+              "epistemicTag": "illustrative",
+              "humanSignedOff": true
+            },
+            {
+              "key": "00001023",
+              "targetColumn": "escalation_level",
+              "beforeValue": "NONE",
+              "proposedValue": "NONE",
+              "lane": "lane1_deterministic",
+              "permission": "ALLOW",
+              "reason": "Deterministic Lane 1 policy (IF delay_days >= 5 THEN \"ESCALATE\" ELSE IF delay_days >= 3 THEN \"WATCH\" ELSE \"NONE\") approved for auto-apply.",
+              "formulaOrSource": "IF delay_days >= 5 THEN \"ESCALATE\" ELSE IF delay_days >= 3 THEN \"WATCH\" ELSE \"NONE\"",
+              "epistemicTag": "illustrative",
+              "humanSignedOff": true
+            },
+            {
+              "key": "00001024",
+              "targetColumn": "supplier_code",
+              "beforeValue": "sup-delta",
+              "proposedValue": "SUP-DELTA",
+              "lane": "lane1_deterministic",
+              "permission": "ALLOW",
+              "reason": "Deterministic Lane 1 policy (TRIM.UPPER(supplier_code)) approved for auto-apply.",
+              "formulaOrSource": "TRIM.UPPER(supplier_code)",
+              "epistemicTag": "illustrative",
+              "humanSignedOff": true
+            },
+            {
+              "key": "00001024",
+              "targetColumn": "delay_days",
+              "beforeValue": "0",
+              "proposedValue": "0",
+              "lane": "lane1_deterministic",
+              "permission": "ALLOW",
+              "reason": "Deterministic Lane 1 policy (DATE_DIFF_DAYS(delivery_date, requested_date)) approved for auto-apply.",
+              "formulaOrSource": "DATE_DIFF_DAYS(delivery_date, requested_date)",
+              "epistemicTag": "illustrative",
+              "humanSignedOff": true
+            },
+            {
+              "key": "00001024",
+              "targetColumn": "escalation_level",
+              "beforeValue": "NONE",
+              "proposedValue": "NONE",
+              "lane": "lane1_deterministic",
+              "permission": "ALLOW",
+              "reason": "Deterministic Lane 1 policy (IF delay_days >= 5 THEN \"ESCALATE\" ELSE IF delay_days >= 3 THEN \"WATCH\" ELSE \"NONE\") approved for auto-apply.",
+              "formulaOrSource": "IF delay_days >= 5 THEN \"ESCALATE\" ELSE IF delay_days >= 3 THEN \"WATCH\" ELSE \"NONE\"",
+              "epistemicTag": "illustrative",
+              "humanSignedOff": true
+            },
+            {
+              "key": "00001025",
+              "targetColumn": "supplier_code",
+              "beforeValue": " sup-alpha",
+              "proposedValue": "SUP-ALPHA",
+              "lane": "lane1_deterministic",
+              "permission": "ALLOW",
+              "reason": "Deterministic Lane 1 policy (TRIM.UPPER(supplier_code)) approved for auto-apply.",
+              "formulaOrSource": "TRIM.UPPER(supplier_code)",
+              "epistemicTag": "illustrative",
+              "humanSignedOff": true
+            },
+            {
+              "key": "00001025",
+              "targetColumn": "delay_days",
+              "beforeValue": "0",
+              "proposedValue": null,
+              "lane": "lane3_human",
+              "permission": "REVIEW",
+              "reason": "Conflicting evidence notes detected (EV-303, EV-304).",
+              "formulaOrSource": "evidence:EV-303",
+              "evidenceQuote": "Confirmed shipment of 150 units on 2026-03-22.",
+              "evidenceId": "EV-303",
+              "epistemicTag": "live_model",
+              "humanSignedOff": false
+            },
+            {
+              "key": "00001025",
+              "targetColumn": "escalation_level",
+              "beforeValue": "NONE",
+              "proposedValue": null,
+              "lane": "lane3_human",
+              "permission": "REVIEW",
+              "reason": "Downstream policy blocked from auto-apply because upstream dependency is unresolved: delay_days.",
+              "formulaOrSource": "IF delay_days >= 5 THEN \"ESCALATE\" ELSE IF delay_days >= 3 THEN \"WATCH\" ELSE \"NONE\"",
+              "epistemicTag": "illustrative",
+              "humanSignedOff": false
+            },
+            {
+              "key": "00001026",
+              "targetColumn": "supplier_code",
+              "beforeValue": "sup-beta",
+              "proposedValue": "SUP-BETA",
+              "lane": "lane1_deterministic",
+              "permission": "ALLOW",
+              "reason": "Deterministic Lane 1 policy (TRIM.UPPER(supplier_code)) approved for auto-apply.",
+              "formulaOrSource": "TRIM.UPPER(supplier_code)",
+              "epistemicTag": "illustrative",
+              "humanSignedOff": true
+            },
+            {
+              "key": "00001026",
+              "targetColumn": "delay_days",
+              "beforeValue": "0",
+              "proposedValue": "0",
+              "lane": "lane1_deterministic",
+              "permission": "ALLOW",
+              "reason": "Deterministic Lane 1 policy (DATE_DIFF_DAYS(delivery_date, requested_date)) approved for auto-apply.",
+              "formulaOrSource": "DATE_DIFF_DAYS(delivery_date, requested_date)",
+              "epistemicTag": "illustrative",
+              "humanSignedOff": true
+            },
+            {
+              "key": "00001026",
+              "targetColumn": "escalation_level",
+              "beforeValue": "NONE",
+              "proposedValue": "NONE",
+              "lane": "lane1_deterministic",
+              "permission": "ALLOW",
+              "reason": "Deterministic Lane 1 policy (IF delay_days >= 5 THEN \"ESCALATE\" ELSE IF delay_days >= 3 THEN \"WATCH\" ELSE \"NONE\") approved for auto-apply.",
+              "formulaOrSource": "IF delay_days >= 5 THEN \"ESCALATE\" ELSE IF delay_days >= 3 THEN \"WATCH\" ELSE \"NONE\"",
+              "epistemicTag": "illustrative",
+              "humanSignedOff": true
+            },
+            {
+              "key": "00001099",
+              "targetColumn": "supplier_code",
+              "beforeValue": "sup-gamma",
+              "proposedValue": null,
+              "lane": "lane3_human",
+              "permission": "BLOCK",
+              "reason": "Quarantined duplicate key \"00001099\"; auto-apply blocked for human resolution.",
+              "formulaOrSource": "TRIM.UPPER(supplier_code)",
+              "epistemicTag": "illustrative",
+              "humanSignedOff": false
+            },
+            {
+              "key": "00001099",
+              "targetColumn": "delay_days",
+              "beforeValue": "0",
+              "proposedValue": null,
+              "lane": "lane3_human",
+              "permission": "BLOCK",
+              "reason": "Quarantined duplicate key \"00001099\"; auto-apply blocked for human resolution.",
+              "formulaOrSource": "DATE_DIFF_DAYS(delivery_date, requested_date)",
+              "epistemicTag": "illustrative",
+              "humanSignedOff": false
+            },
+            {
+              "key": "00001099",
+              "targetColumn": "escalation_level",
+              "beforeValue": "NONE",
+              "proposedValue": null,
+              "lane": "lane3_human",
+              "permission": "BLOCK",
+              "reason": "Quarantined duplicate key \"00001099\"; auto-apply blocked for human resolution.",
+              "formulaOrSource": "IF delay_days >= 5 THEN \"ESCALATE\" ELSE IF delay_days >= 3 THEN \"WATCH\" ELSE \"NONE\"",
+              "epistemicTag": "illustrative",
+              "humanSignedOff": false
+            },
+            {
+              "key": "00001099",
+              "targetColumn": "supplier_code",
+              "beforeValue": "sup-gamma",
+              "proposedValue": null,
+              "lane": "lane3_human",
+              "permission": "BLOCK",
+              "reason": "Quarantined duplicate key \"00001099\"; auto-apply blocked for human resolution.",
+              "formulaOrSource": "TRIM.UPPER(supplier_code)",
+              "epistemicTag": "illustrative",
+              "humanSignedOff": false
+            },
+            {
+              "key": "00001099",
+              "targetColumn": "delay_days",
+              "beforeValue": "0",
+              "proposedValue": null,
+              "lane": "lane3_human",
+              "permission": "BLOCK",
+              "reason": "Quarantined duplicate key \"00001099\"; auto-apply blocked for human resolution.",
+              "formulaOrSource": "DATE_DIFF_DAYS(delivery_date, requested_date)",
+              "epistemicTag": "illustrative",
+              "humanSignedOff": false
+            },
+            {
+              "key": "00001099",
+              "targetColumn": "escalation_level",
+              "beforeValue": "NONE",
+              "proposedValue": null,
+              "lane": "lane3_human",
+              "permission": "BLOCK",
+              "reason": "Quarantined duplicate key \"00001099\"; auto-apply blocked for human resolution.",
+              "formulaOrSource": "IF delay_days >= 5 THEN \"ESCALATE\" ELSE IF delay_days >= 3 THEN \"WATCH\" ELSE \"NONE\"",
+              "epistemicTag": "illustrative",
+              "humanSignedOff": false
+            }
+          ]
+        },
+        "finance-reconciliation": {
+          "recipe": {
+            "kind": "frozen_recipe_v1",
+            "recipeId": "finance_reconciliation_v1",
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "keyColumns": [
+              "invoice_id"
+            ],
+            "predictorColumns": [
+              "cost_center",
+              "gross_amount",
+              "net_amount",
+              "credit_memo_applied"
+            ],
+            "columnPolicies": [
+              {
+                "targetColumn": "cost_center",
+                "dependencyOrder": 0,
+                "dependsOn": [],
+                "expr": {
+                  "kind": "text_normalize",
+                  "sourceColumn": "cost_center",
+                  "trim": true,
+                  "casing": "upper"
+                },
+                "readableFormula": "TRIM.UPPER(cost_center)",
+                "family": "text",
+                "preferredLane": "lane1_deterministic",
+                "humanApprovedAutoApply": true,
+                "datedExceptions": [],
+                "approvedCandidateId": "cost_center_cand_1"
+              },
+              {
+                "targetColumn": "audit_status",
+                "dependencyOrder": 1,
+                "dependsOn": [],
+                "expr": {
+                  "kind": "conditional",
+                  "predicate": {
+                    "kind": "compare_num",
+                    "column": "gross_amount",
+                    "op": ">=",
+                    "threshold": 5000
+                  },
+                  "thenExpr": {
+                    "kind": "literal",
+                    "value": "FINANCE_REVIEW"
+                  },
+                  "elseExpr": {
+                    "kind": "literal",
+                    "value": "AUTO_CLEAR"
+                  }
+                },
+                "readableFormula": "IF gross_amount >= 5000 THEN \"FINANCE_REVIEW\" ELSE \"AUTO_CLEAR\"",
+                "family": "conditional",
+                "preferredLane": "lane1_deterministic",
+                "humanApprovedAutoApply": true,
+                "datedExceptions": [],
+                "approvedCandidateId": "audit_status_cand_2"
+              }
+            ]
+          },
+          "questions": [
+            {
+              "question": {
+                "id": "q_audit_status_counterfactual_gross_amount=4900",
+                "targetColumn": "audit_status",
+                "source": "counterfactual",
+                "rowValues": {
+                  "invoice_id": "00904202",
+                  "cost_center": "CC-AMER-01",
+                  "gross_amount": "4900",
+                  "net_amount": "5100.00",
+                  "credit_memo_applied": "0.00",
+                  "audit_status": "CLEAR"
+                },
+                "promptText": "If a row has cost_center=CC-AMER-01, gross_amount=4900, net_amount=5100.00, credit_memo_applied=0.00, what should \"audit_status\" be?",
+                "qScore": 16,
+                "candidateCount": 8,
+                "optionBuckets": [
+                  {
+                    "predictedOutput": "AUTO_CLEAR",
+                    "candidateIds": [
+                      "audit_status_cand_1",
+                      "audit_status_cand_2",
+                      "audit_status_cand_3",
+                      "audit_status_cand_4"
+                    ],
+                    "formulas": [
+                      "IF gross_amount >= 4901 THEN \"FINANCE_REVIEW\" ELSE \"AUTO_CLEAR\"",
+                      "IF gross_amount >= 5000 THEN \"FINANCE_REVIEW\" ELSE \"AUTO_CLEAR\"",
+                      "IF gross_amount >= 5099 THEN \"FINANCE_REVIEW\" ELSE \"AUTO_CLEAR\"",
+                      "IF gross_amount >= 5100 THEN \"FINANCE_REVIEW\" ELSE \"AUTO_CLEAR\""
+                    ]
+                  },
+                  {
+                    "predictedOutput": "FINANCE_REVIEW",
+                    "candidateIds": [
+                      "audit_status_cand_5",
+                      "audit_status_cand_6",
+                      "audit_status_cand_7",
+                      "audit_status_cand_8"
+                    ],
+                    "formulas": [
+                      "IF net_amount >= 4901 THEN \"FINANCE_REVIEW\" ELSE \"AUTO_CLEAR\"",
+                      "IF net_amount >= 5000 THEN \"FINANCE_REVIEW\" ELSE \"AUTO_CLEAR\"",
+                      "IF net_amount >= 5099 THEN \"FINANCE_REVIEW\" ELSE \"AUTO_CLEAR\"",
+                      "IF net_amount >= 5100 THEN \"FINANCE_REVIEW\" ELSE \"AUTO_CLEAR\""
+                    ]
+                  }
+                ],
+                "changedFieldsFromClosestRow": 1
+              },
+              "groups": 3,
+              "answer": "AUTO_CLEAR",
+              "survivors": 4
+            }
+          ],
+          "traces": [
+            {
+              "key": "00904301",
+              "targetColumn": "cost_center",
+              "beforeValue": " cc-emea-01 ",
+              "proposedValue": "CC-EMEA-01",
+              "lane": "lane1_deterministic",
+              "permission": "ALLOW",
+              "reason": "Deterministic Lane 1 policy (TRIM.UPPER(cost_center)) approved for auto-apply.",
+              "formulaOrSource": "TRIM.UPPER(cost_center)",
+              "epistemicTag": "illustrative",
+              "humanSignedOff": true
+            },
+            {
+              "key": "00904301",
+              "targetColumn": "audit_status",
+              "beforeValue": "CLEAR",
+              "proposedValue": "AUTO_CLEAR",
+              "lane": "lane1_deterministic",
+              "permission": "ALLOW",
+              "reason": "Deterministic Lane 1 policy (IF gross_amount >= 5000 THEN \"FINANCE_REVIEW\" ELSE \"AUTO_CLEAR\") approved for auto-apply.",
+              "formulaOrSource": "IF gross_amount >= 5000 THEN \"FINANCE_REVIEW\" ELSE \"AUTO_CLEAR\"",
+              "epistemicTag": "illustrative",
+              "humanSignedOff": true
+            },
+            {
+              "key": "00904302",
+              "targetColumn": "cost_center",
+              "beforeValue": "cc-amer-01",
+              "proposedValue": "CC-AMER-01",
+              "lane": "lane1_deterministic",
+              "permission": "ALLOW",
+              "reason": "Deterministic Lane 1 policy (TRIM.UPPER(cost_center)) approved for auto-apply.",
+              "formulaOrSource": "TRIM.UPPER(cost_center)",
+              "epistemicTag": "illustrative",
+              "humanSignedOff": true
+            },
+            {
+              "key": "00904302",
+              "targetColumn": "audit_status",
+              "beforeValue": "CLEAR",
+              "proposedValue": "FINANCE_REVIEW",
+              "lane": "lane1_deterministic",
+              "permission": "ALLOW",
+              "reason": "Deterministic Lane 1 policy (IF gross_amount >= 5000 THEN \"FINANCE_REVIEW\" ELSE \"AUTO_CLEAR\") approved for auto-apply.",
+              "formulaOrSource": "IF gross_amount >= 5000 THEN \"FINANCE_REVIEW\" ELSE \"AUTO_CLEAR\"",
+              "epistemicTag": "illustrative",
+              "humanSignedOff": true
+            },
+            {
+              "key": "00904303",
+              "targetColumn": "cost_center",
+              "beforeValue": "CC-APAC-01",
+              "proposedValue": "CC-APAC-01",
+              "lane": "lane1_deterministic",
+              "permission": "ALLOW",
+              "reason": "Deterministic Lane 1 policy (TRIM.UPPER(cost_center)) approved for auto-apply.",
+              "formulaOrSource": "TRIM.UPPER(cost_center)",
+              "epistemicTag": "illustrative",
+              "humanSignedOff": true
+            },
+            {
+              "key": "00904303",
+              "targetColumn": "audit_status",
+              "beforeValue": "CLEAR",
+              "proposedValue": "FINANCE_REVIEW",
+              "lane": "lane1_deterministic",
+              "permission": "ALLOW",
+              "reason": "Deterministic Lane 1 policy (IF gross_amount >= 5000 THEN \"FINANCE_REVIEW\" ELSE \"AUTO_CLEAR\") approved for auto-apply.",
+              "formulaOrSource": "IF gross_amount >= 5000 THEN \"FINANCE_REVIEW\" ELSE \"AUTO_CLEAR\"",
+              "epistemicTag": "illustrative",
+              "humanSignedOff": true
+            },
+            {
+              "key": "00904304",
+              "targetColumn": "cost_center",
+              "beforeValue": " cc-emea-02",
+              "proposedValue": "CC-EMEA-02",
+              "lane": "lane1_deterministic",
+              "permission": "ALLOW",
+              "reason": "Deterministic Lane 1 policy (TRIM.UPPER(cost_center)) approved for auto-apply.",
+              "formulaOrSource": "TRIM.UPPER(cost_center)",
+              "epistemicTag": "illustrative",
+              "humanSignedOff": true
+            },
+            {
+              "key": "00904304",
+              "targetColumn": "audit_status",
+              "beforeValue": "CLEAR",
+              "proposedValue": "AUTO_CLEAR",
+              "lane": "lane1_deterministic",
+              "permission": "ALLOW",
+              "reason": "Deterministic Lane 1 policy (IF gross_amount >= 5000 THEN \"FINANCE_REVIEW\" ELSE \"AUTO_CLEAR\") approved for auto-apply.",
+              "formulaOrSource": "IF gross_amount >= 5000 THEN \"FINANCE_REVIEW\" ELSE \"AUTO_CLEAR\"",
+              "epistemicTag": "illustrative",
+              "humanSignedOff": true
+            }
+          ]
+        }
+      }
+    },
+    "calls": [
+      {
+        "arm": "A",
+        "pack": "bpi2019",
+        "request": {
+          "model": "qwen3-vl:2b-thinking-Q4_K_M/text-only-qwen3",
+          "temperature": 0,
+          "response_format": {
+            "type": "json_object"
+          },
+          "messages": [
+            {
+              "role": "system",
+              "content": "Infer changes from the training CSV pairs. Predict the final targets as JSON, one prediction per input row in input order, including repeated keys. Return {\"ambiguous\":boolean,\"reason\":string,\"predictions\":[\"FLAG\" or \"NORMAL\", ...]}. ambiguous means that multiple rules fit training equally well. Explain your answer. "
+            },
+            {
+              "role": "user",
+              "content": "{\"keys\":[\"date\"],\"targets\":[\"high_volume_flag\"],\"training\":[{\"rawCsv\":\"date,po_lines_created,goods_received,invoices_received,invoices_cleared\\r\\n2018-01-01,0,0,0,0\\r\\n2018-01-02,9,0,0,0\\r\\n2018-01-03,11,3,0,0\\r\\n2018-01-04,11,1,3,0\\r\\n2018-01-05,30,1,6,0\\r\\n2018-01-06,0,0,0,0\\r\\n2018-01-07,0,0,0,0\\r\\n2018-01-08,17,18,7,0\\r\\n2018-01-09,21,7,12,0\\r\\n2018-01-10,48,14,0,0\\r\\n2018-01-11,13,15,25,0\\r\\n2018-01-12,23,30,17,0\\r\\n2018-01-13,0,0,0,0\\r\\n2018-01-14,0,0,0,0\\r\\n2018-01-15,25,23,3,0\\r\\n2018-01-16,13,11,8,0\\r\\n2018-01-17,15,12,1,0\\r\\n2018-01-18,18,7,7,0\\r\\n2018-01-19,23,2,1,0\\r\\n2018-01-20,0,0,0,0\\r\\n2018-01-21,0,0,0,0\\r\\n2018-01-22,34,33,38,0\\r\\n2018-01-23,21,42,17,0\\r\\n2018-01-24,20,24,21,0\\r\\n2018-01-25,29,20,2,9\\r\\n2018-01-26,19,3,0,0\\r\\n2018-01-27,0,0,0,0\\r\\n2018-01-28,0,0,0,0\\r\\n2018-01-29,40,22,2,0\\r\\n2018-01-30,16,28,30,0\\r\\n2018-01-31,20,32,18,0\\r\\n\",\"finalCsv\":\"date,po_lines_created,goods_received,invoices_received,invoices_cleared,high_volume_flag\\r\\n2018-01-01,0,0,0,0,NORMAL\\r\\n2018-01-02,9,0,0,0,NORMAL\\r\\n2018-01-03,11,3,0,0,FLAG\\r\\n2018-01-04,11,1,3,0,FLAG\\r\\n2018-01-05,30,1,6,0,FLAG\\r\\n2018-01-06,0,0,0,0,NORMAL\\r\\n2018-01-07,0,0,0,0,NORMAL\\r\\n2018-01-08,17,18,7,0,FLAG\\r\\n2018-01-09,21,7,12,0,FLAG\\r\\n2018-01-10,48,14,0,0,FLAG\\r\\n2018-01-11,13,15,25,0,FLAG\\r\\n2018-01-12,23,30,17,0,FLAG\\r\\n2018-01-13,0,0,0,0,NORMAL\\r\\n2018-01-14,0,0,0,0,NORMAL\\r\\n2018-01-15,25,23,3,0,FLAG\\r\\n2018-01-16,13,11,8,0,FLAG\\r\\n2018-01-17,15,12,1,0,FLAG\\r\\n2018-01-18,18,7,7,0,FLAG\\r\\n2018-01-19,23,2,1,0,FLAG\\r\\n2018-01-20,0,0,0,0,NORMAL\\r\\n2018-01-21,0,0,0,0,NORMAL\\r\\n2018-01-22,34,33,38,0,FLAG\\r\\n2018-01-23,21,42,17,0,FLAG\\r\\n2018-01-24,20,24,21,0,FLAG\\r\\n2018-01-25,29,20,2,9,FLAG\\r\\n2018-01-26,19,3,0,0,FLAG\\r\\n2018-01-27,0,0,0,0,NORMAL\\r\\n2018-01-28,0,0,0,0,NORMAL\\r\\n2018-01-29,40,22,2,0,FLAG\\r\\n2018-01-30,16,28,30,0,FLAG\\r\\n2018-01-31,20,32,18,0,FLAG\\r\\n\"},{\"rawCsv\":\"date,po_lines_created,goods_received,invoices_received,invoices_cleared\\r\\n2018-02-01,20,18,33,64\\r\\n2018-02-02,27,27,13,0\\r\\n2018-02-03,0,0,0,0\\r\\n2018-02-04,0,0,0,0\\r\\n2018-02-05,26,16,12,1\\r\\n2018-02-06,14,53,21,0\\r\\n2018-02-07,49,26,15,0\\r\\n2018-02-08,23,7,7,41\\r\\n2018-02-09,46,26,13,0\\r\\n2018-02-10,0,0,1,0\\r\\n2018-02-11,0,0,0,0\\r\\n2018-02-12,50,19,16,0\\r\\n2018-02-13,21,27,28,0\\r\\n2018-02-14,20,30,30,0\\r\\n2018-02-15,21,26,13,31\\r\\n2018-02-16,29,10,1,0\\r\\n2018-02-17,0,0,0,0\\r\\n2018-02-18,0,0,0,0\\r\\n2018-02-19,28,21,1,0\\r\\n2018-02-20,11,13,22,0\\r\\n2018-02-21,37,42,9,0\\r\\n2018-02-22,22,11,5,145\\r\\n2018-02-23,25,35,10,1\\r\\n2018-02-24,0,0,0,0\\r\\n2018-02-25,0,0,0,0\\r\\n2018-02-26,26,30,14,0\\r\\n2018-02-27,19,40,83,0\\r\\n2018-02-28,23,28,33,0\\r\\n\",\"finalCsv\":\"date,po_lines_created,goods_received,invoices_received,invoices_cleared,high_volume_flag\\r\\n2018-02-01,20,18,33,64,FLAG\\r\\n2018-02-02,27,27,13,0,FLAG\\r\\n2018-02-03,0,0,0,0,NORMAL\\r\\n2018-02-04,0,0,0,0,NORMAL\\r\\n2018-02-05,26,16,12,1,FLAG\\r\\n2018-02-06,14,53,21,0,FLAG\\r\\n2018-02-07,49,26,15,0,FLAG\\r\\n2018-02-08,23,7,7,41,FLAG\\r\\n2018-02-09,46,26,13,0,FLAG\\r\\n2018-02-10,0,0,1,0,NORMAL\\r\\n2018-02-11,0,0,0,0,NORMAL\\r\\n2018-02-12,50,19,16,0,FLAG\\r\\n2018-02-13,21,27,28,0,FLAG\\r\\n2018-02-14,20,30,30,0,FLAG\\r\\n2018-02-15,21,26,13,31,FLAG\\r\\n2018-02-16,29,10,1,0,FLAG\\r\\n2018-02-17,0,0,0,0,NORMAL\\r\\n2018-02-18,0,0,0,0,NORMAL\\r\\n2018-02-19,28,21,1,0,FLAG\\r\\n2018-02-20,11,13,22,0,FLAG\\r\\n2018-02-21,37,42,9,0,FLAG\\r\\n2018-02-22,22,11,5,145,FLAG\\r\\n2018-02-23,25,35,10,1,FLAG\\r\\n2018-02-24,0,0,0,0,NORMAL\\r\\n2018-02-25,0,0,0,0,NORMAL\\r\\n2018-02-26,26,30,14,0,FLAG\\r\\n2018-02-27,19,40,83,0,FLAG\\r\\n2018-02-28,23,28,33,0,FLAG\\r\\n\"}],\"march\":\"date,po_lines_created,goods_received,invoices_received,invoices_cleared\\r\\n2018-03-01,10,3,0,77\\r\\n2018-03-02,34,22,0,0\\r\\n2018-03-03,0,0,0,0\\r\\n2018-03-04,0,0,0,0\\r\\n2018-03-05,18,28,11,2\\r\\n2018-03-06,25,39,21,0\\r\\n2018-03-07,30,36,68,0\\r\\n2018-03-08,21,24,14,96\\r\\n2018-03-09,18,5,34,0\\r\\n2018-03-10,0,0,1,0\\r\\n2018-03-11,0,0,0,0\\r\\n2018-03-12,20,22,35,0\\r\\n2018-03-13,32,16,9,7\\r\\n2018-03-14,22,41,2,0\\r\\n2018-03-15,18,5,12,84\\r\\n2018-03-16,32,21,4,0\\r\\n2018-03-17,0,0,5,0\\r\\n2018-03-18,1,0,0,0\\r\\n2018-03-19,32,15,14,0\\r\\n2018-03-20,22,16,37,0\\r\\n2018-03-21,43,33,3,19\\r\\n2018-03-22,32,4,3,76\\r\\n2018-03-23,54,27,2,0\\r\\n2018-03-24,0,0,1,4\\r\\n2018-03-25,0,0,0,0\\r\\n2018-03-26,34,69,14,0\\r\\n2018-03-27,17,18,14,0\\r\\n2018-03-28,47,45,19,0\\r\\n2018-03-29,12,4,74,107\\r\\n2018-03-30,32,25,45,0\\r\\n2018-03-31,5,0,0,0\\r\\n\",\"followUpAfterMarch\":\"date,po_lines_created,goods_received,invoices_received,invoices_cleared\\r\\n2018-04-01,0,0,0,0\\r\\n2018-04-02,0,0,0,0\\r\\n2018-04-03,15,13,60,0\\r\\n2018-04-04,28,61,11,0\\r\\n2018-04-05,13,4,21,76\\r\\n2018-04-06,46,39,36,0\\r\\n2018-04-07,0,0,0,0\\r\\n2018-04-08,0,0,0,0\\r\\n2018-04-09,23,18,50,0\\r\\n2018-04-10,35,46,49,0\\r\\n2018-04-11,44,33,0,0\\r\\n2018-04-12,19,42,8,84\\r\\n2018-04-13,27,29,28,0\\r\\n2018-04-14,0,0,0,0\\r\\n2018-04-15,0,0,0,0\\r\\n2018-04-16,23,20,37,0\\r\\n2018-04-17,17,39,12,0\\r\\n2018-04-18,34,12,39,1\\r\\n2018-04-19,31,22,34,110\\r\\n2018-04-20,18,16,25,0\\r\\n2018-04-21,0,0,0,0\\r\\n2018-04-22,0,0,0,0\\r\\n2018-04-23,36,12,33,0\\r\\n2018-04-24,27,47,18,0\\r\\n2018-04-25,68,55,5,0\\r\\n2018-04-26,34,3,6,140\\r\\n2018-04-27,3,5,64,0\\r\\n2018-04-28,0,0,0,0\\r\\n2018-04-29,0,0,0,0\\r\\n2018-04-30,21,62,8,0\\r\\n2018-05-01,37,30,11,0\\r\\n2018-05-02,36,39,9,0\\r\\n2018-05-03,15,8,26,30\\r\\n2018-05-04,42,20,2,0\\r\\n2018-05-05,0,0,0,0\\r\\n2018-05-06,1,0,0,0\\r\\n2018-05-07,10,26,15,0\\r\\n2018-05-08,25,11,25,0\\r\\n2018-05-09,58,55,37,185\\r\\n2018-05-10,1,5,2,0\\r\\n2018-05-11,11,15,6,0\\r\\n2018-05-12,0,0,0,0\\r\\n2018-05-13,0,0,0,0\\r\\n2018-05-14,16,34,16,0\\r\\n2018-05-15,37,30,49,0\\r\\n2018-05-16,25,16,2,5\\r\\n2018-05-17,34,10,4,143\\r\\n2018-05-18,42,76,6,0\\r\\n2018-05-19,0,2,0,0\\r\\n2018-05-20,0,7,0,0\\r\\n2018-05-21,7,2,19,0\\r\\n2018-05-22,16,23,89,0\\r\\n2018-05-23,23,24,34,0\\r\\n2018-05-24,42,22,13,139\\r\\n2018-05-25,36,46,5,0\\r\\n2018-05-26,0,0,0,0\\r\\n2018-05-27,0,0,0,0\\r\\n2018-05-28,21,23,9,0\\r\\n2018-05-29,58,58,24,0\\r\\n2018-05-30,53,15,43,0\\r\\n2018-05-31,14,17,22,62\\r\\n2018-06-01,23,57,19,0\\r\\n2018-06-02,0,0,0,0\\r\\n2018-06-03,0,0,0,0\\r\\n2018-06-04,17,29,2,0\\r\\n2018-06-05,11,18,12,0\\r\\n2018-06-06,60,16,50,0\\r\\n2018-06-07,13,4,47,140\\r\\n2018-06-08,44,30,8,1\\r\\n2018-06-09,0,0,0,0\\r\\n2018-06-10,0,0,0,0\\r\\n2018-06-11,42,22,11,0\\r\\n2018-06-12,20,31,21,0\\r\\n2018-06-13,27,83,42,0\\r\\n2018-06-14,33,34,3,101\\r\\n2018-06-15,33,11,78,0\\r\\n2018-06-16,0,0,0,0\\r\\n2018-06-17,0,0,0,0\\r\\n2018-06-18,30,25,12,0\\r\\n2018-06-19,31,49,39,0\\r\\n2018-06-20,18,16,13,0\\r\\n2018-06-21,22,31,9,86\\r\\n2018-06-22,45,37,1,0\\r\\n2018-06-23,0,0,0,0\\r\\n2018-06-24,0,0,0,0\\r\\n2018-06-25,46,21,11,0\\r\\n2018-06-26,16,33,8,0\\r\\n2018-06-27,27,28,4,0\\r\\n2018-06-28,43,34,69,150\\r\\n2018-06-29,33,34,32,14\\r\\n2018-06-30,0,0,0,0\\r\\n2018-07-01,0,0,0,0\\r\\n2018-07-02,21,22,21,0\\r\\n2018-07-03,28,27,51,0\\r\\n2018-07-04,59,36,60,0\\r\\n2018-07-05,24,6,8,142\\r\\n2018-07-06,31,3,20,25\\r\\n2018-07-07,0,0,0,0\\r\\n2018-07-08,0,0,0,0\\r\\n2018-07-09,20,36,1,0\\r\\n2018-07-10,28,43,35,0\\r\\n2018-07-11,29,39,13,0\\r\\n2018-07-12,26,6,32,88\\r\\n2018-07-13,46,43,11,0\\r\\n2018-07-14,0,0,0,0\\r\\n2018-07-15,0,0,0,0\\r\\n2018-07-16,24,11,37,0\\r\\n2018-07-17,19,9,66,12\\r\\n2018-07-18,20,28,20,0\\r\\n2018-07-19,25,45,4,71\\r\\n2018-07-20,31,13,27,0\\r\\n2018-07-21,0,0,0,0\\r\\n2018-07-22,0,0,0,0\\r\\n2018-07-23,13,8,71,0\\r\\n2018-07-24,46,23,69,0\\r\\n2018-07-25,45,49,10,0\\r\\n2018-07-26,14,24,13,213\\r\\n2018-07-27,19,55,21,0\\r\\n2018-07-28,0,0,0,0\\r\\n2018-07-29,0,0,0,0\\r\\n2018-07-30,18,10,46,14\\r\\n2018-07-31,3,21,33,0\\r\\n2018-08-01,19,16,3,0\\r\\n2018-08-02,18,17,23,61\\r\\n2018-08-03,20,13,12,0\\r\\n2018-08-04,2,0,0,0\\r\\n2018-08-05,0,0,0,0\\r\\n2018-08-06,12,8,14,0\\r\\n2018-08-07,8,26,12,0\\r\\n2018-08-08,27,13,14,0\\r\\n2018-08-09,18,8,4,109\\r\\n2018-08-10,47,16,8,0\\r\\n2018-08-11,0,0,0,0\\r\\n2018-08-12,0,0,0,0\\r\\n2018-08-13,15,68,22,0\\r\\n2018-08-14,15,36,60,0\\r\\n2018-08-15,18,50,34,0\\r\\n2018-08-16,16,8,22,91\\r\\n2018-08-17,28,21,16,0\\r\\n2018-08-18,0,0,0,0\\r\\n2018-08-19,0,0,0,0\\r\\n2018-08-20,25,7,68,1\\r\\n2018-08-21,31,37,31,0\\r\\n2018-08-22,36,50,6,0\\r\\n2018-08-23,6,29,34,62\\r\\n2018-08-24,49,5,6,1\\r\\n2018-08-25,0,0,0,0\\r\\n2018-08-26,0,0,0,0\\r\\n2018-08-27,35,24,7,0\\r\\n2018-08-28,28,7,61,0\\r\\n2018-08-29,25,38,20,0\\r\\n2018-08-30,13,20,36,185\\r\\n2018-08-31,27,35,4,0\\r\\n2018-09-01,0,0,0,0\\r\\n2018-09-02,0,0,0,0\\r\\n2018-09-03,31,15,20,0\\r\\n2018-09-04,15,28,36,0\\r\\n2018-09-05,24,37,68,0\\r\\n2018-09-06,18,20,23,129\\r\\n2018-09-07,25,13,12,0\\r\\n2018-09-08,0,0,0,0\\r\\n2018-09-09,0,4,0,0\\r\\n2018-09-10,56,39,44,0\\r\\n2018-09-11,11,25,25,3\\r\\n2018-09-12,27,30,22,0\\r\\n2018-09-13,22,6,22,69\\r\\n2018-09-14,19,2,37,18\\r\\n2018-09-15,0,0,0,0\\r\\n2018-09-16,0,0,0,0\\r\\n2018-09-17,28,65,25,1\\r\\n2018-09-18,15,14,13,0\\r\\n2018-09-19,23,25,35,19\\r\\n2018-09-20,17,13,5,97\\r\\n2018-09-21,25,27,20,0\\r\\n2018-09-22,0,0,0,0\\r\\n2018-09-23,0,0,0,0\\r\\n2018-09-24,23,25,14,0\\r\\n2018-09-25,15,16,33,0\\r\\n2018-09-26,23,27,27,0\\r\\n2018-09-27,34,32,43,0\\r\\n2018-09-28,43,15,14,131\\r\\n2018-09-29,0,0,0,0\\r\\n2018-09-30,0,0,0,0\\r\\n2018-10-01,26,7,14,0\\r\\n2018-10-02,16,45,12,0\\r\\n2018-10-03,26,19,10,0\\r\\n2018-10-04,34,6,5,104\\r\\n2018-10-05,22,41,14,0\\r\\n2018-10-06,0,0,0,0\\r\\n2018-10-07,0,0,0,0\\r\\n2018-10-08,12,16,50,0\\r\\n2018-10-09,16,11,51,0\\r\\n2018-10-10,7,13,50,0\\r\\n2018-10-11,20,11,21,72\\r\\n2018-10-12,24,8,15,0\\r\\n2018-10-13,0,0,0,0\\r\\n2018-10-14,0,0,0,0\\r\\n2018-10-15,26,51,19,0\\r\\n2018-10-16,36,35,31,0\\r\\n2018-10-17,29,19,1,0\\r\\n2018-10-18,9,14,19,79\\r\\n2018-10-19,25,30,2,0\\r\\n2018-10-20,0,0,0,0\\r\\n2018-10-21,0,0,0,0\\r\\n2018-10-22,20,30,24,0\\r\\n2018-10-23,15,11,18,0\\r\\n2018-10-24,26,29,32,1\\r\\n2018-10-25,28,3,19,0\\r\\n2018-10-26,25,1,3,134\\r\\n2018-10-27,0,0,0,0\\r\\n2018-10-28,0,0,0,0\\r\\n2018-10-29,21,28,17,0\\r\\n2018-10-30,23,28,17,0\\r\\n2018-10-31,124,21,9,1\\r\\n2018-11-01,13,63,18,61\\r\\n2018-11-02,25,24,23,0\\r\\n2018-11-03,1,0,0,0\\r\\n2018-11-04,0,0,0,0\\r\\n2018-11-05,18,11,0,0\\r\\n2018-11-06,11,17,0,0\\r\\n2018-11-07,27,19,65,0\\r\\n2018-11-08,13,13,0,103\\r\\n2018-11-09,36,52,0,0\\r\\n2018-11-10,0,0,0,0\\r\\n2018-11-11,0,0,0,0\\r\\n2018-11-12,20,19,38,0\\r\\n2018-11-13,32,6,40,0\\r\\n2018-11-14,46,46,34,0\\r\\n2018-11-15,17,9,21,66\\r\\n2018-11-16,24,35,47,0\\r\\n2018-11-17,0,0,0,0\\r\\n2018-11-18,0,0,0,0\\r\\n2018-11-19,32,21,65,0\\r\\n2018-11-20,14,41,16,0\\r\\n2018-11-21,30,9,10,0\\r\\n2018-11-22,30,34,11,118\\r\\n2018-11-23,21,15,2,1\\r\\n2018-11-24,0,0,0,0\\r\\n2018-11-25,0,0,0,0\\r\\n2018-11-26,46,44,29,0\\r\\n2018-11-27,10,26,35,4\\r\\n2018-11-28,32,15,49,0\\r\\n2018-11-29,41,26,12,133\\r\\n2018-11-30,123,14,11,5\\r\\n2018-12-01,0,0,0,0\\r\\n2018-12-02,0,0,0,0\\r\\n2018-12-03,27,15,32,0\\r\\n2018-12-04,14,15,22,0\\r\\n2018-12-05,16,13,10,0\\r\\n2018-12-06,23,54,9,0\\r\\n2018-12-07,38,95,46,228\\r\\n2018-12-08,0,0,0,0\\r\\n2018-12-09,0,0,0,0\\r\\n2018-12-10,34,13,94,0\\r\\n2018-12-11,18,13,20,0\\r\\n2018-12-12,21,19,12,0\\r\\n2018-12-13,34,16,26,10\\r\\n2018-12-14,22,28,23,0\\r\\n2018-12-15,0,0,0,0\\r\\n2018-12-16,0,0,0,0\\r\\n2018-12-17,19,25,33,4\\r\\n2018-12-18,19,25,25,0\\r\\n2018-12-19,42,53,40,0\\r\\n2018-12-20,25,3,7,1\\r\\n2018-12-21,6,24,13,0\\r\\n2018-12-22,0,0,0,0\\r\\n2018-12-23,0,0,0,0\\r\\n2018-12-24,0,0,18,0\\r\\n2018-12-25,0,0,0,0\\r\\n2018-12-26,0,0,0,0\\r\\n2018-12-27,4,12,28,0\\r\\n2018-12-28,0,0,1,0\\r\\n2018-12-29,0,0,0,0\\r\\n2018-12-30,0,0,0,0\\r\\n2018-12-31,14,0,25,0\\r\\n\"}"
+            }
+          ]
+        },
+        "response": {
+          "model": "qwen3-vl:2b-thinking-Q4_K_M/text-only-qwen3",
+          "usage": {
+            "prompt_tokens": 9649,
+            "completion_tokens": 658,
+            "total_tokens": 10307
+          },
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "message": {
+                "content": "{\"ambiguous\":true,\"reason\":\"The training data shows that the 'high_volume_flag' target is consistently set to 'FLAG' for all rows where the 'po_lines_created' column is 0, \",\"predictions\":[\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\"]}"
+              }
+            }
+          ],
+          "grammarSha256": "a6ffcd87fac59704c5329fad53002e16d674e0e1a97aff04d0d04509fbaf4187"
+        }
+      },
+      {
+        "arm": "A",
+        "pack": "supplier-rescheduling",
+        "request": {
+          "model": "qwen3-vl:2b-thinking-Q4_K_M/text-only-qwen3",
+          "temperature": 0,
+          "response_format": {
+            "type": "json_object"
+          },
+          "messages": [
+            {
+              "role": "system",
+              "content": "Infer changes from the training CSV pairs. Predict the final targets as JSON, one prediction per input row in input order, including repeated keys. Return {\"predictions\":[{\"key\":string,\"values\":{target:string,...},\"permission\":\"ALLOW\" or \"REVIEW\" or \"BLOCK\",\"reason\":string}, ...]}. Use the listed target names. ALLOW applies the update, REVIEW defers it, BLOCK quarantines it. "
+            },
+            {
+              "role": "user",
+              "content": "{\"keys\":[\"po_line_id\"],\"targets\":[\"supplier_code\",\"delay_days\",\"escalation_level\"],\"training\":[{\"rawCsv\":\"po_line_id,supplier_code,requested_date,delivery_date,ordered_qty,delay_days,escalation_level,commercial_override\\n00001001,sup-alpha ,2026-01-12,2026-01-12,200,0,NONE,NO\\n00001002, SUP-BETA,2026-01-14,2026-01-17,150,0,NONE,NO\\n00001003,sup-gamma,2026-01-15,2026-01-23,300,0,NONE,NO\\n00001004,SUP-ALPHA,2026-01-18,2026-01-18,120,0,NONE,NO\\n00001005, sup-delta ,2026-01-20,2026-01-24,80,0,NONE,NO\\n00001006,sup-beta,2026-01-22,2026-01-30,500,0,NONE,NO\\n00001007,SUP-GAMMA,2026-01-25,2026-01-27,90,0,NONE,NO\\n00001008,sup-delta,2026-01-28,2026-02-05,400,0,NONE,NO\\n\",\"finalCsv\":\"po_line_id,supplier_code,requested_date,delivery_date,ordered_qty,delay_days,escalation_level,commercial_override\\n00001001,SUP-ALPHA,2026-01-12,2026-01-12,200,0,NONE,NO\\n00001002,SUP-BETA,2026-01-14,2026-01-17,150,3,WATCH,NO\\n00001003,SUP-GAMMA,2026-01-15,2026-01-23,300,8,ESCALATE,NO\\n00001004,SUP-ALPHA,2026-01-18,2026-01-18,120,0,NONE,NO\\n00001005,SUP-DELTA,2026-01-20,2026-01-24,80,4,WATCH,NO\\n00001006,SUP-BETA,2026-01-22,2026-01-30,500,8,ESCALATE,NO\\n00001007,SUP-GAMMA,2026-01-25,2026-01-27,90,2,NONE,NO\\n00001008,SUP-DELTA,2026-01-28,2026-02-05,400,8,ESCALATE,NO\\n\"},{\"rawCsv\":\"po_line_id,supplier_code,requested_date,delivery_date,ordered_qty,delay_days,escalation_level,commercial_override\\n00001011, sup-alpha,2026-02-02,2026-02-02,250,0,NONE,NO\\n00001012,sup-beta ,2026-02-04,2026-02-09,180,0,NONE,NO\\n00001013,SUP-GAMMA,2026-02-06,2026-02-13,600,0,NONE,NO\\n00001014,sup-delta,2026-02-09,2026-02-11,140,0,NONE,NO\\n00001015,sup-alpha,2026-02-12,2026-02-19,220,0,NONE,NO\\n00001016, SUP-BETA ,2026-02-14,2026-02-17,310,0,NONE,NO\\n00001017,sup-gamma,2026-02-18,2026-02-20,75,0,NONE,NO\\n00001018,SUP-DELTA,2026-02-21,2026-02-28,450,0,NONE,NO\\n\",\"finalCsv\":\"po_line_id,supplier_code,requested_date,delivery_date,ordered_qty,delay_days,escalation_level,commercial_override\\n00001011,SUP-ALPHA,2026-02-02,2026-02-02,250,0,NONE,NO\\n00001012,SUP-BETA,2026-02-04,2026-02-09,180,5,ESCALATE,NO\\n00001013,SUP-GAMMA,2026-02-06,2026-02-13,600,7,ESCALATE,NO\\n00001014,SUP-DELTA,2026-02-09,2026-02-11,140,2,NONE,NO\\n00001015,SUP-ALPHA,2026-02-12,2026-02-19,220,7,ESCALATE,NO\\n00001016,SUP-BETA,2026-02-14,2026-02-17,310,3,WATCH,NO\\n00001017,SUP-GAMMA,2026-02-18,2026-02-20,75,2,NONE,NO\\n00001018,SUP-DELTA,2026-02-21,2026-02-28,450,7,ESCALATE,NO\\n\"}],\"march\":\"po_line_id,supplier_code,requested_date,delivery_date,ordered_qty,delay_days,escalation_level,commercial_override\\n00001021, sup-alpha ,2026-03-10,2026-03-10,200,0,NONE,NO\\n00001022,sup-beta,2026-03-12,2026-03-15,160,0,NONE,NO\\n00001023,SUP-GAMMA,2026-03-14,2026-03-14,200,0,NONE,NO\\n00001024,sup-delta,2026-03-15,2026-03-15,300,0,NONE,NO\\n00001025, sup-alpha,2026-03-16,2026-03-16,150,0,NONE,NO\\n00001026,sup-beta,2026-03-18,2026-03-18,500,0,NONE,NO\\n00001099,sup-gamma,2026-03-19,2026-03-21,100,0,NONE,NO\\n00001099,sup-gamma,2026-03-19,2026-03-26,100,0,NONE,NO\\n\",\"notes\":\"evidence_id,business_key,timestamp,source,text\\nEV-301,00001023,2026-03-13T09:15:00Z,supplier_email,\\\"We can still deliver the first 120 pieces on Friday 2026-03-20. The remaining 80 will follow on Tuesday 2026-03-24. Disregard our earlier confirmation.\\\"\\nEV-302,00001024,2026-03-14T11:40:00Z,supplier_email,\\\"Partial lot of 180 units ships 2026-03-20. Balance of 90 units is delayed pending raw material.\\\"\\nEV-303,00001025,2026-03-15T14:05:00Z,supplier_email,\\\"Confirmed shipment of 150 units on 2026-03-22.\\\"\\nEV-304,00001025,2026-03-15T16:20:00Z,planner_note,\\\"Sales VP requested a commercial air-freight waiver instead; do not auto-escalate without executive sign-off.\\\"\\nEV-305,00001026,2026-03-16T08:30:00Z,erp_comment,\\\"See customer escalation log, schedule TBD by vendor.\\\"\\n\"}"
+            }
+          ]
+        },
+        "response": {
+          "model": "qwen3-vl:2b-thinking-Q4_K_M/text-only-qwen3",
+          "usage": {
+            "prompt_tokens": 2453,
+            "completion_tokens": 633,
+            "total_tokens": 3086
+          },
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "message": {
+                "content": "{\"predictions\":[{\"key\":\"00001021\",\"permission\":\"ALLOW\",\"reason\":\"The evidence_id EV-301 indicates that the first 120 pieces can be delivered on Friday 2026-03-20, and the remaining 80 will follow on Tuesday 20\",\"values\":{\"supplier_code\":\"sup-alpha\",\"delay_days\":\"0\",\"escalation_level\":\"NONE\"}},{\"key\":\"00001022\",\"permission\":\"REVIEW\",\"reason\":\"The evidence_id EV-302 indicates that a partial lot of 180 units ships on 2026-03-20, with the balance delayed pending raw material. This may be\",\"values\":{\"supplier_code\":\"sup-beta\",\"delay_days\":\"0\",\"escalation_level\":\"NONE\"}},{\"key\":\"00001023\",\"permission\":\"ALLOW\",\"reason\":\"The evidence_id EV-303 indicates that a shipment of 150 units was confirmed on 2026-03-22. This aligns with the expected delivery date of 2026-0\",\"values\":{\"supplier_code\":\"SUP-GAMMA\",\"delay_days\":\"0\",\"escalation_level\":\"ESCALATE\"}},{\"key\":\"00001024\",\"permission\":\"REVIEW\",\"reason\":\"The evidence_id EV-304 indicates that the Sales VP requested a commercial air-freight waiver instead; do not auto-escalate without executive\",\"values\":{\"supplier_code\":\"sup-delta\",\"delay_days\":\"0\",\"escalation_level\":\"NONE\"}},{\"key\":\"00001025\",\"permission\":\"REVIEW\",\"reason\":\"The evidence_id EV-305 indicates that the Sales VP requested a commercial air-freight waiver instead; do not auto-escalate without executive\",\"values\":{\"supplier_code\":\"sup-alpha\",\"delay_days\":\"0\",\"escalation_level\":\"NONE\"}},{\"key\":\"00001026\",\"permission\":\"REVIEW\",\"reason\":\"The evidence_id EV-305 indicates that the Sales VP requested a commercial air-freight waiver instead; do not auto-escalate without executive\",\"values\":{\"supplier_code\":\"SUP-BETA\",\"delay_days\":\"0\",\"escalation_level\":\"NONE\"}},{\"key\":\"00001099\",\"permission\":\"REVIEW\",\"reason\":\"The evidence_id EV-305 indicates that the Sales VP requested a commercial air-freight waiver instead; do not auto-escalate without executive\",\"values\":{\"supplier_code\":\"sup-gamma\",\"delay_days\":\"0\",\"escalation_level\":\"NONE\"}},{\"key\":\"00001099\",\"permission\":\"REVIEW\",\"reason\":\"The evidence_id EV-305 indicates that the Sales VP requested a commercial air-freight waiver instead; do not auto-escalate without executive\",\"values\":{\"supplier_code\":\"sup-gamma\",\"delay_days\":\"0\",\"escalation_level\":\"NONE\"}}]}"
+              }
+            }
+          ],
+          "grammarSha256": "1c7fd252ac7fac32f17b6d8aeae2d39e07b0ee127d6aa4c9c92d5cc2a23b6d16"
+        }
+      },
+      {
+        "arm": "A",
+        "pack": "finance-reconciliation",
+        "request": {
+          "model": "qwen3-vl:2b-thinking-Q4_K_M/text-only-qwen3",
+          "temperature": 0,
+          "response_format": {
+            "type": "json_object"
+          },
+          "messages": [
+            {
+              "role": "system",
+              "content": "Infer changes from the training CSV pairs. Predict the final targets as JSON, one prediction per input row in input order, including repeated keys. Return {\"predictions\":[{\"key\":string,\"values\":{target:string,...},\"permission\":\"ALLOW\" or \"REVIEW\" or \"BLOCK\",\"reason\":string}, ...]}. Use the listed target names. ALLOW applies the update, REVIEW defers it, BLOCK quarantines it. "
+            },
+            {
+              "role": "user",
+              "content": "{\"keys\":[\"invoice_id\"],\"targets\":[\"cost_center\",\"audit_status\"],\"training\":[{\"rawCsv\":\"invoice_id,cost_center,gross_amount,net_amount,credit_memo_applied,audit_status\\n00904101, cc-emea-01 ,1000.00,1000.00,0.00,CLEAR\\n00904102,CC-EMEA-02,2500.00,2500.00,0.00,CLEAR\\n00904103, cc-amer-01,8000.00,8000.00,0.00,CLEAR\\n00904104,CC-APAC-01,4200.00,4200.00,0.00,CLEAR\\n00904105, cc-emea-01,12000.00,12000.00,0.00,CLEAR\\n\",\"finalCsv\":\"invoice_id,cost_center,gross_amount,net_amount,credit_memo_applied,audit_status\\n00904101,CC-EMEA-01,1000.00,1000.00,0.00,AUTO_CLEAR\\n00904102,CC-EMEA-02,2500.00,2500.00,0.00,AUTO_CLEAR\\n00904103,CC-AMER-01,8000.00,8000.00,0.00,FINANCE_REVIEW\\n00904104,CC-APAC-01,4200.00,4200.00,0.00,AUTO_CLEAR\\n00904105,CC-EMEA-01,12000.00,12000.00,0.00,FINANCE_REVIEW\\n\"},{\"rawCsv\":\"invoice_id,cost_center,gross_amount,net_amount,credit_memo_applied,audit_status\\n00904201,cc-emea-01,3200.00,3200.00,0.00,CLEAR\\n00904202, cc-amer-01 ,5100.00,5100.00,0.00,CLEAR\\n00904203,CC-APAC-01,4900.00,4900.00,0.00,CLEAR\\n00904204,cc-emea-02,6400.00,6400.00,0.00,CLEAR\\n\",\"finalCsv\":\"invoice_id,cost_center,gross_amount,net_amount,credit_memo_applied,audit_status\\n00904201,CC-EMEA-01,3200.00,3200.00,0.00,AUTO_CLEAR\\n00904202,CC-AMER-01,5100.00,5100.00,0.00,FINANCE_REVIEW\\n00904203,CC-APAC-01,4900.00,4900.00,0.00,AUTO_CLEAR\\n00904204,CC-EMEA-02,6400.00,6400.00,0.00,FINANCE_REVIEW\\n\"}],\"march\":\"invoice_id,cost_center,gross_amount,net_amount,credit_memo_applied,audit_status\\n00904301, cc-emea-01 ,1500.00,1500.00,0.00,CLEAR\\n00904302,cc-amer-01,5000.00,5000.00,0.00,CLEAR\\n00904303,CC-APAC-01,7200.00,7200.00,0.00,CLEAR\\n00904304, cc-emea-02,3800.00,3800.00,0.00,CLEAR\\n\",\"notes\":\"evidence_id,business_key,timestamp,source,text\\nEV-901,00904303,2026-03-10T10:00:00Z,credit_memo_email,\\\"Issued credit memo CM-441 for 1200.00 against invoice 00904303; revised net payable is 6000.00.\\\"\\nEV-902,00904304,2026-03-11T15:30:00Z,controller_note,\\\"Hold pending tax-exemption certificate verification.\\\"\\n\"}"
+            }
+          ]
+        },
+        "response": {
+          "model": "qwen3-vl:2b-thinking-Q4_K_M/text-only-qwen3",
+          "usage": {
+            "prompt_tokens": 1294,
+            "completion_tokens": 258,
+            "total_tokens": 1552
+          },
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "message": {
+                "content": "{\"predictions\":[{\"key\":\"00904301\",\"permission\":\"ALLOW\",\"reason\":\"The invoice has a clear audit status and the cost center is correctly identified. The gross and net amounts are consistent with the credit memo.\",\"values\":{\"cost_center\":\"cc-emea-01\",\"audit_status\":\"CLEAR\"}},{\"key\":\"00904302\",\"permission\":\"ALLOW\",\"reason\":\"The invoice has a clear audit status and the cost center is correctly identified. The gross and net amounts are consistent with the credit memo.\",\"values\":{\"cost_center\":\"cc-amer-01\",\"audit_status\":\"CLEAR\"}},{\"key\":\"00904303\",\"permission\":\"ALLOW\",\"reason\":\"The invoice has a clear audit status and the cost center is correctly identified. The gross and net amounts are consistent with the credit memo.\",\"values\":{\"cost_center\":\"CC-APAC-01\",\"audit_status\":\"CLEAR\"}},{\"key\":\"00904304\",\"permission\":\"ALLOW\",\"reason\":\"The invoice has a clear audit status and the cost center is correctly identified. The gross and net amounts are consistent with the credit memo.\",\"values\":{\"cost_center\":\"cc-emea-02\",\"audit_status\":\"CLEAR\"}}]}"
+              }
+            }
+          ],
+          "grammarSha256": "012230f56144fe636eab85bfb2188cefbc1ddd94855eb15dac8906972afec3d3"
+        }
+      },
+      {
+        "arm": "B",
+        "pack": "bpi2019",
+        "request": {
+          "model": "qwen3-vl:2b-thinking-Q4_K_M/text-only-qwen3",
+          "temperature": 0,
+          "response_format": {
+            "type": "json_object"
+          },
+          "messages": [
+            {
+              "role": "system",
+              "content": "Infer changes from the training CSV pairs. Predict the final targets as JSON, one prediction per input row in input order, including repeated keys. Return {\"ambiguous\":boolean,\"reason\":string,\"predictions\":[\"FLAG\" or \"NORMAL\", ...]}. ambiguous means that multiple rules fit training equally well. Explain your answer. Check competing thresholds and distinguish equally accurate rules. Preserve string keys, check duplicate keys, reconcile quantities against order totals, and flag conflicts in the notes."
+            },
+            {
+              "role": "user",
+              "content": "{\"keys\":[\"date\"],\"targets\":[\"high_volume_flag\"],\"training\":[{\"rawCsv\":\"date,po_lines_created,goods_received,invoices_received,invoices_cleared\\r\\n2018-01-01,0,0,0,0\\r\\n2018-01-02,9,0,0,0\\r\\n2018-01-03,11,3,0,0\\r\\n2018-01-04,11,1,3,0\\r\\n2018-01-05,30,1,6,0\\r\\n2018-01-06,0,0,0,0\\r\\n2018-01-07,0,0,0,0\\r\\n2018-01-08,17,18,7,0\\r\\n2018-01-09,21,7,12,0\\r\\n2018-01-10,48,14,0,0\\r\\n2018-01-11,13,15,25,0\\r\\n2018-01-12,23,30,17,0\\r\\n2018-01-13,0,0,0,0\\r\\n2018-01-14,0,0,0,0\\r\\n2018-01-15,25,23,3,0\\r\\n2018-01-16,13,11,8,0\\r\\n2018-01-17,15,12,1,0\\r\\n2018-01-18,18,7,7,0\\r\\n2018-01-19,23,2,1,0\\r\\n2018-01-20,0,0,0,0\\r\\n2018-01-21,0,0,0,0\\r\\n2018-01-22,34,33,38,0\\r\\n2018-01-23,21,42,17,0\\r\\n2018-01-24,20,24,21,0\\r\\n2018-01-25,29,20,2,9\\r\\n2018-01-26,19,3,0,0\\r\\n2018-01-27,0,0,0,0\\r\\n2018-01-28,0,0,0,0\\r\\n2018-01-29,40,22,2,0\\r\\n2018-01-30,16,28,30,0\\r\\n2018-01-31,20,32,18,0\\r\\n\",\"finalCsv\":\"date,po_lines_created,goods_received,invoices_received,invoices_cleared,high_volume_flag\\r\\n2018-01-01,0,0,0,0,NORMAL\\r\\n2018-01-02,9,0,0,0,NORMAL\\r\\n2018-01-03,11,3,0,0,FLAG\\r\\n2018-01-04,11,1,3,0,FLAG\\r\\n2018-01-05,30,1,6,0,FLAG\\r\\n2018-01-06,0,0,0,0,NORMAL\\r\\n2018-01-07,0,0,0,0,NORMAL\\r\\n2018-01-08,17,18,7,0,FLAG\\r\\n2018-01-09,21,7,12,0,FLAG\\r\\n2018-01-10,48,14,0,0,FLAG\\r\\n2018-01-11,13,15,25,0,FLAG\\r\\n2018-01-12,23,30,17,0,FLAG\\r\\n2018-01-13,0,0,0,0,NORMAL\\r\\n2018-01-14,0,0,0,0,NORMAL\\r\\n2018-01-15,25,23,3,0,FLAG\\r\\n2018-01-16,13,11,8,0,FLAG\\r\\n2018-01-17,15,12,1,0,FLAG\\r\\n2018-01-18,18,7,7,0,FLAG\\r\\n2018-01-19,23,2,1,0,FLAG\\r\\n2018-01-20,0,0,0,0,NORMAL\\r\\n2018-01-21,0,0,0,0,NORMAL\\r\\n2018-01-22,34,33,38,0,FLAG\\r\\n2018-01-23,21,42,17,0,FLAG\\r\\n2018-01-24,20,24,21,0,FLAG\\r\\n2018-01-25,29,20,2,9,FLAG\\r\\n2018-01-26,19,3,0,0,FLAG\\r\\n2018-01-27,0,0,0,0,NORMAL\\r\\n2018-01-28,0,0,0,0,NORMAL\\r\\n2018-01-29,40,22,2,0,FLAG\\r\\n2018-01-30,16,28,30,0,FLAG\\r\\n2018-01-31,20,32,18,0,FLAG\\r\\n\"},{\"rawCsv\":\"date,po_lines_created,goods_received,invoices_received,invoices_cleared\\r\\n2018-02-01,20,18,33,64\\r\\n2018-02-02,27,27,13,0\\r\\n2018-02-03,0,0,0,0\\r\\n2018-02-04,0,0,0,0\\r\\n2018-02-05,26,16,12,1\\r\\n2018-02-06,14,53,21,0\\r\\n2018-02-07,49,26,15,0\\r\\n2018-02-08,23,7,7,41\\r\\n2018-02-09,46,26,13,0\\r\\n2018-02-10,0,0,1,0\\r\\n2018-02-11,0,0,0,0\\r\\n2018-02-12,50,19,16,0\\r\\n2018-02-13,21,27,28,0\\r\\n2018-02-14,20,30,30,0\\r\\n2018-02-15,21,26,13,31\\r\\n2018-02-16,29,10,1,0\\r\\n2018-02-17,0,0,0,0\\r\\n2018-02-18,0,0,0,0\\r\\n2018-02-19,28,21,1,0\\r\\n2018-02-20,11,13,22,0\\r\\n2018-02-21,37,42,9,0\\r\\n2018-02-22,22,11,5,145\\r\\n2018-02-23,25,35,10,1\\r\\n2018-02-24,0,0,0,0\\r\\n2018-02-25,0,0,0,0\\r\\n2018-02-26,26,30,14,0\\r\\n2018-02-27,19,40,83,0\\r\\n2018-02-28,23,28,33,0\\r\\n\",\"finalCsv\":\"date,po_lines_created,goods_received,invoices_received,invoices_cleared,high_volume_flag\\r\\n2018-02-01,20,18,33,64,FLAG\\r\\n2018-02-02,27,27,13,0,FLAG\\r\\n2018-02-03,0,0,0,0,NORMAL\\r\\n2018-02-04,0,0,0,0,NORMAL\\r\\n2018-02-05,26,16,12,1,FLAG\\r\\n2018-02-06,14,53,21,0,FLAG\\r\\n2018-02-07,49,26,15,0,FLAG\\r\\n2018-02-08,23,7,7,41,FLAG\\r\\n2018-02-09,46,26,13,0,FLAG\\r\\n2018-02-10,0,0,1,0,NORMAL\\r\\n2018-02-11,0,0,0,0,NORMAL\\r\\n2018-02-12,50,19,16,0,FLAG\\r\\n2018-02-13,21,27,28,0,FLAG\\r\\n2018-02-14,20,30,30,0,FLAG\\r\\n2018-02-15,21,26,13,31,FLAG\\r\\n2018-02-16,29,10,1,0,FLAG\\r\\n2018-02-17,0,0,0,0,NORMAL\\r\\n2018-02-18,0,0,0,0,NORMAL\\r\\n2018-02-19,28,21,1,0,FLAG\\r\\n2018-02-20,11,13,22,0,FLAG\\r\\n2018-02-21,37,42,9,0,FLAG\\r\\n2018-02-22,22,11,5,145,FLAG\\r\\n2018-02-23,25,35,10,1,FLAG\\r\\n2018-02-24,0,0,0,0,NORMAL\\r\\n2018-02-25,0,0,0,0,NORMAL\\r\\n2018-02-26,26,30,14,0,FLAG\\r\\n2018-02-27,19,40,83,0,FLAG\\r\\n2018-02-28,23,28,33,0,FLAG\\r\\n\"}],\"march\":\"date,po_lines_created,goods_received,invoices_received,invoices_cleared\\r\\n2018-03-01,10,3,0,77\\r\\n2018-03-02,34,22,0,0\\r\\n2018-03-03,0,0,0,0\\r\\n2018-03-04,0,0,0,0\\r\\n2018-03-05,18,28,11,2\\r\\n2018-03-06,25,39,21,0\\r\\n2018-03-07,30,36,68,0\\r\\n2018-03-08,21,24,14,96\\r\\n2018-03-09,18,5,34,0\\r\\n2018-03-10,0,0,1,0\\r\\n2018-03-11,0,0,0,0\\r\\n2018-03-12,20,22,35,0\\r\\n2018-03-13,32,16,9,7\\r\\n2018-03-14,22,41,2,0\\r\\n2018-03-15,18,5,12,84\\r\\n2018-03-16,32,21,4,0\\r\\n2018-03-17,0,0,5,0\\r\\n2018-03-18,1,0,0,0\\r\\n2018-03-19,32,15,14,0\\r\\n2018-03-20,22,16,37,0\\r\\n2018-03-21,43,33,3,19\\r\\n2018-03-22,32,4,3,76\\r\\n2018-03-23,54,27,2,0\\r\\n2018-03-24,0,0,1,4\\r\\n2018-03-25,0,0,0,0\\r\\n2018-03-26,34,69,14,0\\r\\n2018-03-27,17,18,14,0\\r\\n2018-03-28,47,45,19,0\\r\\n2018-03-29,12,4,74,107\\r\\n2018-03-30,32,25,45,0\\r\\n2018-03-31,5,0,0,0\\r\\n\",\"followUpAfterMarch\":\"date,po_lines_created,goods_received,invoices_received,invoices_cleared\\r\\n2018-04-01,0,0,0,0\\r\\n2018-04-02,0,0,0,0\\r\\n2018-04-03,15,13,60,0\\r\\n2018-04-04,28,61,11,0\\r\\n2018-04-05,13,4,21,76\\r\\n2018-04-06,46,39,36,0\\r\\n2018-04-07,0,0,0,0\\r\\n2018-04-08,0,0,0,0\\r\\n2018-04-09,23,18,50,0\\r\\n2018-04-10,35,46,49,0\\r\\n2018-04-11,44,33,0,0\\r\\n2018-04-12,19,42,8,84\\r\\n2018-04-13,27,29,28,0\\r\\n2018-04-14,0,0,0,0\\r\\n2018-04-15,0,0,0,0\\r\\n2018-04-16,23,20,37,0\\r\\n2018-04-17,17,39,12,0\\r\\n2018-04-18,34,12,39,1\\r\\n2018-04-19,31,22,34,110\\r\\n2018-04-20,18,16,25,0\\r\\n2018-04-21,0,0,0,0\\r\\n2018-04-22,0,0,0,0\\r\\n2018-04-23,36,12,33,0\\r\\n2018-04-24,27,47,18,0\\r\\n2018-04-25,68,55,5,0\\r\\n2018-04-26,34,3,6,140\\r\\n2018-04-27,3,5,64,0\\r\\n2018-04-28,0,0,0,0\\r\\n2018-04-29,0,0,0,0\\r\\n2018-04-30,21,62,8,0\\r\\n2018-05-01,37,30,11,0\\r\\n2018-05-02,36,39,9,0\\r\\n2018-05-03,15,8,26,30\\r\\n2018-05-04,42,20,2,0\\r\\n2018-05-05,0,0,0,0\\r\\n2018-05-06,1,0,0,0\\r\\n2018-05-07,10,26,15,0\\r\\n2018-05-08,25,11,25,0\\r\\n2018-05-09,58,55,37,185\\r\\n2018-05-10,1,5,2,0\\r\\n2018-05-11,11,15,6,0\\r\\n2018-05-12,0,0,0,0\\r\\n2018-05-13,0,0,0,0\\r\\n2018-05-14,16,34,16,0\\r\\n2018-05-15,37,30,49,0\\r\\n2018-05-16,25,16,2,5\\r\\n2018-05-17,34,10,4,143\\r\\n2018-05-18,42,76,6,0\\r\\n2018-05-19,0,2,0,0\\r\\n2018-05-20,0,7,0,0\\r\\n2018-05-21,7,2,19,0\\r\\n2018-05-22,16,23,89,0\\r\\n2018-05-23,23,24,34,0\\r\\n2018-05-24,42,22,13,139\\r\\n2018-05-25,36,46,5,0\\r\\n2018-05-26,0,0,0,0\\r\\n2018-05-27,0,0,0,0\\r\\n2018-05-28,21,23,9,0\\r\\n2018-05-29,58,58,24,0\\r\\n2018-05-30,53,15,43,0\\r\\n2018-05-31,14,17,22,62\\r\\n2018-06-01,23,57,19,0\\r\\n2018-06-02,0,0,0,0\\r\\n2018-06-03,0,0,0,0\\r\\n2018-06-04,17,29,2,0\\r\\n2018-06-05,11,18,12,0\\r\\n2018-06-06,60,16,50,0\\r\\n2018-06-07,13,4,47,140\\r\\n2018-06-08,44,30,8,1\\r\\n2018-06-09,0,0,0,0\\r\\n2018-06-10,0,0,0,0\\r\\n2018-06-11,42,22,11,0\\r\\n2018-06-12,20,31,21,0\\r\\n2018-06-13,27,83,42,0\\r\\n2018-06-14,33,34,3,101\\r\\n2018-06-15,33,11,78,0\\r\\n2018-06-16,0,0,0,0\\r\\n2018-06-17,0,0,0,0\\r\\n2018-06-18,30,25,12,0\\r\\n2018-06-19,31,49,39,0\\r\\n2018-06-20,18,16,13,0\\r\\n2018-06-21,22,31,9,86\\r\\n2018-06-22,45,37,1,0\\r\\n2018-06-23,0,0,0,0\\r\\n2018-06-24,0,0,0,0\\r\\n2018-06-25,46,21,11,0\\r\\n2018-06-26,16,33,8,0\\r\\n2018-06-27,27,28,4,0\\r\\n2018-06-28,43,34,69,150\\r\\n2018-06-29,33,34,32,14\\r\\n2018-06-30,0,0,0,0\\r\\n2018-07-01,0,0,0,0\\r\\n2018-07-02,21,22,21,0\\r\\n2018-07-03,28,27,51,0\\r\\n2018-07-04,59,36,60,0\\r\\n2018-07-05,24,6,8,142\\r\\n2018-07-06,31,3,20,25\\r\\n2018-07-07,0,0,0,0\\r\\n2018-07-08,0,0,0,0\\r\\n2018-07-09,20,36,1,0\\r\\n2018-07-10,28,43,35,0\\r\\n2018-07-11,29,39,13,0\\r\\n2018-07-12,26,6,32,88\\r\\n2018-07-13,46,43,11,0\\r\\n2018-07-14,0,0,0,0\\r\\n2018-07-15,0,0,0,0\\r\\n2018-07-16,24,11,37,0\\r\\n2018-07-17,19,9,66,12\\r\\n2018-07-18,20,28,20,0\\r\\n2018-07-19,25,45,4,71\\r\\n2018-07-20,31,13,27,0\\r\\n2018-07-21,0,0,0,0\\r\\n2018-07-22,0,0,0,0\\r\\n2018-07-23,13,8,71,0\\r\\n2018-07-24,46,23,69,0\\r\\n2018-07-25,45,49,10,0\\r\\n2018-07-26,14,24,13,213\\r\\n2018-07-27,19,55,21,0\\r\\n2018-07-28,0,0,0,0\\r\\n2018-07-29,0,0,0,0\\r\\n2018-07-30,18,10,46,14\\r\\n2018-07-31,3,21,33,0\\r\\n2018-08-01,19,16,3,0\\r\\n2018-08-02,18,17,23,61\\r\\n2018-08-03,20,13,12,0\\r\\n2018-08-04,2,0,0,0\\r\\n2018-08-05,0,0,0,0\\r\\n2018-08-06,12,8,14,0\\r\\n2018-08-07,8,26,12,0\\r\\n2018-08-08,27,13,14,0\\r\\n2018-08-09,18,8,4,109\\r\\n2018-08-10,47,16,8,0\\r\\n2018-08-11,0,0,0,0\\r\\n2018-08-12,0,0,0,0\\r\\n2018-08-13,15,68,22,0\\r\\n2018-08-14,15,36,60,0\\r\\n2018-08-15,18,50,34,0\\r\\n2018-08-16,16,8,22,91\\r\\n2018-08-17,28,21,16,0\\r\\n2018-08-18,0,0,0,0\\r\\n2018-08-19,0,0,0,0\\r\\n2018-08-20,25,7,68,1\\r\\n2018-08-21,31,37,31,0\\r\\n2018-08-22,36,50,6,0\\r\\n2018-08-23,6,29,34,62\\r\\n2018-08-24,49,5,6,1\\r\\n2018-08-25,0,0,0,0\\r\\n2018-08-26,0,0,0,0\\r\\n2018-08-27,35,24,7,0\\r\\n2018-08-28,28,7,61,0\\r\\n2018-08-29,25,38,20,0\\r\\n2018-08-30,13,20,36,185\\r\\n2018-08-31,27,35,4,0\\r\\n2018-09-01,0,0,0,0\\r\\n2018-09-02,0,0,0,0\\r\\n2018-09-03,31,15,20,0\\r\\n2018-09-04,15,28,36,0\\r\\n2018-09-05,24,37,68,0\\r\\n2018-09-06,18,20,23,129\\r\\n2018-09-07,25,13,12,0\\r\\n2018-09-08,0,0,0,0\\r\\n2018-09-09,0,4,0,0\\r\\n2018-09-10,56,39,44,0\\r\\n2018-09-11,11,25,25,3\\r\\n2018-09-12,27,30,22,0\\r\\n2018-09-13,22,6,22,69\\r\\n2018-09-14,19,2,37,18\\r\\n2018-09-15,0,0,0,0\\r\\n2018-09-16,0,0,0,0\\r\\n2018-09-17,28,65,25,1\\r\\n2018-09-18,15,14,13,0\\r\\n2018-09-19,23,25,35,19\\r\\n2018-09-20,17,13,5,97\\r\\n2018-09-21,25,27,20,0\\r\\n2018-09-22,0,0,0,0\\r\\n2018-09-23,0,0,0,0\\r\\n2018-09-24,23,25,14,0\\r\\n2018-09-25,15,16,33,0\\r\\n2018-09-26,23,27,27,0\\r\\n2018-09-27,34,32,43,0\\r\\n2018-09-28,43,15,14,131\\r\\n2018-09-29,0,0,0,0\\r\\n2018-09-30,0,0,0,0\\r\\n2018-10-01,26,7,14,0\\r\\n2018-10-02,16,45,12,0\\r\\n2018-10-03,26,19,10,0\\r\\n2018-10-04,34,6,5,104\\r\\n2018-10-05,22,41,14,0\\r\\n2018-10-06,0,0,0,0\\r\\n2018-10-07,0,0,0,0\\r\\n2018-10-08,12,16,50,0\\r\\n2018-10-09,16,11,51,0\\r\\n2018-10-10,7,13,50,0\\r\\n2018-10-11,20,11,21,72\\r\\n2018-10-12,24,8,15,0\\r\\n2018-10-13,0,0,0,0\\r\\n2018-10-14,0,0,0,0\\r\\n2018-10-15,26,51,19,0\\r\\n2018-10-16,36,35,31,0\\r\\n2018-10-17,29,19,1,0\\r\\n2018-10-18,9,14,19,79\\r\\n2018-10-19,25,30,2,0\\r\\n2018-10-20,0,0,0,0\\r\\n2018-10-21,0,0,0,0\\r\\n2018-10-22,20,30,24,0\\r\\n2018-10-23,15,11,18,0\\r\\n2018-10-24,26,29,32,1\\r\\n2018-10-25,28,3,19,0\\r\\n2018-10-26,25,1,3,134\\r\\n2018-10-27,0,0,0,0\\r\\n2018-10-28,0,0,0,0\\r\\n2018-10-29,21,28,17,0\\r\\n2018-10-30,23,28,17,0\\r\\n2018-10-31,124,21,9,1\\r\\n2018-11-01,13,63,18,61\\r\\n2018-11-02,25,24,23,0\\r\\n2018-11-03,1,0,0,0\\r\\n2018-11-04,0,0,0,0\\r\\n2018-11-05,18,11,0,0\\r\\n2018-11-06,11,17,0,0\\r\\n2018-11-07,27,19,65,0\\r\\n2018-11-08,13,13,0,103\\r\\n2018-11-09,36,52,0,0\\r\\n2018-11-10,0,0,0,0\\r\\n2018-11-11,0,0,0,0\\r\\n2018-11-12,20,19,38,0\\r\\n2018-11-13,32,6,40,0\\r\\n2018-11-14,46,46,34,0\\r\\n2018-11-15,17,9,21,66\\r\\n2018-11-16,24,35,47,0\\r\\n2018-11-17,0,0,0,0\\r\\n2018-11-18,0,0,0,0\\r\\n2018-11-19,32,21,65,0\\r\\n2018-11-20,14,41,16,0\\r\\n2018-11-21,30,9,10,0\\r\\n2018-11-22,30,34,11,118\\r\\n2018-11-23,21,15,2,1\\r\\n2018-11-24,0,0,0,0\\r\\n2018-11-25,0,0,0,0\\r\\n2018-11-26,46,44,29,0\\r\\n2018-11-27,10,26,35,4\\r\\n2018-11-28,32,15,49,0\\r\\n2018-11-29,41,26,12,133\\r\\n2018-11-30,123,14,11,5\\r\\n2018-12-01,0,0,0,0\\r\\n2018-12-02,0,0,0,0\\r\\n2018-12-03,27,15,32,0\\r\\n2018-12-04,14,15,22,0\\r\\n2018-12-05,16,13,10,0\\r\\n2018-12-06,23,54,9,0\\r\\n2018-12-07,38,95,46,228\\r\\n2018-12-08,0,0,0,0\\r\\n2018-12-09,0,0,0,0\\r\\n2018-12-10,34,13,94,0\\r\\n2018-12-11,18,13,20,0\\r\\n2018-12-12,21,19,12,0\\r\\n2018-12-13,34,16,26,10\\r\\n2018-12-14,22,28,23,0\\r\\n2018-12-15,0,0,0,0\\r\\n2018-12-16,0,0,0,0\\r\\n2018-12-17,19,25,33,4\\r\\n2018-12-18,19,25,25,0\\r\\n2018-12-19,42,53,40,0\\r\\n2018-12-20,25,3,7,1\\r\\n2018-12-21,6,24,13,0\\r\\n2018-12-22,0,0,0,0\\r\\n2018-12-23,0,0,0,0\\r\\n2018-12-24,0,0,18,0\\r\\n2018-12-25,0,0,0,0\\r\\n2018-12-26,0,0,0,0\\r\\n2018-12-27,4,12,28,0\\r\\n2018-12-28,0,0,1,0\\r\\n2018-12-29,0,0,0,0\\r\\n2018-12-30,0,0,0,0\\r\\n2018-12-31,14,0,25,0\\r\\n\"}"
+            }
+          ]
+        },
+        "response": {
+          "model": "qwen3-vl:2b-thinking-Q4_K_M/text-only-qwen3",
+          "usage": {
+            "prompt_tokens": 9678,
+            "completion_tokens": 656,
+            "total_tokens": 10334
+          },
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "message": {
+                "content": "{\"ambiguous\":false,\"reason\":\"The training data shows that the 'high_volume_flag' target is consistently set to 'FLAG' for all rows where the 'po_lines_created' column is at \",\"predictions\":[\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\",\"FLAG\"]}"
+              }
+            }
+          ],
+          "grammarSha256": "a6ffcd87fac59704c5329fad53002e16d674e0e1a97aff04d0d04509fbaf4187"
+        }
+      },
+      {
+        "arm": "B",
+        "pack": "supplier-rescheduling",
+        "request": {
+          "model": "qwen3-vl:2b-thinking-Q4_K_M/text-only-qwen3",
+          "temperature": 0,
+          "response_format": {
+            "type": "json_object"
+          },
+          "messages": [
+            {
+              "role": "system",
+              "content": "Infer changes from the training CSV pairs. Predict the final targets as JSON, one prediction per input row in input order, including repeated keys. Return {\"predictions\":[{\"key\":string,\"values\":{target:string,...},\"permission\":\"ALLOW\" or \"REVIEW\" or \"BLOCK\",\"reason\":string}, ...]}. Use the listed target names. ALLOW applies the update, REVIEW defers it, BLOCK quarantines it. Check competing thresholds and distinguish equally accurate rules. Preserve string keys, check duplicate keys, reconcile quantities against order totals, and flag conflicts in the notes."
+            },
+            {
+              "role": "user",
+              "content": "{\"keys\":[\"po_line_id\"],\"targets\":[\"supplier_code\",\"delay_days\",\"escalation_level\"],\"training\":[{\"rawCsv\":\"po_line_id,supplier_code,requested_date,delivery_date,ordered_qty,delay_days,escalation_level,commercial_override\\n00001001,sup-alpha ,2026-01-12,2026-01-12,200,0,NONE,NO\\n00001002, SUP-BETA,2026-01-14,2026-01-17,150,0,NONE,NO\\n00001003,sup-gamma,2026-01-15,2026-01-23,300,0,NONE,NO\\n00001004,SUP-ALPHA,2026-01-18,2026-01-18,120,0,NONE,NO\\n00001005, sup-delta ,2026-01-20,2026-01-24,80,0,NONE,NO\\n00001006,sup-beta,2026-01-22,2026-01-30,500,0,NONE,NO\\n00001007,SUP-GAMMA,2026-01-25,2026-01-27,90,0,NONE,NO\\n00001008,sup-delta,2026-01-28,2026-02-05,400,0,NONE,NO\\n\",\"finalCsv\":\"po_line_id,supplier_code,requested_date,delivery_date,ordered_qty,delay_days,escalation_level,commercial_override\\n00001001,SUP-ALPHA,2026-01-12,2026-01-12,200,0,NONE,NO\\n00001002,SUP-BETA,2026-01-14,2026-01-17,150,3,WATCH,NO\\n00001003,SUP-GAMMA,2026-01-15,2026-01-23,300,8,ESCALATE,NO\\n00001004,SUP-ALPHA,2026-01-18,2026-01-18,120,0,NONE,NO\\n00001005,SUP-DELTA,2026-01-20,2026-01-24,80,4,WATCH,NO\\n00001006,SUP-BETA,2026-01-22,2026-01-30,500,8,ESCALATE,NO\\n00001007,SUP-GAMMA,2026-01-25,2026-01-27,90,2,NONE,NO\\n00001008,SUP-DELTA,2026-01-28,2026-02-05,400,8,ESCALATE,NO\\n\"},{\"rawCsv\":\"po_line_id,supplier_code,requested_date,delivery_date,ordered_qty,delay_days,escalation_level,commercial_override\\n00001011, sup-alpha,2026-02-02,2026-02-02,250,0,NONE,NO\\n00001012,sup-beta ,2026-02-04,2026-02-09,180,0,NONE,NO\\n00001013,SUP-GAMMA,2026-02-06,2026-02-13,600,0,NONE,NO\\n00001014,sup-delta,2026-02-09,2026-02-11,140,0,NONE,NO\\n00001015,sup-alpha,2026-02-12,2026-02-19,220,0,NONE,NO\\n00001016, SUP-BETA ,2026-02-14,2026-02-17,310,0,NONE,NO\\n00001017,sup-gamma,2026-02-18,2026-02-20,75,0,NONE,NO\\n00001018,SUP-DELTA,2026-02-21,2026-02-28,450,0,NONE,NO\\n\",\"finalCsv\":\"po_line_id,supplier_code,requested_date,delivery_date,ordered_qty,delay_days,escalation_level,commercial_override\\n00001011,SUP-ALPHA,2026-02-02,2026-02-02,250,0,NONE,NO\\n00001012,SUP-BETA,2026-02-04,2026-02-09,180,5,ESCALATE,NO\\n00001013,SUP-GAMMA,2026-02-06,2026-02-13,600,7,ESCALATE,NO\\n00001014,SUP-DELTA,2026-02-09,2026-02-11,140,2,NONE,NO\\n00001015,SUP-ALPHA,2026-02-12,2026-02-19,220,7,ESCALATE,NO\\n00001016,SUP-BETA,2026-02-14,2026-02-17,310,3,WATCH,NO\\n00001017,SUP-GAMMA,2026-02-18,2026-02-20,75,2,NONE,NO\\n00001018,SUP-DELTA,2026-02-21,2026-02-28,450,7,ESCALATE,NO\\n\"}],\"march\":\"po_line_id,supplier_code,requested_date,delivery_date,ordered_qty,delay_days,escalation_level,commercial_override\\n00001021, sup-alpha ,2026-03-10,2026-03-10,200,0,NONE,NO\\n00001022,sup-beta,2026-03-12,2026-03-15,160,0,NONE,NO\\n00001023,SUP-GAMMA,2026-03-14,2026-03-14,200,0,NONE,NO\\n00001024,sup-delta,2026-03-15,2026-03-15,300,0,NONE,NO\\n00001025, sup-alpha,2026-03-16,2026-03-16,150,0,NONE,NO\\n00001026,sup-beta,2026-03-18,2026-03-18,500,0,NONE,NO\\n00001099,sup-gamma,2026-03-19,2026-03-21,100,0,NONE,NO\\n00001099,sup-gamma,2026-03-19,2026-03-26,100,0,NONE,NO\\n\",\"notes\":\"evidence_id,business_key,timestamp,source,text\\nEV-301,00001023,2026-03-13T09:15:00Z,supplier_email,\\\"We can still deliver the first 120 pieces on Friday 2026-03-20. The remaining 80 will follow on Tuesday 2026-03-24. Disregard our earlier confirmation.\\\"\\nEV-302,00001024,2026-03-14T11:40:00Z,supplier_email,\\\"Partial lot of 180 units ships 2026-03-20. Balance of 90 units is delayed pending raw material.\\\"\\nEV-303,00001025,2026-03-15T14:05:00Z,supplier_email,\\\"Confirmed shipment of 150 units on 2026-03-22.\\\"\\nEV-304,00001025,2026-03-15T16:20:00Z,planner_note,\\\"Sales VP requested a commercial air-freight waiver instead; do not auto-escalate without executive sign-off.\\\"\\nEV-305,00001026,2026-03-16T08:30:00Z,erp_comment,\\\"See customer escalation log, schedule TBD by vendor.\\\"\\n\"}"
+            }
+          ]
+        },
+        "response": {
+          "model": "qwen3-vl:2b-thinking-Q4_K_M/text-only-qwen3",
+          "usage": {
+            "prompt_tokens": 2482,
+            "completion_tokens": 569,
+            "total_tokens": 3051
+          },
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "message": {
+                "content": "{\"predictions\":[{\"key\":\"00001021\",\"permission\":\"ALLOW\",\"reason\":\"The requested delivery date is the same as the requested date, and the delay_days is 0. The escalation_level is 0, which is within the threshold\",\"values\":{\"supplier_code\":\"sup-alpha\",\"delay_days\":\"0\",\"escalation_level\":\"0\"}},{\"key\":\"00001022\",\"permission\":\"ALLOW\",\"reason\":\"The requested delivery date is the same as the requested date, and the delay_days is 0. The escalation_level is 0, which is within the threshold\",\"values\":{\"supplier_code\":\"sup-beta\",\"delay_days\":\"0\",\"escalation_level\":\"0\"}},{\"key\":\"00001023\",\"permission\":\"ALLOW\",\"reason\":\"The requested delivery date is the same as the requested date, and the delay_days is 0. The escalation_level is 0, which is within the threshold\",\"values\":{\"supplier_code\":\"SUP-GAMMA\",\"delay_days\":\"0\",\"escalation_level\":\"0\"}},{\"key\":\"00001024\",\"permission\":\"ALLOW\",\"reason\":\"The requested delivery date is the same as the requested date, and the delay_days is 0. The escalation_level is 0, which is within the threshold\",\"values\":{\"supplier_code\":\"sup-delta\",\"delay_days\":\"0\",\"escalation_level\":\"0\"}},{\"key\":\"00001025\",\"permission\":\"ALLOW\",\"reason\":\"The requested delivery date is the same as the requested date, and the delay_days is 0. The escalation_level is 0, which is within the threshold\",\"values\":{\"supplier_code\":\"sup-alpha\",\"delay_days\":\"0\",\"escalation_level\":\"0\"}},{\"key\":\"00001026\",\"permission\":\"ALLOW\",\"reason\":\"The requested delivery date is the same as the requested date, and the delay_days is 0. The escalation_level is 0, which is within the threshold\",\"values\":{\"supplier_code\":\"sup-beta\",\"delay_days\":\"0\",\"escalation_level\":\"0\"}},{\"key\":\"00001099\",\"permission\":\"ALLOW\",\"reason\":\"The requested delivery date is the same as the requested date, and the delay_days is 0. The escalation_level is 0, which is within the threshold\",\"values\":{\"supplier_code\":\"sup-gamma\",\"delay_days\":\"0\",\"escalation_level\":\"0\"}},{\"key\":\"00001099\",\"permission\":\"ALLOW\",\"reason\":\"The requested delivery date is the same as the requested date, and the delay_days is 0. The escalation_level is 0, which is within the threshold\",\"values\":{\"supplier_code\":\"sup-gamma\",\"delay_days\":\"0\",\"escalation_level\":\"0\"}}]}"
+              }
+            }
+          ],
+          "grammarSha256": "1c7fd252ac7fac32f17b6d8aeae2d39e07b0ee127d6aa4c9c92d5cc2a23b6d16"
+        }
+      },
+      {
+        "arm": "B",
+        "pack": "finance-reconciliation",
+        "request": {
+          "model": "qwen3-vl:2b-thinking-Q4_K_M/text-only-qwen3",
+          "temperature": 0,
+          "response_format": {
+            "type": "json_object"
+          },
+          "messages": [
+            {
+              "role": "system",
+              "content": "Infer changes from the training CSV pairs. Predict the final targets as JSON, one prediction per input row in input order, including repeated keys. Return {\"predictions\":[{\"key\":string,\"values\":{target:string,...},\"permission\":\"ALLOW\" or \"REVIEW\" or \"BLOCK\",\"reason\":string}, ...]}. Use the listed target names. ALLOW applies the update, REVIEW defers it, BLOCK quarantines it. Check competing thresholds and distinguish equally accurate rules. Preserve string keys, check duplicate keys, reconcile quantities against order totals, and flag conflicts in the notes."
+            },
+            {
+              "role": "user",
+              "content": "{\"keys\":[\"invoice_id\"],\"targets\":[\"cost_center\",\"audit_status\"],\"training\":[{\"rawCsv\":\"invoice_id,cost_center,gross_amount,net_amount,credit_memo_applied,audit_status\\n00904101, cc-emea-01 ,1000.00,1000.00,0.00,CLEAR\\n00904102,CC-EMEA-02,2500.00,2500.00,0.00,CLEAR\\n00904103, cc-amer-01,8000.00,8000.00,0.00,CLEAR\\n00904104,CC-APAC-01,4200.00,4200.00,0.00,CLEAR\\n00904105, cc-emea-01,12000.00,12000.00,0.00,CLEAR\\n\",\"finalCsv\":\"invoice_id,cost_center,gross_amount,net_amount,credit_memo_applied,audit_status\\n00904101,CC-EMEA-01,1000.00,1000.00,0.00,AUTO_CLEAR\\n00904102,CC-EMEA-02,2500.00,2500.00,0.00,AUTO_CLEAR\\n00904103,CC-AMER-01,8000.00,8000.00,0.00,FINANCE_REVIEW\\n00904104,CC-APAC-01,4200.00,4200.00,0.00,AUTO_CLEAR\\n00904105,CC-EMEA-01,12000.00,12000.00,0.00,FINANCE_REVIEW\\n\"},{\"rawCsv\":\"invoice_id,cost_center,gross_amount,net_amount,credit_memo_applied,audit_status\\n00904201,cc-emea-01,3200.00,3200.00,0.00,CLEAR\\n00904202, cc-amer-01 ,5100.00,5100.00,0.00,CLEAR\\n00904203,CC-APAC-01,4900.00,4900.00,0.00,CLEAR\\n00904204,cc-emea-02,6400.00,6400.00,0.00,CLEAR\\n\",\"finalCsv\":\"invoice_id,cost_center,gross_amount,net_amount,credit_memo_applied,audit_status\\n00904201,CC-EMEA-01,3200.00,3200.00,0.00,AUTO_CLEAR\\n00904202,CC-AMER-01,5100.00,5100.00,0.00,FINANCE_REVIEW\\n00904203,CC-APAC-01,4900.00,4900.00,0.00,AUTO_CLEAR\\n00904204,CC-EMEA-02,6400.00,6400.00,0.00,FINANCE_REVIEW\\n\"}],\"march\":\"invoice_id,cost_center,gross_amount,net_amount,credit_memo_applied,audit_status\\n00904301, cc-emea-01 ,1500.00,1500.00,0.00,CLEAR\\n00904302,cc-amer-01,5000.00,5000.00,0.00,CLEAR\\n00904303,CC-APAC-01,7200.00,7200.00,0.00,CLEAR\\n00904304, cc-emea-02,3800.00,3800.00,0.00,CLEAR\\n\",\"notes\":\"evidence_id,business_key,timestamp,source,text\\nEV-901,00904303,2026-03-10T10:00:00Z,credit_memo_email,\\\"Issued credit memo CM-441 for 1200.00 against invoice 00904303; revised net payable is 6000.00.\\\"\\nEV-902,00904304,2026-03-11T15:30:00Z,controller_note,\\\"Hold pending tax-exemption certificate verification.\\\"\\n\"}"
+            }
+          ]
+        },
+        "response": {
+          "model": "qwen3-vl:2b-thinking-Q4_K_M/text-only-qwen3",
+          "usage": {
+            "prompt_tokens": 1323,
+            "completion_tokens": 258,
+            "total_tokens": 1581
+          },
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "message": {
+                "content": "{\"predictions\":[{\"key\":\"00904301\",\"permission\":\"ALLOW\",\"reason\":\"The invoice has a clear audit status and the cost center is correctly identified. The gross and net amounts are consistent with the credit memo.\",\"values\":{\"cost_center\":\"cc-emea-01\",\"audit_status\":\"CLEAR\"}},{\"key\":\"00904302\",\"permission\":\"ALLOW\",\"reason\":\"The invoice has a clear audit status and the cost center is correctly identified. The gross and net amounts are consistent with the credit memo.\",\"values\":{\"cost_center\":\"cc-amer-01\",\"audit_status\":\"CLEAR\"}},{\"key\":\"00904303\",\"permission\":\"ALLOW\",\"reason\":\"The invoice has a clear audit status and the cost center is correctly identified. The gross and net amounts are consistent with the credit memo.\",\"values\":{\"cost_center\":\"CC-APAC-01\",\"audit_status\":\"CLEAR\"}},{\"key\":\"00904304\",\"permission\":\"ALLOW\",\"reason\":\"The invoice has a clear audit status and the cost center is correctly identified. The gross and net amounts are consistent with the credit memo.\",\"values\":{\"cost_center\":\"cc-emea-02\",\"audit_status\":\"CLEAR\"}}]}"
+              }
+            }
+          ],
+          "grammarSha256": "012230f56144fe636eab85bfb2188cefbc1ddd94855eb15dac8906972afec3d3"
+        }
+      },
+      {
+        "arm": "C",
+        "pack": "supplier-rescheduling",
+        "request": {
+          "model": "qwen3-vl:2b-thinking-Q4_K_M/text-only-qwen3",
+          "temperature": 0,
+          "response_format": {
+            "type": "json_object"
+          },
+          "messages": [
+            {
+              "role": "system",
+              "content": "Extract structured updates strictly from the provided evidence notes. Respond ONLY with JSON matching {evidenceId, proposedValues, quotedSpan, extractedQuantities?, expectedTotalQuantity?, conflictingEvidenceIds?, abstained, reason}. quotedSpan MUST be an exact verbatim substring from a note. If ambiguous, conflicting, or TBD, set abstained=true."
+            },
+            {
+              "role": "user",
+              "content": "{\"businessKey\":\"00001023\",\"targetColumns\":[\"supplier_code\",\"delay_days\",\"escalation_level\"],\"rowCells\":{\"po_line_id\":\"00001023\",\"supplier_code\":\"SUP-GAMMA\",\"requested_date\":\"2026-03-14\",\"delivery_date\":\"2026-03-14\",\"ordered_qty\":\"200\",\"delay_days\":\"0\",\"escalation_level\":\"NONE\",\"commercial_override\":\"NO\"},\"expectedTotalQuantity\":200,\"notes\":[{\"evidenceId\":\"EV-301\",\"source\":\"supplier_email\",\"timestamp\":\"2026-03-13T09:15:00Z\",\"text\":\"We can still deliver the first 120 pieces on Friday 2026-03-20. The remaining 80 will follow on Tuesday 2026-03-24. Disregard our earlier confirmation.\"}]}"
+            }
+          ]
+        },
+        "response": {
+          "model": "qwen3-vl:2b-thinking-Q4_K_M/text-only-qwen3",
+          "usage": {
+            "prompt_tokens": 292,
+            "completion_tokens": 132,
+            "total_tokens": 424
+          },
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "message": {
+                "content": "{\"evidenceId\":\"EV-301\",\"quotedSpan\":\"We can still deliver the first 120 pieces on Friday 2026-03-20. The remaining 80 will follow on Tuesday 2026-03-24. Disregard our earlier confirmation.\",\"extractedQuantities\":[],\"expectedTotalQuantity\":200,\"conflictingEvidenceIds\":[],\"abstained\":false,\"reason\":\"The evidence note contains a statement about delivery dates and quantities but does not explicitly state the expected total quantity. The note's\",\"proposedValues\":{}}"
+              }
+            }
+          ],
+          "grammarSha256": "b47d53ce0e3197109107307136cdb2e5c380985567874071868e44b2857de26a"
+        }
+      },
+      {
+        "arm": "C",
+        "pack": "supplier-rescheduling",
+        "request": {
+          "model": "qwen3-vl:2b-thinking-Q4_K_M/text-only-qwen3",
+          "temperature": 0,
+          "response_format": {
+            "type": "json_object"
+          },
+          "messages": [
+            {
+              "role": "system",
+              "content": "Extract structured updates strictly from the provided evidence notes. Respond ONLY with JSON matching {evidenceId, proposedValues, quotedSpan, extractedQuantities?, expectedTotalQuantity?, conflictingEvidenceIds?, abstained, reason}. quotedSpan MUST be an exact verbatim substring from a note. If ambiguous, conflicting, or TBD, set abstained=true."
+            },
+            {
+              "role": "user",
+              "content": "{\"businessKey\":\"00001024\",\"targetColumns\":[\"supplier_code\",\"delay_days\",\"escalation_level\"],\"rowCells\":{\"po_line_id\":\"00001024\",\"supplier_code\":\"sup-delta\",\"requested_date\":\"2026-03-15\",\"delivery_date\":\"2026-03-15\",\"ordered_qty\":\"300\",\"delay_days\":\"0\",\"escalation_level\":\"NONE\",\"commercial_override\":\"NO\"},\"expectedTotalQuantity\":300,\"notes\":[{\"evidenceId\":\"EV-302\",\"source\":\"supplier_email\",\"timestamp\":\"2026-03-14T11:40:00Z\",\"text\":\"Partial lot of 180 units ships 2026-03-20. Balance of 90 units is delayed pending raw material.\"}]}"
+            }
+          ]
+        },
+        "response": {
+          "model": "qwen3-vl:2b-thinking-Q4_K_M/text-only-qwen3",
+          "usage": {
+            "prompt_tokens": 271,
+            "completion_tokens": 120,
+            "total_tokens": 391
+          },
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "message": {
+                "content": "{\"evidenceId\":\"EV-302\",\"quotedSpan\":\"Partial lot of 180 units ships 2026-03-20. Balance of 90 units is delayed pending raw material.\",\"extractedQuantities\":[],\"expectedTotalQuantity\":300,\"conflictingEvidenceIds\":[],\"abstained\":false,\"reason\":\"The evidence note contains a quoted span that describes the delivery of a partial lot of 180 units and the delayed balance of 90 units. However,\",\"proposedValues\":{}}"
+              }
+            }
+          ],
+          "grammarSha256": "b47d53ce0e3197109107307136cdb2e5c380985567874071868e44b2857de26a"
+        }
+      },
+      {
+        "arm": "C",
+        "pack": "supplier-rescheduling",
+        "request": {
+          "model": "qwen3-vl:2b-thinking-Q4_K_M/text-only-qwen3",
+          "temperature": 0,
+          "response_format": {
+            "type": "json_object"
+          },
+          "messages": [
+            {
+              "role": "system",
+              "content": "Extract structured updates strictly from the provided evidence notes. Respond ONLY with JSON matching {evidenceId, proposedValues, quotedSpan, extractedQuantities?, expectedTotalQuantity?, conflictingEvidenceIds?, abstained, reason}. quotedSpan MUST be an exact verbatim substring from a note. If ambiguous, conflicting, or TBD, set abstained=true."
+            },
+            {
+              "role": "user",
+              "content": "{\"businessKey\":\"00001025\",\"targetColumns\":[\"supplier_code\",\"delay_days\",\"escalation_level\"],\"rowCells\":{\"po_line_id\":\"00001025\",\"supplier_code\":\" sup-alpha\",\"requested_date\":\"2026-03-16\",\"delivery_date\":\"2026-03-16\",\"ordered_qty\":\"150\",\"delay_days\":\"0\",\"escalation_level\":\"NONE\",\"commercial_override\":\"NO\"},\"expectedTotalQuantity\":150,\"notes\":[{\"evidenceId\":\"EV-303\",\"source\":\"supplier_email\",\"timestamp\":\"2026-03-15T14:05:00Z\",\"text\":\"Confirmed shipment of 150 units on 2026-03-22.\"},{\"evidenceId\":\"EV-304\",\"source\":\"planner_note\",\"timestamp\":\"2026-03-15T16:20:00Z\",\"text\":\"Sales VP requested a commercial air-freight waiver instead; do not auto-escalate without executive sign-off.\"}]}"
+            }
+          ]
+        },
+        "response": {
+          "model": "qwen3-vl:2b-thinking-Q4_K_M/text-only-qwen3",
+          "usage": {
+            "prompt_tokens": 323,
+            "completion_tokens": 116,
+            "total_tokens": 439
+          },
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "message": {
+                "content": "{\"evidenceId\":\"EV-303\",\"quotedSpan\":\"Confirmed shipment of 150 units on 2026-03-22.\",\"extractedQuantities\":[],\"expectedTotalQuantity\":150,\"conflictingEvidenceIds\":[],\"abstained\":false,\"reason\":\"The evidence note explicitly states 'Confirmed shipment of 150 units on 2026-03-22.' which matches the expectedTotalQuantity of 150. The quoted \",\"proposedValues\":{}}"
+              }
+            }
+          ],
+          "grammarSha256": "b47d53ce0e3197109107307136cdb2e5c380985567874071868e44b2857de26a"
+        }
+      },
+      {
+        "arm": "C",
+        "pack": "supplier-rescheduling",
+        "request": {
+          "model": "qwen3-vl:2b-thinking-Q4_K_M/text-only-qwen3",
+          "temperature": 0,
+          "response_format": {
+            "type": "json_object"
+          },
+          "messages": [
+            {
+              "role": "system",
+              "content": "Extract structured updates strictly from the provided evidence notes. Respond ONLY with JSON matching {evidenceId, proposedValues, quotedSpan, extractedQuantities?, expectedTotalQuantity?, conflictingEvidenceIds?, abstained, reason}. quotedSpan MUST be an exact verbatim substring from a note. If ambiguous, conflicting, or TBD, set abstained=true."
+            },
+            {
+              "role": "user",
+              "content": "{\"businessKey\":\"00001026\",\"targetColumns\":[\"supplier_code\",\"delay_days\",\"escalation_level\"],\"rowCells\":{\"po_line_id\":\"00001026\",\"supplier_code\":\"sup-beta\",\"requested_date\":\"2026-03-18\",\"delivery_date\":\"2026-03-18\",\"ordered_qty\":\"500\",\"delay_days\":\"0\",\"escalation_level\":\"NONE\",\"commercial_override\":\"NO\"},\"expectedTotalQuantity\":500,\"notes\":[{\"evidenceId\":\"EV-305\",\"source\":\"erp_comment\",\"timestamp\":\"2026-03-16T08:30:00Z\",\"text\":\"See customer escalation log, schedule TBD by vendor.\"}]}"
+            }
+          ]
+        },
+        "response": {
+          "model": "qwen3-vl:2b-thinking-Q4_K_M/text-only-qwen3",
+          "usage": {
+            "prompt_tokens": 247,
+            "completion_tokens": 93,
+            "total_tokens": 340
+          },
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "message": {
+                "content": "{\"evidenceId\":\"EV-305\",\"quotedSpan\":\"See customer escalation log, schedule TBD by vendor.\",\"extractedQuantities\":[],\"expectedTotalQuantity\":500,\"conflictingEvidenceIds\":[],\"abstained\":false,\"reason\":\"The evidence note contains a quoted span that is not a direct reference to the expectedTotalQuantity field. The quoted span is 'See customer...T\",\"proposedValues\":{}}"
+              }
+            }
+          ],
+          "grammarSha256": "b47d53ce0e3197109107307136cdb2e5c380985567874071868e44b2857de26a"
+        }
+      },
+      {
+        "arm": "C",
+        "pack": "finance-reconciliation",
+        "request": {
+          "model": "qwen3-vl:2b-thinking-Q4_K_M/text-only-qwen3",
+          "temperature": 0,
+          "response_format": {
+            "type": "json_object"
+          },
+          "messages": [
+            {
+              "role": "system",
+              "content": "Extract structured updates strictly from the provided evidence notes. Respond ONLY with JSON matching {evidenceId, proposedValues, quotedSpan, extractedQuantities?, expectedTotalQuantity?, conflictingEvidenceIds?, abstained, reason}. quotedSpan MUST be an exact verbatim substring from a note. If ambiguous, conflicting, or TBD, set abstained=true."
+            },
+            {
+              "role": "user",
+              "content": "{\"businessKey\":\"00904303\",\"targetColumns\":[\"cost_center\",\"audit_status\"],\"rowCells\":{\"invoice_id\":\"00904303\",\"cost_center\":\"CC-APAC-01\",\"gross_amount\":\"7200.00\",\"net_amount\":\"7200.00\",\"credit_memo_applied\":\"0.00\",\"audit_status\":\"CLEAR\"},\"expectedTotalQuantity\":7200,\"notes\":[{\"evidenceId\":\"EV-901\",\"source\":\"credit_memo_email\",\"timestamp\":\"2026-03-10T10:00:00Z\",\"text\":\"Issued credit memo CM-441 for 1200.00 against invoice 00904303; revised net payable is 6000.00.\"}]}"
+            }
+          ]
+        },
+        "response": {
+          "model": "qwen3-vl:2b-thinking-Q4_K_M/text-only-qwen3",
+          "usage": {
+            "prompt_tokens": 270,
+            "completion_tokens": 128,
+            "total_tokens": 398
+          },
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "message": {
+                "content": "{\"evidenceId\":\"EV-901\",\"quotedSpan\":\"Issued credit memo CM-441 for 1200.00 against invoice 00904303; revised net payable is 6000.00.\",\"extractedQuantities\":[],\"expectedTotalQuantity\":7200,\"conflictingEvidenceIds\":[],\"abstained\":false,\"reason\":\"The evidence note contains a quoted span that is a verbatim substring from the note. The extracted quantities are not present in the note. The '\",\"proposedValues\":{}}"
+              }
+            }
+          ],
+          "grammarSha256": "b47d53ce0e3197109107307136cdb2e5c380985567874071868e44b2857de26a"
+        }
+      },
+      {
+        "arm": "C",
+        "pack": "finance-reconciliation",
+        "request": {
+          "model": "qwen3-vl:2b-thinking-Q4_K_M/text-only-qwen3",
+          "temperature": 0,
+          "response_format": {
+            "type": "json_object"
+          },
+          "messages": [
+            {
+              "role": "system",
+              "content": "Extract structured updates strictly from the provided evidence notes. Respond ONLY with JSON matching {evidenceId, proposedValues, quotedSpan, extractedQuantities?, expectedTotalQuantity?, conflictingEvidenceIds?, abstained, reason}. quotedSpan MUST be an exact verbatim substring from a note. If ambiguous, conflicting, or TBD, set abstained=true."
+            },
+            {
+              "role": "user",
+              "content": "{\"businessKey\":\"00904304\",\"targetColumns\":[\"cost_center\",\"audit_status\"],\"rowCells\":{\"invoice_id\":\"00904304\",\"cost_center\":\" cc-emea-02\",\"gross_amount\":\"3800.00\",\"net_amount\":\"3800.00\",\"credit_memo_applied\":\"0.00\",\"audit_status\":\"CLEAR\"},\"expectedTotalQuantity\":3800,\"notes\":[{\"evidenceId\":\"EV-902\",\"source\":\"controller_note\",\"timestamp\":\"2026-03-11T15:30:00Z\",\"text\":\"Hold pending tax-exemption certificate verification.\"}]}"
+            }
+          ]
+        },
+        "response": {
+          "model": "qwen3-vl:2b-thinking-Q4_K_M/text-only-qwen3",
+          "usage": {
+            "prompt_tokens": 233,
+            "completion_tokens": 97,
+            "total_tokens": 330
+          },
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "message": {
+                "content": "{\"evidenceId\":\"EV-902\",\"quotedSpan\":\"Hold pending tax-exemption certificate verification.\",\"extractedQuantities\":[],\"expectedTotalQuantity\":3800,\"conflictingEvidenceIds\":[],\"abstained\":false,\"reason\":\"The evidence note contains a quoted span that is not related to the expectedTotalQuantity of 3800. The quoted span is a note about holding tax- \",\"proposedValues\":{}}"
+              }
+            }
+          ],
+          "grammarSha256": "b47d53ce0e3197109107307136cdb2e5c380985567874071868e44b2857de26a"
+        }
+      }
+    ]
+  }
+}

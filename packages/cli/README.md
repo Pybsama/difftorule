@@ -1,14 +1,14 @@
 # difftorule
 
-Turn historical before-and-after spreadsheet edits into governed workflows from your terminal.
+Compare CSV or XLSX files, discover rules behind edits, test them on new data and export recipes or SQL.
 
 Live browser workbench: [https://codercor.github.io/difftorule/](https://codercor.github.io/difftorule/)
 
-![DiffToRule Ambiguity Arena showing Q(x) clarification and BPI-2019 holdout results](https://raw.githubusercontent.com/codercor/difftorule/main/docs/assets/workbench-ambiguity-arena.png)
+![Three candidate rules for the same purchase order history](https://raw.githubusercontent.com/codercor/difftorule/main/docs/assets/workbench.png)
 
 ## Quickstart
 
-Run the built-in BPI-2019 holdout trap demo without installing anything:
+Compare rules using daily counts from BPI Challenge 2019 and an illustrative purchasing policy.
 
 ```bash
 npx difftorule demo bpi2019

@@ -13,6 +13,9 @@ import { FIXTURE_PACKS, type FixturePackId } from "difftorule-fixtures";
 import { AmbiguityArena } from "./components/AmbiguityArena";
 import { DiffAlignmentPanel } from "./components/DiffAlignmentPanel";
 import { ExportAndMetricsPanel } from "./components/ExportAndMetricsPanel";
+import { compareDays } from "./model/calendar";
+import { Overview } from "./components/Overview";
+import { WorkbenchNav, type Stage } from "./components/WorkbenchNav";
 import { HeaderBar } from "./components/HeaderBar";
 import { ThreeLaneXRay } from "./components/ThreeLaneXRay";
 import {
@@ -26,7 +29,6 @@ import {
   buildSpuriousBpiRecipe,
   createEmptyLiveConfig,
   createInitialTargetStates,
-  getBuiltinPackMeta,
   inferPreferredLane,
   isCellBlocked,
   type OperatorBlockDecision,
@@ -52,6 +54,28 @@ function pickDefaultArenaTarget(discovery: DiscoveryPipelineResult): ColumnName 
 }
 
 export function App() {
+  const [overview, setOverview] = useState(() => location.hash !== "#workbench");
+  const [stage, setStage] = useState<Stage>("rules");
+  const [comparisons, setComparisons] = useState<ReturnType<typeof compareDays>>([]);
+  useEffect(() => {
+    const init = import.meta.env.BASE_URL + "assets/init.js";
+    void import(/* @vite-ignore */ init).catch(() => {});
+  }, []);
+  useEffect(() => {
+    function navigate() {
+      setOverview(location.hash !== "#workbench");
+      if (location.hash === "#case-study") {
+        requestAnimationFrame(() => document.getElementById("case-study")?.scrollIntoView());
+      } else {
+        window.scrollTo(0, 0);
+        document.getElementById("content")?.focus({ preventScroll: true });
+      }
+    }
+    if (location.hash === "#case-study") navigate();
+    window.addEventListener("hashchange", navigate);
+    return () => window.removeEventListener("hashchange", navigate);
+  }, []);
+
   const clientRef = useRef<EngineWorkerClient | null>(null);
   const [workerClient, setWorkerClient] = useState<EngineWorkerClient | null>(null);
   const generationRef = useRef<number>(0);
@@ -68,9 +92,6 @@ export function App() {
   const recomputeExecutionAndOutputs = useCallback(
     async (options: {
       readonly scenarioId: ScenarioTabId;
-      readonly title: string;
-      readonly subtitle: string;
-      readonly evidenceBadge: string;
       readonly bundle: ParsedScenarioBundle;
       readonly discovery: DiscoveryPipelineResult;
       readonly targetStates: Readonly<Record<string, TargetInteractiveState>>;
@@ -133,9 +154,6 @@ export function App() {
 
         setScenarioData({
           scenarioId: options.scenarioId,
-          title: options.title,
-          subtitle: options.subtitle,
-          evidenceBadge: options.evidenceBadge,
           bundle: options.bundle,
           discovery: options.discovery,
           targetStates: options.targetStates,
@@ -162,7 +180,7 @@ export function App() {
   );
 
   const loadBuiltinScenario = useCallback(
-    async (packId: FixturePackId, flipJan2 = false): Promise<void> => {
+    async (packId: FixturePackId, flipJan2 = false, inspectId?: CandidateId): Promise<void> => {
       const client = clientRef.current;
       if (client === null) return;
       const gen = ++generationRef.current;
@@ -171,7 +189,6 @@ export function App() {
 
       try {
         const pack = FIXTURE_PACKS[packId];
-        const meta = getBuiltinPackMeta(packId);
         const tag = packId === "bpi2019" ? "observed" : "illustrative";
 
         const rawBundle = await client.parseCsvBundle({
@@ -211,21 +228,31 @@ export function App() {
           },
         });
 
-        if (gen !== generationRef.current) return;
+        // Keep the calendar available if the user opens Files during startup.
+        const forOverview = packId === "bpi2019" && !flipJan2;
+        if (client !== clientRef.current || (!forOverview && gen !== generationRef.current)) return;
 
         const bundle =
           packId === "bpi2019" ? applyJan2FlipToBundle(rawBundle, flipJan2) : rawBundle;
 
         const discovery = await client.runDiscovery({
-          keyColumns: meta.keyColumns,
-          predictorColumns: meta.predictorColumns,
-          targetColumns: meta.targetColumns,
+          keyColumns: pack.keyColumns,
+          predictorColumns: pack.predictorColumns,
+          targetColumns: pack.targetColumns,
           trainCycles: bundle.trainCycles,
         });
 
+        const report = forOverview ? discovery.reports.high_volume_flag : undefined;
+        if (report && client === clientRef.current) {
+          setComparisons(compareDays(bundle, report.candidates));
+        }
         if (gen !== generationRef.current) return;
 
         const targetStates = createInitialTargetStates(discovery, packId);
+        const state = report && targetStates[report.targetColumn];
+        if (report && state && inspectId && report.candidates.some(c => c.id === inspectId)) {
+          targetStates[report.targetColumn] = { ...state, selectedCandidateId: inspectId };
+        }
         setActiveTarget(pickDefaultArenaTarget(discovery));
 
         let spuriousComparisonReport: HoldoutMetricsReport | null = null;
@@ -245,9 +272,6 @@ export function App() {
 
         await recomputeExecutionAndOutputs({
           scenarioId: packId,
-          title: meta.title,
-          subtitle: meta.subtitle,
-          evidenceBadge: meta.evidenceBadge,
           bundle,
           discovery,
           targetStates,
@@ -283,6 +307,9 @@ export function App() {
   }, [loadBuiltinScenario]);
 
   const handleSelectTab = (tab: ScenarioTabId): void => {
+    setStage(tab === "custom" ? "files" : "rules");
+    if (activeTab === tab && tab === "custom") return;
+    setScenarioData(null);
     setActiveTab(tab);
     setErrorMessage(null);
     if (tab !== "custom") {
@@ -309,6 +336,7 @@ export function App() {
     const report = scenarioData.discovery.reports[targetColumn];
     if (report === undefined) return;
 
+    const gen = ++generationRef.current;
     void (async () => {
       setWorkerBusy(true);
       setErrorMessage(null);
@@ -323,6 +351,7 @@ export function App() {
           equivalenceGroups: report.equivalenceGroups,
         });
 
+        if (gen !== generationRef.current) return;
         const prevState = scenarioData.targetStates[targetColumn];
         const surviving = clarification.remainingCandidates[0] ?? null;
 
@@ -359,6 +388,7 @@ export function App() {
           liveCfg: liveConfig,
         });
       } catch (err: unknown) {
+        if (gen !== generationRef.current) return;
         setErrorMessage(err instanceof Error ? err.message : "Failed to apply clarification.");
         setWorkerBusy(false);
       }
@@ -396,11 +426,10 @@ export function App() {
     const cand = report?.candidates.find((c) => c.id === candidateId);
     if (cand === undefined) return;
 
-    const prevState = scenarioData.targetStates[targetColumn];
     const nextState: TargetInteractiveState = {
       targetColumn,
-      clarification: prevState?.clarification ?? null,
-      answeredValue: prevState?.answeredValue ?? null,
+      clarification: null,
+      answeredValue: null,
       answeredUnknown: false,
       selectedCandidateId: cand.id,
       humanApprovedAutoApply: true,
@@ -522,7 +551,7 @@ export function App() {
     if (scenarioData === null) return;
     void recomputeExecutionAndOutputs({
       ...scenarioData,
-      extractorMode: scenarioData.bundle.nextCycleNotes.length > 0 ? "recorded" : "none",
+      extractorMode: scenarioData.scenarioId !== "custom" && scenarioData.bundle.nextCycleNotes.length > 0 ? "recorded" : "none",
       liveCfg: liveConfig,
     });
   };
@@ -545,20 +574,19 @@ export function App() {
       if (gen !== generationRef.current) return;
 
       const targetStates = createInitialTargetStates(discovery, "custom");
+      setStage("rules");
+      window.scrollTo(0, 0);
       setActiveTarget(pickDefaultArenaTarget(discovery));
 
       await recomputeExecutionAndOutputs({
         scenarioId: "custom",
-        title: "Local Browser-Only Discovery",
-        subtitle: `Analyzed ${payload.bundle.trainCycles[0]?.rawTable.rows.length ?? 0} uploaded rows completely inside your browser Web Worker.`,
-        evidenceBadge: "Observed Local Upload",
         bundle: payload.bundle,
         discovery,
         targetStates,
         datedExceptions: [],
         blockedCells: [],
         simulateJan2Flip: false,
-        extractorMode: payload.bundle.nextCycleNotes.length > 0 ? "recorded" : "none",
+        extractorMode: "none",
         spuriousComparisonReport: null,
         liveCfg: liveConfig,
       });
@@ -574,100 +602,109 @@ export function App() {
       ? (activeTarget ?? pickDefaultArenaTarget(scenarioData.discovery))
       : null;
 
+  function explore(id: CandidateId) {
+    setActiveTab("bpi2019");
+    setStage("rules");
+    setScenarioData(null);
+    void loadBuiltinScenario("bpi2019", false, id);
+    location.hash = "workbench";
+  }
+
   return (
-    <div>
-      <HeaderBar
-        activeTab={activeTab}
-        onSelectTab={handleSelectTab}
-        workerBusy={workerBusy}
-      />
+    <>
+      <a className="skip" href="#content" onClick={event => {
+        event.preventDefault();
+        document.getElementById("content")?.focus();
+      }}>Skip to content</a>
+      <HeaderBar overview={overview} />
+      <main id="content" tabIndex={-1}>
+        <div hidden={!overview}>
+          <Overview comparisons={comparisons} onExplore={explore}
+            onUpload={() => { handleSelectTab("custom"); location.hash = "workbench"; }}
+            error={errorMessage} />
+        </div>
+        <div className="wrap wb-main" hidden={overview}>
+          <WorkbenchNav activeTab={activeTab} onSelect={handleSelectTab} stage={stage}
+            onStage={setStage} ready={scenarioData !== null} busy={workerBusy} />
+          {activeTab === "custom" && workerClient !== null && (
+            <div hidden={stage !== "files"}>
+              <UploadCustomWorkflow client={workerClient} onRunDiscovery={handleCustomRunDiscovery} busy={workerBusy} />
+            </div>
+          )}
+          {errorMessage !== null && (
+            <div className="wb-error-banner" role="alert">
+              <span>{errorMessage}</span>
+              <button
+                type="button"
+                className="wb-btn wb-btn-sm"
+                onClick={() => setErrorMessage(null)}
+              >
+                Dismiss
+              </button>
+            </div>
+          )}
 
-      <main className="wb-main">
-        {activeTab === "custom" && workerClient !== null && (
-          <UploadCustomWorkflow
-            client={workerClient}
-            onRunDiscovery={handleCustomRunDiscovery}
-            busy={workerBusy}
-          />
-        )}
-
-        {errorMessage !== null && (
-          <div className="wb-error-banner" role="alert">
-            <span>{errorMessage}</span>
-            <button
-              type="button"
-              className="wb-btn wb-btn-sm"
-              onClick={() => setErrorMessage(null)}
-            >
-              Dismiss
-            </button>
-          </div>
-        )}
-
-        {scenarioData !== null && resolvedArenaTarget !== null && (
-          <>
-            <div className="wb-scenario-banner">
-              <div>
-                <h1 className="wb-scenario-title">{scenarioData.title}</h1>
-                <p className="wb-scenario-desc">{scenarioData.subtitle}</p>
+          {scenarioData !== null && resolvedArenaTarget !== null && (
+            <div key={activeTab} aria-busy={workerBusy}>
+              <div hidden={stage !== "data"}>
+                <DiffAlignmentPanel
+                  keyColumns={scenarioData.discovery.keyColumns}
+                  targetColumns={scenarioData.discovery.targetColumns}
+                  alignments={scenarioData.discovery.alignments}
+                  diffs={scenarioData.discovery.diffs}
+                  nextCycleQuarantined={scenarioData.execution.alignment.quarantined}
+                  nextCycleId={scenarioData.execution.cycleId}
+                />
               </div>
-              <div className="wb-toolbar-group">
-                <span className="wb-tag wb-tag-observed">{scenarioData.evidenceBadge}</span>
-                {workerBusy && (
-                  <span className="wb-busy-pill">Running Web Worker...</span>
-                )}
+
+              <div hidden={stage !== "rules"}>
+                <AmbiguityArena
+                  scenarioId={scenarioData.scenarioId}
+                  orderedReports={scenarioData.discovery.orderedReports}
+                  activeTarget={resolvedArenaTarget}
+                  onSelectTarget={(t) => setActiveTarget(t)}
+                  targetStates={scenarioData.targetStates}
+                  simulateJan2Flip={scenarioData.simulateJan2Flip}
+                  onToggleJan2Flip={handleToggleJan2Flip}
+                  onAnswerQuestion={handleAnswerQuestion}
+                  onResetClarification={handleResetClarification}
+                  onSelectCandidate={handleSelectCandidate}
+                  holdoutReport={scenarioData.holdoutReport}
+                  spuriousComparisonReport={scenarioData.spuriousComparisonReport}
+                />
+              </div>
+
+              <div hidden={stage !== "decisions"}>
+                <ThreeLaneXRay
+                  recipe={scenarioData.recipe}
+                  execution={scenarioData.execution}
+                  notes={scenarioData.bundle.nextCycleNotes}
+                  targetStates={scenarioData.targetStates}
+                  blockedCells={scenarioData.blockedCells}
+                  extractorMode={scenarioData.extractorMode}
+                  liveConfig={liveConfig}
+                  onChangeLiveConfig={setLiveConfig}
+                  onRunLiveModel={handleRunLiveModel}
+                  custom={activeTab === "custom"}
+                  onUseRecordedModel={handleUseRecordedModel}
+                  onToggleColumnAutoApprove={handleToggleColumnAutoApprove}
+                  onApproveReviewCell={handleApproveReviewCell}
+                  onBlockReviewCell={handleBlockReviewCell}
+                />
+              </div>
+
+              <div hidden={stage !== "export"}>
+                <ExportAndMetricsPanel
+                  recipe={scenarioData.recipe}
+                  execution={scenarioData.execution}
+                  holdoutReport={scenarioData.holdoutReport}
+                  sqlExport={scenarioData.sqlExport}
+                />
               </div>
             </div>
-
-            <DiffAlignmentPanel
-              keyColumns={scenarioData.discovery.keyColumns}
-              targetColumns={scenarioData.discovery.targetColumns}
-              alignments={scenarioData.discovery.alignments}
-              diffs={scenarioData.discovery.diffs}
-              nextCycleQuarantined={scenarioData.execution.alignment.quarantined}
-              nextCycleId={scenarioData.execution.cycleId}
-            />
-
-            <AmbiguityArena
-              scenarioId={scenarioData.scenarioId}
-              orderedReports={scenarioData.discovery.orderedReports}
-              activeTarget={resolvedArenaTarget}
-              onSelectTarget={(t) => setActiveTarget(t)}
-              targetStates={scenarioData.targetStates}
-              simulateJan2Flip={scenarioData.simulateJan2Flip}
-              onToggleJan2Flip={handleToggleJan2Flip}
-              onAnswerQuestion={handleAnswerQuestion}
-              onResetClarification={handleResetClarification}
-              onSelectCandidate={handleSelectCandidate}
-              holdoutReport={scenarioData.holdoutReport}
-              spuriousComparisonReport={scenarioData.spuriousComparisonReport}
-            />
-
-            <ThreeLaneXRay
-              recipe={scenarioData.recipe}
-              execution={scenarioData.execution}
-              notes={scenarioData.bundle.nextCycleNotes}
-              targetStates={scenarioData.targetStates}
-              blockedCells={scenarioData.blockedCells}
-              extractorMode={scenarioData.extractorMode}
-              liveConfig={liveConfig}
-              onChangeLiveConfig={setLiveConfig}
-              onRunLiveModel={handleRunLiveModel}
-              onUseRecordedModel={handleUseRecordedModel}
-              onToggleColumnAutoApprove={handleToggleColumnAutoApprove}
-              onApproveReviewCell={handleApproveReviewCell}
-              onBlockReviewCell={handleBlockReviewCell}
-            />
-
-            <ExportAndMetricsPanel
-              recipe={scenarioData.recipe}
-              execution={scenarioData.execution}
-              holdoutReport={scenarioData.holdoutReport}
-              sqlExport={scenarioData.sqlExport}
-            />
-          </>
-        )}
+          )}
+        </div>
       </main>
-    </div>
+    </>
   );
 }

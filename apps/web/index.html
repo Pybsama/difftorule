@@ -1,32 +1,26 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-type="software" data-ground="sky" data-radius="sharp" data-buttons="pill" data-motion="on">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>DiffToRule: Governed Spreadsheet Workflow Workbench</title>
-    <meta
-      name="description"
-      content="Turn historical before-and-after ERP spreadsheet edits into deterministic CTE SQL, counterfactual Q(x) clarification, and 3-lane governed workflows in browser memory."
-    />
+    <meta name="theme-color" content="#161c1a" />
+    <meta name="page-type" content="software" />
+    <meta name="site-kind" content="software" />
+    <title>DiffToRule | Find the rule behind spreadsheet edits</title>
+    <meta name="description" content="Compare original and edited CSV or Excel files. Inspect competing rules, test them on new rows and export a recipe or SQL." />
     <link rel="canonical" href="https://codercor.github.io/difftorule/" />
-    <link rel="icon" type="image/svg+xml" href="/difftorule/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
+    <link rel="stylesheet" href="/assets/motion/motion.css" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="DiffToRule" />
-    <meta property="og:title" content="DiffToRule: Before-and-After Spreadsheet Edits into Governed Workflows" />
-    <meta
-      property="og:description"
-      content="678 predicates scanned, 3 perfect rules, 1 counterfactual Q(x) question, 0 production errors. Local-first browser workbench powered by difftorule-core."
-    />
+    <meta property="og:title" content="DiffToRule | Find the rule behind spreadsheet edits" />
+    <meta property="og:description" content="Three rules explain all 59 training days. Explore a year of purchase orders to see where the rules disagree." />
     <meta property="og:url" content="https://codercor.github.io/difftorule/" />
     <meta property="og:image" content="https://codercor.github.io/difftorule/og-card.png" />
     <meta property="og:image:width" content="1280" />
-    <meta property="og:image:height" content="640" />
+    <meta property="og:image:height" content="720" />
+    <meta property="og:image:alt" content="DiffToRule showing the daily predictions for a purchase order rule in 2018" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="DiffToRule: Governed Spreadsheet Workflow Workbench" />
-    <meta
-      name="twitter:description"
-      content="Detect ambiguous spreadsheet rules that pass blind holdouts, resolve policy ambiguity via Q(x), and export restricted ANSI/Postgres CTE SQL."
-    />
     <meta name="twitter:image" content="https://codercor.github.io/difftorule/og-card.png" />
     <script type="application/ld+json">
       {
@@ -35,11 +29,11 @@
         "name": "DiffToRule",
         "applicationCategory": "DeveloperApplication",
         "operatingSystem": "Web, macOS, Linux, Windows",
-        "softwareVersion": "0.1.0",
         "license": "https://opensource.org/licenses/MIT",
         "url": "https://codercor.github.io/difftorule/",
         "codeRepository": "https://github.com/codercor/difftorule",
-        "description": "Open-source TypeScript engine and local-first browser workbench that learns recurring rules from historical spreadsheet diffs, resolves policy ambiguity with counterfactual Q(x) questions, and executes 3-lane governed workflows."
+        "description": "Compare before and after spreadsheets, test competing rules and export the approved logic.",
+        "offers": { "@type": "Offer", "price": 0, "priceCurrency": "USD" }
       }
     </script>
     <script type="application/ld+json">
@@ -49,55 +43,25 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "How does DiffToRule catch spreadsheet rules that pass blind holdout tests?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "DiffToRule clusters surviving deterministic rules into equivalence groups, computes partition score Q(x) where candidates disagree on unseen cases, and asks one targeted counterfactual question before deployment."
-            }
+            "name": "Where does rule discovery run?",
+            "acceptedAnswer": { "@type": "Answer", "text": "The web app parses files and searches for rules in your browser. Optional live note extraction sends row data and notes to the endpoint you configure." }
           },
           {
             "@type": "Question",
-            "name": "Does DiffToRule upload my CSV or Excel files to a server?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. The static browser workbench runs difftorule-core inside a local browser Web Worker with zero server upload, and the npm CLI runs completely offline on local files."
-            }
+            "name": "What does the purchase order example measure?",
+            "acceptedAnswer": { "@type": "Answer", "text": "It compares predictions against an illustrative flag added to 365 days of event counts from BPI Challenge 2019." }
           }
         ]
       }
     </script>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
-      rel="stylesheet"
-    />
+    <script>
+      document.documentElement.classList.add("m-enter");
+      setTimeout(() => document.documentElement.classList.add("m-enter-done"), 700);
+    </script>
   </head>
   <body>
     <div id="root"></div>
-    <noscript>
-      <main style="max-width:760px;margin:40px auto;padding:0 20px;font-family:Inter,system-ui,sans-serif;color:#132D43;line-height:1.5">
-        <h1>DiffToRule: Governed Spreadsheet Workflow Workbench</h1>
-        <p>
-          DiffToRule aligns raw and edited ERP spreadsheets by strict business key, scans deterministic typed-IR
-          candidate rules, resolves equivalence-group ambiguity with counterfactual Q(x) questions, executes
-          future cycles across three governed lanes (ALLOW, REVIEW, BLOCK), and compiles deterministic policies
-          into ANSI/Postgres CTE SQL.
-        </p>
-        <h2>Measured BPI-2019 Holdout Trap Result</h2>
-        <ul>
-          <li>678 predicates scanned over 59 Jan-Feb training rows (0 training errors across 3 equivalence groups)</li>
-          <li>Spurious rule goods_received &gt;= 1 passed 31/31 March blind holdout rows, then failed 14 times on Apr-Dec (275 rows)</li>
-          <li>One counterfactual Q(x) clarification (po_lines_created=10, goods_received=0) cuts Apr-Dec errors to 0 at 0 LLM tokens</li>
-        </ul>
-        <p>
-          Try offline via CLI: <code>npx difftorule demo bpi2019</code> |
-          <a href="https://github.com/codercor/difftorule">GitHub Repository</a> |
-          <a href="https://www.npmjs.com/package/difftorule">npm Package</a> |
-          <a href="https://codercor.github.io/difftorule/llms.txt">llms.txt</a>
-        </p>
-      </main>
-    </noscript>
+    <noscript>Enable JavaScript to compare spreadsheets in your browser.</noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

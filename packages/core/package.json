@@ -1,7 +1,7 @@
 {
   "name": "difftorule-core",
   "version": "0.1.0",
-  "description": "Pure TypeScript rule synthesis, Q(x) ambiguity resolution, 3-lane workflow execution, deterministic verifier, and restricted SQL export engine for DiffToRule.",
+  "description": "TypeScript engine for matching spreadsheet rows, comparing candidate rules and compiling supported expressions to SQL.",
   "license": "MIT",
   "author": "Muhammet Mustafa Cor",
   "homepage": "https://codercor.github.io/difftorule/",

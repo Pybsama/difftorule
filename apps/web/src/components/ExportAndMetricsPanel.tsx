@@ -76,48 +76,45 @@ export function ExportAndMetricsPanel({
     <section className="wb-panel" aria-labelledby="step4-title">
       <div className="wb-panel-header">
         <div className="wb-panel-title-group">
-          <span className="wb-step-num">04</span>
           <div>
             <h2 id="step4-title" className="wb-panel-title">
-              Deliverable Export &amp; Blind Holdout Metrics
+              Export results
             </h2>
             <p className="wb-panel-subtitle">
-              Download governed next-cycle spreadsheets, portable{" "}
-              <span className="mono">recipe.json</span>, or restricted{" "}
-              <span className="mono">dbt</span>-ready SQL.
+              Save the output table or reuse the chosen rules as a JSON recipe.
             </p>
           </div>
         </div>
-        <span className="wb-tag wb-tag-measured">Measured Export &amp; Eval</span>
       </div>
 
       <div className="wb-panel-body">
         {holdoutReport !== null ? (
           <>
+            <h3>Evaluation against labeled rows</h3>
             <div className="wb-stat-strip">
               <div className="wb-stat-card allow">
-                <div className="wb-stat-label">Automatic Precision</div>
+                <div className="wb-stat-label">Automatic precision</div>
                 <div className="wb-stat-value">
                   {formatPercent(holdoutReport.overall.automaticPrecision)}
                 </div>
-                <div className="wb-stat-meta">Correct / Auto-Applied</div>
+                <div className="wb-stat-meta">Correct / automatic decisions</div>
               </div>
               <div className="wb-stat-card lane1">
-                <div className="wb-stat-label">Automation Coverage</div>
+                <div className="wb-stat-label">Automation coverage</div>
                 <div className="wb-stat-value">
                   {formatPercent(holdoutReport.overall.automationCoverage)}
                 </div>
-                <div className="wb-stat-meta">Auto-applied rows</div>
+                <div className="wb-stat-meta">Auto-applied cells</div>
               </div>
               <div className="wb-stat-card">
-                <div className="wb-stat-label">Abstention Rate</div>
+                <div className="wb-stat-label">Abstention rate</div>
                 <div className="wb-stat-value">
                   {formatPercent(holdoutReport.overall.abstentionRate)}
                 </div>
                 <div className="wb-stat-meta">Routed to REVIEW / BLOCK</div>
               </div>
               <div className="wb-stat-card">
-                <div className="wb-stat-label">False-Change Rate</div>
+                <div className="wb-stat-label">False change rate</div>
                 <div className="wb-stat-value">
                   {formatPercent(holdoutReport.overall.falseChangeRate)}
                 </div>
@@ -128,14 +125,14 @@ export function ExportAndMetricsPanel({
                   holdoutReport.overall.criticalViolations > 0 ? "lane3" : "allow"
                 }`}
               >
-                <div className="wb-stat-label">Critical Violations</div>
+                <div className="wb-stat-label">Critical violations</div>
                 <div className="wb-stat-value">
                   {holdoutReport.overall.criticalViolations}
                 </div>
                 <div className="wb-stat-meta">Wrong auto-applied cells</div>
               </div>
               <div className="wb-stat-card">
-                <div className="wb-stat-label">AI Delta</div>
+                <div className="wb-stat-label">Extra coverage from notes</div>
                 <div className="wb-stat-value">
                   {formatPercent(holdoutReport.overall.aiContributionDelta)}
                 </div>
@@ -145,12 +142,12 @@ export function ExportAndMetricsPanel({
                 </div>
               </div>
               <div className="wb-stat-card">
-                <div className="wb-stat-label">Verification Tax</div>
+                <div className="wb-stat-label">Est. review time</div>
                 <div className="wb-stat-value">
                   {holdoutReport.overall.estimatedVerificationMinutes}m
                 </div>
                 <div className="wb-stat-meta mono">
-                  vs {holdoutReport.overall.baselineManualMinutes}m manual
+                  Assumes 1.5 min per deferred cell
                 </div>
               </div>
             </div>
@@ -199,19 +196,17 @@ export function ExportAndMetricsPanel({
           </>
         ) : (
           <div className="wb-callout">
-            No labeled blind holdout ground-truth table is attached for{" "}
-            <span className="mono">{execution.cycleId}</span>; next-cycle output is ready below for
-            review and export.
+            No holdout labels are available for this dataset. Review the decisions before exporting.
           </div>
         )}
 
         <div className="wb-toolbar">
           <div className="wb-toolbar-group">
             <button type="button" className="wb-btn wb-btn-primary" onClick={handleDownloadCsv}>
-              Download Next-Cycle CSV
+              Download CSV
             </button>
             <button type="button" className="wb-btn" onClick={handleDownloadXlsx}>
-              Download Next-Cycle XLSX
+              Download XLSX
             </button>
             <button type="button" className="wb-btn" onClick={handleDownloadRecipe}>
               Download recipe.json
@@ -221,7 +216,7 @@ export function ExportAndMetricsPanel({
               className="wb-btn"
               onClick={() => setSqlVisible((prev) => !prev)}
             >
-              {sqlVisible ? "Hide Restricted SQL" : "Inspect Restricted SQL"}
+              {sqlVisible ? "Hide SQL" : "Show SQL"}
             </button>
           </div>
           {exportStatus !== null && (
@@ -234,12 +229,10 @@ export function ExportAndMetricsPanel({
             <div className="wb-toolbar">
               <div>
                 <strong style={{ fontSize: "13px" }}>
-                  Restricted SQL Export (<span className="mono">dbt</span>-ready CTE pipeline)
+                  SQL expressions
                 </strong>
                 <div style={{ fontSize: "12px", color: "var(--ink-secondary)" }}>
-                  Only deterministic <span className="mono">lane1_deterministic</span> policies
-                  compile to SQL; Lane 2 / Lane 3 / non-exportable rules report{" "}
-                  <span className="mono">supported: false</span> explicitly.
+                  Only supported deterministic expressions are included. The table lists any exclusions.
                 </div>
               </div>
               <button type="button" className="wb-btn wb-btn-sm" onClick={handleCopySql}>
@@ -262,9 +255,9 @@ export function ExportAndMetricsPanel({
                       <td className="mono">{entry.targetColumn}</td>
                       <td>
                         {entry.supported ? (
-                          <span className="wb-pill wb-pill-allow">supported: true</span>
+                          <span className="wb-pill wb-pill-allow">Supported</span>
                         ) : (
-                          <span className="wb-pill wb-pill-block">supported: false</span>
+                          <span className="wb-pill wb-pill-block">Excluded</span>
                         )}
                       </td>
                       <td className="mono" style={{ fontSize: "12px" }}>

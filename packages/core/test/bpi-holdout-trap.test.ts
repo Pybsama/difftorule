@@ -46,6 +46,9 @@ describe("BPI-2019 Holdout Trap", () => {
     expect(report.searchTruncated).toBe(false);
     expect(report.perfectRulesCount).toBe(3);
     expect(report.equivalenceGroups.length).toBe(3);
+    const exactGroups = report.equivalenceGroups.filter(group => group.trainErrors === 0);
+    expect(exactGroups).toHaveLength(1);
+    expect(exactGroups[0]?.members).toHaveLength(3);
 
     const perfectFormulas = report.candidates
       .filter((c) => c.trainErrors === 0)
@@ -61,25 +64,29 @@ describe("BPI-2019 Holdout Trap", () => {
     expect(jan2Flip?.trueRuleEjectedToNearOptimal).toBe(true);
   });
 
-  it("demonstrates goods_received >= 1 passes March 31/31 but fails 14 times in Apr-Dec", async () => {
+  it.each([
+    ["goods_received >= 1", 0, 14],
+    ["po_lines_created >= 10", 0, 0],
+    ["po_lines_created >= 11", 1, 2],
+  ] as const)("checks calendar errors for %s in March and April to December", async (condition, marchErrors, laterErrors) => {
     const discovery = loadBpiDiscovery();
     const report = discovery.reports["high_volume_flag"];
     expect(report).toBeDefined();
     if (!report) return;
 
-    const spuriousCandidate = report.candidates.find(
-      (c) => c.readableFormula === 'IF goods_received >= 1 THEN "FLAG" ELSE "NORMAL"',
+    const candidate = report.candidates.find(
+      (c) => c.readableFormula === `IF ${condition} THEN "FLAG" ELSE "NORMAL"`,
     );
-    expect(spuriousCandidate).toBeDefined();
-    if (!spuriousCandidate) return;
+    expect(candidate).toBeDefined();
+    if (!candidate) return;
 
     const recipe = buildFrozenRecipe({
-      recipeId: "bpi_spurious_gr1",
+      recipeId: "bpi_calendar",
       keyColumns: discovery.keyColumns,
       predictorColumns: discovery.predictorColumns,
       policies: [
         buildPolicyFromCandidate({
-          candidate: spuriousCandidate,
+          candidate,
           allTargetColumns: discovery.targetColumns,
           dependencyOrder: 0,
           humanApprovedAutoApply: true,
@@ -128,11 +135,12 @@ describe("BPI-2019 Holdout Trap", () => {
     const marBreakdown = evalReport.breakdowns.find((b) => b.cycleId === "2018-03");
     const aprDecBreakdown = evalReport.breakdowns.find((b) => b.cycleId === "2018-04-12");
     expect(marBreakdown?.totalRows).toBe(31);
-    expect(marBreakdown?.correctAutomaticCount).toBe(31);
-    expect(marBreakdown?.incorrectAutomaticCount).toBe(0);
+    expect(marBreakdown?.correctAutomaticCount).toBe(31 - marchErrors);
+    expect(marBreakdown?.incorrectAutomaticCount).toBe(marchErrors);
 
     expect(aprDecBreakdown?.totalRows).toBe(275);
-    expect(aprDecBreakdown?.incorrectAutomaticCount).toBe(14);
+    expect(aprDecBreakdown?.incorrectAutomaticCount).toBe(laterErrors);
+    expect(aprDecBreakdown?.correctAutomaticCount).toBe(275 - laterErrors);
   });
 
   it('resolves ambiguity via Q(x) counterfactual ("FLAG") to yield 0 Apr-Dec errors', async () => {

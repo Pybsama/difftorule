@@ -1,6 +1,6 @@
 ---
 name: difftorule
-description: Discover recurring operational rules from before/after CSV or XLSX spreadsheets, resolve equivalence-group ambiguity with distinguishing questions Q(x), evaluate blind holdouts, apply 3-lane updates safely, and export restricted SQL via the difftorule CLI.
+description: Compare CSV or XLSX files with the DiffToRule CLI, clarify competing rules, evaluate holdouts and export supported logic to SQL.
 ---
 
 # DiffToRule Agent Skill
@@ -15,7 +15,7 @@ Run via `npx difftorule ...` or install globally with `npm install -g difftorule
 2. Always surface the distinguishing question `Q(x)` (`recommendedQuestion`) to the user and wait for their domain answer before approving auto-apply.
 3. Pass `"unknown"` to `difftorule clarify --answer unknown` whenever the user is unsure. That routes the column to `lane3_human` (`ABSTAIN`) instead of forcing a brittle rule.
 4. Keep `humanApprovedAutoApply` set to `false` until the user confirms the rule or resolves `Q(x)`.
-5. Never fabricate live LLM credentials or hardcode API keys. Only pass `--llm-url`, `--llm-model`, and `--llm-key-env <ENV_VAR>` when the user configures an endpoint and env var. Without a live extractor, `difftorule apply` safely routes note-backed rows to `REVIEW`.
+5. Never fabricate live LLM credentials or hardcode API keys. Only pass `--llm-url`, `--llm-model`, and `--llm-key-env <ENV_VAR>` when the user configures an endpoint and env var. Review note-backed rows explicitly. A live extractor can return an empty quantity list and miss a discrepancy.
 
 ## Workflow
 
@@ -38,7 +38,7 @@ Add `--sheet "<SheetName>"` for non-first Excel sheets and `--predictors col1,co
 Inspect the JSON output:
 - `equivalenceGroups`: If more than 1 group has 0 errors, the training data underdetermines the rule.
 - `flipSensitivities`: Rows where a 1-cell flip changes the perfect rule count or ejects the true rule. Flag fragile boundary rows to the user.
-- `recommendedQuestion`: The minimum counterfactual or real-row probe `Q(x)` that separates competing rules.
+- `recommendedQuestion`: The suggested counterfactual or real-row probe `Q(x)` that separates competing rules.
 
 ### 2. Ask the User Q(x) and Clarify
 

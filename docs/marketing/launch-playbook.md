@@ -1,84 +1,31 @@
-# DiffToRule launch playbook
+# DiffToRule release notes and demo guide
 
-This playbook covers repository creation, static workbench deployment, the Day 0 to Day 14 release schedule, and six contributor issues scoped for external pull requests.
+## Repository listing
 
-## Repository setup
+**Description**
 
-Create the public GitHub repository from the project root after verifying all package builds and tests:
+Find rules behind CSV and Excel edits, compare competing explanations and export supported logic to SQL.
 
-```bash
-gh repo create codercor/difftorule \
-  --public \
-  --source . \
-  --remote origin \
-  --description "Turn historical spreadsheet edits into governed workflows across deterministic code, grounded AI, and human review." \
-  --push
-```
+**Homepage** [Browser workbench](https://codercor.github.io/difftorule/)
 
-### GitHub repository metadata
+**Topics** `typescript`, `data-engineering`, `spreadsheet`, `csv`, `excel`, `rule-synthesis`, `sql`, `cli`
 
-Set the repository description, homepage URL, and topics after the workbench deploys:
+## Demonstration
 
-```bash
-gh repo edit codercor/difftorule \
-  --description "Turn historical spreadsheet edits into governed workflows across deterministic code, grounded AI, and human review." \
-  --homepage "https://codercor.github.io/difftorule/" \
-  --add-topic "rule-synthesis" \
-  --add-topic "spreadsheets" \
-  --add-topic "data-engineering" \
-  --add-topic "deterministic-ai" \
-  --add-topic "sql-generation" \
-  --add-topic "supply-chain" \
-  --add-topic "typescript" \
-  --add-topic "human-in-the-loop"
-```
+Start with the calendar. Select the goods receipt rule, then the ten-line rule. Both explain the first three months. The difference appears in April. Open **Compare rules**, answer **FLAG** and inspect **Export** for the SQL.
 
-### Social preview card text
+The event counts are observed. The volume flag is illustrative. Describe the 14 mismatches as a result on this example. Keep the [model experiment](../benchmark-report.md#three-arm-model-comparison) separate. It documents missed exceptions and the policy information supplied to the rule-based arm.
 
-Use the following text if generating a 1280x640 Open Graph card:
+## Release checks
 
-- Headline: `DiffToRule`
-- Subtitle: `Before-and-after spreadsheet edits into governed workflows.`
-- Metric strip: `678 predicates scanned. 3 perfect rules. 1 counterfactual question. 0 production errors.`
+1. Run the checks in the [README](../../README.md#development) and replay the benchmark log.
+2. Build the Pages bundle with `pnpm --filter difftorule-web exec vite build --base=/difftorule/`. Test the worker, file import and downloads under that base path.
+3. Use a current screenshot for the [README](../assets/workbench.png) and [social preview](../../apps/web/public/og-card.png). Keep test counts and version claims out of artwork.
+4. Check which features are available on npm and on the deployed site before announcing them. A push to main triggers the Pages workflow.
 
-## Static deployment for apps/web/dist
+## Contributor issue briefs
 
-`apps/web` compiles into static assets with zero backend dependency because `difftorule-core` runs in browser memory. It is also published on npm (`npx difftorule demo bpi2019`). Build the workspace first:
-
-```bash
-pnpm install
-pnpm build
-```
-
-Deploy `apps/web/dist` to Cloudflare Pages:
-
-```bash
-npx wrangler pages deploy apps/web/dist --project-name difftorule
-```
-
-Or deploy `apps/web/dist` to Vercel:
-
-```bash
-npx vercel --cwd apps/web dist --prod --yes
-```
-
-## Day 0 to Day 14 launch schedule
-
-| Day | Channel or action | Asset or command | Goal |
-| --- | --- | --- | --- |
-| Day 0 | Tag `v0.1.0`, deploy `apps/web/dist`, open 6 good first issues | `wrangler pages deploy`, `gh issue create` | Verify live URL and contributor entry points |
-| Day 1 | Publish Show HN | `docs/marketing/show-hn.md` | Collect technical feedback on `Q(x)` and IR bounds |
-| Day 2 | Publish X 6-post technical thread | `docs/marketing/x-thread.md` | Share BPI-2019 holdout trap evidence with screenshots |
-| Day 3 | Publish LinkedIn Post 1 (Holdout Trap) | `docs/marketing/linkedin-posts.md` | Reach data and AI engineering leaders |
-| Day 5 | Publish `r/dataengineering` engineering post | `docs/marketing/reddit-posts.md` | Discuss SQL parity and duplicate key quarantine |
-| Day 7 | Publish LinkedIn Post 2 (Shadow Excel 3-Lane) | `docs/marketing/linkedin-posts.md` | Reach AI transformation consulting and FDE teams |
-| Day 9 | Publish `r/ClaudeAI` workflow post | `docs/marketing/reddit-posts.md` | Share `SKILL.md` workflow and verifier pattern |
-| Day 11 | Publish LinkedIn Post 3 (Turkish summary) | `docs/marketing/linkedin-posts.md` | Share project with Turkish engineering network |
-| Day 14 | Triage issues, run live 3-arm benchmark, update `docs/benchmark-report.md` | `difftorule apply --llm-url` | Replace `[PENDING LIVE RUN]` with recorded logs |
-
-## Six good first issue templates
-
-Create these six issues right after pushing `main` so external contributors have bounded, testable tasks.
+The original issue descriptions follow for reference. Check the [issue tracker](https://github.com/codercor/difftorule/issues) for current status and assignments.
 
 ### Issue 1. `adapter-sap-ibp-csv`
 

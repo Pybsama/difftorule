@@ -22,7 +22,7 @@ import {
   type TargetSynthesisReport,
   type TrainCycleInput,
 } from "difftorule-core";
-import { FIXTURE_PACKS, type FixturePackId } from "difftorule-fixtures";
+import type { FixturePackId } from "difftorule-fixtures";
 import type { ExtractorMode, LiveLlmSettings, ParsedScenarioBundle } from "../worker/protocol";
 
 export type ScenarioTabId = FixturePackId | "custom";
@@ -46,9 +46,6 @@ export interface OperatorBlockDecision {
 
 export interface WorkbenchScenarioData {
   readonly scenarioId: ScenarioTabId;
-  readonly title: string;
-  readonly subtitle: string;
-  readonly evidenceBadge: string;
   readonly bundle: ParsedScenarioBundle;
   readonly discovery: DiscoveryPipelineResult;
   readonly targetStates: Readonly<Record<string, TargetInteractiveState>>;
@@ -246,25 +243,6 @@ export function buildSpuriousBpiRecipe(
   });
 }
 
-export function getBuiltinPackMeta(packId: FixturePackId): {
-  readonly title: string;
-  readonly subtitle: string;
-  readonly evidenceBadge: string;
-  readonly keyColumns: readonly string[];
-  readonly predictorColumns: readonly string[];
-  readonly targetColumns: readonly string[];
-} {
-  const pack = FIXTURE_PACKS[packId];
-  return {
-    title: pack.title,
-    subtitle: pack.description,
-    evidenceBadge: pack.evidenceLabel,
-    keyColumns: pack.keyColumns,
-    predictorColumns: pack.predictorColumns,
-    targetColumns: pack.targetColumns,
-  };
-}
-
 export function buildHoldoutCyclesForBundle(
   bundle: ParsedScenarioBundle,
 ): readonly {
@@ -310,11 +288,11 @@ export function formatUsd(amount: number): string {
 export function formatLaneLabel(lane: LaneKind): string {
   switch (lane) {
     case "lane1_deterministic":
-      return "Lane 1 · Deterministic Code";
+      return "Rule evaluation";
     case "lane2_ai_grounded":
-      return "Lane 2 · Grounded AI";
+      return "Note extraction";
     case "lane3_human":
-      return "Lane 3 · Human Governance";
+      return "Manual review";
     default: {
       const _exhaustive: never = lane;
       return _exhaustive;

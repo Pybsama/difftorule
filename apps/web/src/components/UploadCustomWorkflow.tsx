@@ -197,16 +197,16 @@ export function UploadCustomWorkflow({
 
   const validationIssue = useMemo(() => {
     if (beforeSlot === null || afterSlot === null) {
-      return "Upload both a Before (Raw) and After (Final) CSV/XLSX table to begin.";
+      return "Choose the original and edited files to begin.";
     }
     if (keyColumns.length === 0) {
-      return "Select at least 1 Key Column (up to 3).";
+      return "Select one to three key columns.";
     }
     if (targetColumns.length === 0) {
-      return "Select at least 1 Target Column (up to 3).";
+      return "Select one to three target columns.";
     }
     if (predictorColumns.length === 0) {
-      return "Select at least 1 Predictor Column (up to 8).";
+      return "Select one to eight predictor columns.";
     }
     const overlap = targetColumns.find((t) => keyColumns.includes(t));
     if (overlap !== undefined) {
@@ -252,18 +252,17 @@ export function UploadCustomWorkflow({
     <section className="wb-panel" aria-labelledby="upload-title">
       <div className="wb-panel-header">
         <div className="wb-panel-title-group">
-          <span className="wb-step-num">00</span>
           <div>
             <h2 id="upload-title" className="wb-panel-title">
-              Upload Your Own CSV / XLSX — 100% Browser-Local
+              Import spreadsheets
             </h2>
             <p className="wb-panel-subtitle">
-              All files are parsed locally in your browser and processed inside the Web Worker.
-              Nothing is uploaded to any server.
+              Choose a UTF-8 CSV file with commas or semicolons, or an XLSX workbook.
+              CSV identifiers and decimal commas stay as text. Use decimal points for numeric rules.
             </p>
           </div>
         </div>
-        <span className="wb-local-pill">Zero Network Upload</span>
+        <span className="wb-local-pill">Local parsing</span>
       </div>
 
       <div className="wb-panel-body">
@@ -285,8 +284,8 @@ export function UploadCustomWorkflow({
               })
             }
           >
-            <strong>1. Before (Raw) CSV / XLSX *</strong>
-            <input
+            <label htmlFor="file-0">Original spreadsheet</label>
+            <input id="file-0"
               type="file"
               accept=".csv,.xlsx,.xlsm"
               onChange={(e) => {
@@ -347,8 +346,8 @@ export function UploadCustomWorkflow({
               })
             }
           >
-            <strong>2. After (Final) CSV / XLSX *</strong>
-            <input
+            <label htmlFor="file-1">Edited spreadsheet</label>
+            <input id="file-1"
               type="file"
               accept=".csv,.xlsx,.xlsm"
               onChange={(e) => {
@@ -409,8 +408,8 @@ export function UploadCustomWorkflow({
               })
             }
           >
-            <strong>3. Next-Cycle Raw CSV / XLSX (optional)</strong>
-            <input
+            <label htmlFor="file-2">Next spreadsheet (optional)</label>
+            <input id="file-2"
               type="file"
               accept=".csv,.xlsx,.xlsm"
               onChange={(e) => {
@@ -455,7 +454,7 @@ export function UploadCustomWorkflow({
               </div>
             ) : (
               <span style={{ fontSize: "12px", color: "var(--ink-secondary)" }}>
-                Defaults to Before table if omitted.
+                Leave blank to test the rules on the original file.
               </span>
             )}
           </div>
@@ -469,8 +468,8 @@ export function UploadCustomWorkflow({
               })
             }
           >
-            <strong>4. Linked Notes CSV (optional)</strong>
-            <input
+            <label htmlFor="file-3">Notes CSV (optional)</label>
+            <input id="file-3"
               type="file"
               accept=".csv"
               onChange={(e) => {
@@ -496,7 +495,7 @@ export function UploadCustomWorkflow({
           <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
             <div>
               <div className="wb-field-label" style={{ marginBottom: "6px" }}>
-                Key Columns ({keyColumns.length}/{INPUT_LIMITS.MAX_KEY_COLUMNS})
+                Key columns ({keyColumns.length}/{INPUT_LIMITS.MAX_KEY_COLUMNS})
               </div>
               <div className="wb-chip-grid">
                 {availableColumns.map((col) => {
@@ -505,7 +504,7 @@ export function UploadCustomWorkflow({
                     <button
                       key={`k-${col}`}
                       type="button"
-                      className={`wb-col-chip${selected ? " is-selected" : ""}`}
+                      aria-pressed={selected} className={`wb-col-chip${selected ? " is-selected" : ""}`}
                       onClick={() => {
                         toggleColumn(
                           col,
@@ -527,7 +526,7 @@ export function UploadCustomWorkflow({
 
             <div>
               <div className="wb-field-label" style={{ marginBottom: "6px" }}>
-                Target Columns ({targetColumns.length}/{INPUT_LIMITS.MAX_TARGET_COLUMNS})
+                Target columns ({targetColumns.length}/{INPUT_LIMITS.MAX_TARGET_COLUMNS})
               </div>
               <div className="wb-chip-grid">
                 {availableColumns.map((col) => {
@@ -538,7 +537,7 @@ export function UploadCustomWorkflow({
                       key={`t-${col}`}
                       type="button"
                       disabled={isKey}
-                      className={`wb-col-chip${selected ? " is-selected" : ""}`}
+                      aria-pressed={selected} className={`wb-col-chip${selected ? " is-selected" : ""}`}
                       onClick={() =>
                         toggleColumn(
                           col,
@@ -558,7 +557,7 @@ export function UploadCustomWorkflow({
 
             <div>
               <div className="wb-field-label" style={{ marginBottom: "6px" }}>
-                Predictor Columns ({predictorColumns.length}/{INPUT_LIMITS.MAX_PREDICTOR_COLUMNS})
+                Predictor columns ({predictorColumns.length}/{INPUT_LIMITS.MAX_PREDICTOR_COLUMNS})
               </div>
               <div className="wb-chip-grid">
                 {availableColumns.map((col) => {
@@ -567,7 +566,7 @@ export function UploadCustomWorkflow({
                     <button
                       key={`p-${col}`}
                       type="button"
-                      className={`wb-col-chip${selected ? " is-selected" : ""}`}
+                      aria-pressed={selected} className={`wb-col-chip${selected ? " is-selected" : ""}`}
                       onClick={() =>
                         toggleColumn(
                           col,
@@ -597,7 +596,7 @@ export function UploadCustomWorkflow({
             disabled={busy || validationIssue !== null}
             onClick={handleRun}
           >
-            {busy ? "Running Local Discovery..." : "Run Local Discovery"}
+            {busy ? "Finding rules…" : "Find rules"}
           </button>
         </div>
       </div>

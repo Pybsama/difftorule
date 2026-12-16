@@ -34,7 +34,7 @@ CSV ingestion runs `papaparse` with `dynamicTyping: false`. This disables automa
 
 ## Strict key alignment and duplicate quarantine
 
-Row alignment in `packages/core/src/align.ts` enforces a strict invariant of zero silent misalignments.
+The aligner in `packages/core/src/align.ts` matches rows by key. A unique key can still be wrong, so callers need to choose a stable business identifier.
 
 For multi-column keys, `encodeCompositeKey` URL-encodes each part with `encodeURIComponent` and joins parts with `|`. This prevents boundary collisions where `("a|b", "c")` would otherwise match `("a", "b|c")`.
 
@@ -102,7 +102,9 @@ Every proposal from either extractor must pass `verifyExtractionProposal` in `pa
 1. **Schema check.** `parseExtractionProposal` validates required fields and branded IDs.
 2. **Verbatim quote check.** `quotedSpan.trim()` must be non-empty and must appear as an exact substring inside the matched `EvidenceNote.text` for that `businessKey`.
 3. **Multi-note conflict check.** If multiple notes exist for the same `businessKey`, any secondary note from a different `source` or matching conflict patterns (`do not auto-escalate`, `executive sign-off`, `waiver instead`, `hold pending`, `schedule tbd`) forces `verified: false` and records `conflictingEvidenceIds`.
-4. **Quantity conservation check.** When `extractedQuantities` and an expected total (`expectedTotalQuantity` or `ordered_qty` / `gross_amount`) are present, `Math.abs(sum - expectedTotal) <= 1e-6` must hold. Mismatches such as `180 + 90 = 270` against `300` fail verification and escalate to human review.
+4. **Quantity conservation check.** When `extractedQuantities` is nonempty and an expected total (`expectedTotalQuantity` or `ordered_qty` / `gross_amount`) is present, `Math.abs(sum - expectedTotal) <= 1e-6` must hold. Mismatches such as `180 + 90 = 270` against `300` fail verification and escalate to human review.
+
+An empty quantity list bypasses the sum check. A verified quote can still omit an important fact, leaving the rule in effect. The [local comparison](benchmark-report.md#three-arm-model-comparison) reproduces this case.
 
 ## Restricted SQL export parity
 

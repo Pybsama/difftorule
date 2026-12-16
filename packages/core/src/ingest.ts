@@ -35,11 +35,32 @@ function stripBom(csvText: string): string {
   return csvText.startsWith("\uFEFF") ? csvText.slice(1) : csvText;
 }
 
-function parseRawCsvMatrix(csvText: string): readonly (readonly string[])[] {
+// A short or ragged sample can make Papa default to comma and hide a missing field.
+// Prefer a single unquoted separator in the header. Leave mixed headers to Papa.
+function headerDelimiter(text: string): string {
+  let quoted = false;
+  let separator = "";
+  for (const ch of text.trimStart()) {
+    if (ch === '"') quoted = !quoted;
+    if (quoted) continue;
+    if (ch === "\r" || ch === "\n") break;
+    if (",;\t|\x1e\x1f".includes(ch)) {
+      if (separator && separator !== ch) return "";
+      separator = ch;
+    }
+  }
+  return separator;
+}
+
+export function parseRawCsvMatrix(
+  csvText: string,
+  delimiter?: string,
+): readonly (readonly string[])[] {
   const cleaned = stripBom(csvText);
   const parsed = Papa.parse<string[]>(cleaned, {
+    delimiter: delimiter ?? headerDelimiter(cleaned),
     header: false,
-    skipEmptyLines: "greedy",
+    skipEmptyLines: true,
     dynamicTyping: false,
   });
 
@@ -50,7 +71,8 @@ function parseRawCsvMatrix(csvText: string): readonly (readonly string[])[] {
     throw new Error(`CSV parse error${rowContext}: ${first?.message ?? "Unknown parse error"}`);
   }
 
-  return parsed.data.map((row) => row.map((cell) => String(cell)));
+  // Ignore whitespace-only lines, but validate the width of separator-only records.
+  return parsed.data.filter(row => row.length !== 1 || row[0]?.trim() !== "");
 }
 
 function validateHeaders(rawHeaders: readonly string[]): readonly ColumnName[] {

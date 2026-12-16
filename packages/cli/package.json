@@ -1,7 +1,7 @@
 {
   "name": "difftorule",
   "version": "0.1.0",
-  "description": "CLI for DiffToRule: discover recurring rules from spreadsheet diffs, resolve ambiguity with Q(x), apply 3-lane workflows, and export restricted SQL.",
+  "description": "Compare CSV or XLSX files, discover rules behind edits, test them on new data and export recipes or SQL.",
   "license": "MIT",
   "author": "Muhammet Mustafa Cor",
   "homepage": "https://codercor.github.io/difftorule/",

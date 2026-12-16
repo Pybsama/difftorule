@@ -1,0 +1,6 @@
+Planning View;Illustrative demand plan
+Version;BASE
+Key Figure;Demand Quantity
+Material ID;Location ID;2026/01;2026/02;2026/03
+00001001;PL01;120,50;0;135,00
+00001002;PL02;92,00;;98,75

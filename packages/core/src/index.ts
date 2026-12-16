@@ -16,3 +16,4 @@ export * from "./lanes.js";
 export * from "./llm-adapter.js";
 export * from "./evaluate.js";
 export * from "./engine.js";
+export { normalizeSapIbpPlanningView, type SapIbpPlanningViewOptions } from "./sap-ibp.js";

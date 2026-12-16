@@ -592,3 +592,40 @@ describe("ingest & strict alignment adversarial suite", () => {
     expect(diffs[0]?.afterValue).toBe("1000");
   });
 });
+
+describe("European CSV uploads", () => {
+  const parse = (csvText: string) => parseCsvTable({
+    csvText, cycleId: "eu", epistemicTag: "observed",
+  });
+
+  it("preserves IDs, decimal commas, escaped quotes and multiline fields with a BOM", () => {
+    const table = parse('\uFEFF"id";"price, EUR";note\r\n0001;1.234,50;"a; ""b""\r\nc"\r\n0002;0,00;\r\n');
+    expect(table.columns).toEqual(["id", "price, EUR", "note"]);
+    expect(table.rows.map(row => row.cells)).toEqual([
+      { id: "0001", "price, EUR": "1.234,50", note: 'a; "b"\r\nc' },
+      { id: "0002", "price, EUR": "0,00", note: "" },
+    ]);
+  });
+
+  it("rejects short, long and delimiter-only ragged rows even with a one-row sample", () => {
+    for (const row of ["0001", "0001;2,00;extra", ";;"]) {
+      expect(() => parse("\uFEFFid;amount\n" + row)).toThrow(/CSV row 1 .*expected 2/);
+    }
+    expect(() => parse("id;id\n1;2")).toThrow(/Duplicate column/);
+    expect(() => parse('id;note\n1;"broken')).toThrow(/parse error/);
+  });
+
+  it("keeps semicolons in comma-delimited fields and supports tabs", () => {
+    expect(parse('"name;alias",id\nA;B,001').rows[0]?.cells).toEqual({ "name;alias": "A;B", id: "001" });
+    expect(parse("id\tprice\n001\t1,23").rows[0]?.cells).toEqual({ id: "001", price: "1,23" });
+  });
+
+  it("parses linked notes with the same rules and rejects missing fields", () => {
+    const header = "\uFEFFevidence_id;business_key;timestamp;source;text\r\n";
+    const row = "EV-1;0001;2026-03-13T09:15:00Z;email";
+    expect(parseNotesCsv(header + row + ';"a; b, c"')[0]).toMatchObject({
+      businessKey: "0001", text: "a; b, c",
+    });
+    expect(() => parseNotesCsv(header + row)).toThrow(/expected 5/);
+  });
+});

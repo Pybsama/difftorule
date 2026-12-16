@@ -2,7 +2,7 @@
   "name": "difftorule-workspace",
   "version": "0.1.0",
   "private": true,
-  "description": "Learn recurring business decisions from historical spreadsheet diffs, resolve rule ambiguity with surgical questions, and run next-cycle workflows with deterministic code, grounded AI, and human governance.",
+  "description": "Find rules that explain spreadsheet edits, test them on new rows and export the selected logic.",
   "license": "MIT",
   "packageManager": "pnpm@10.26.2",
   "engines": {

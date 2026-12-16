@@ -63,24 +63,24 @@ export function DiffAlignmentPanel({
     return [...trainEvents, ...nextCycleQuarantined];
   }, [alignments, nextCycleQuarantined]);
 
-  const displayedDiffs = filteredDiffs.slice(0, 120);
+  const [limit, setLimit] = useState(120);
+  const displayedDiffs = filteredDiffs.slice(0, limit);
 
   return (
     <section className="wb-panel" aria-labelledby="step1-title">
       <div className="wb-panel-header">
         <div className="wb-panel-title-group">
-          <span className="wb-step-num">01</span>
           <div>
             <h2 id="step1-title" className="wb-panel-title">
-              Diff &amp; Alignment Quarantine
+              Spreadsheet changes
             </h2>
             <p className="wb-panel-subtitle">
               Keyed by <span className="mono">{keyColumns.join(" + ")}</span> with leading zeros
-              preserved; duplicate or missing keys are quarantined, never row-aligned.
+              preserved. Missing and duplicate keys stay separate.
             </p>
           </div>
         </div>
-        <span className="wb-tag wb-tag-measured">Measured Alignment</span>
+
       </div>
 
       <div className="wb-panel-body">
@@ -110,7 +110,7 @@ export function DiffAlignmentPanel({
             <div className="wb-stat-value">{stats.totalQuarantined}</div>
             <div className="wb-stat-meta">
               {stats.totalQuarantined > 0
-                ? "Blocked from silent align"
+                ? "Excluded from matching"
                 : "No duplicate/missing keys"}
             </div>
           </div>
@@ -120,14 +120,14 @@ export function DiffAlignmentPanel({
           <div className="wb-callout wb-callout-lane3">
             <div className="wb-toolbar" style={{ marginBottom: "6px" }}>
               <strong>
-                Quarantined Key Integrity Guard ({allQuarantined.length} group
+                Unmatched keys ({allQuarantined.length} group
                 {allQuarantined.length === 1 ? "" : "s"})
               </strong>
-              <span className="wb-pill wb-pill-block">NEVER SILENTLY ALIGNED BY POSITION</span>
+              <span className="wb-pill wb-pill-block">Blocked</span>
             </div>
             <p style={{ margin: "0 0 8px", color: "var(--ink-secondary)" }}>
               Duplicate or missing business keys cannot be unambiguously matched by row index.
-              DiffToRule quarantines the entire key group and routes it to Lane 3 Human Governance.
+              Review these rows before using the output.
             </p>
             <div className="wb-xray-list">
               {allQuarantined.map((ev, idx) => {
@@ -287,6 +287,7 @@ export function DiffAlignmentPanel({
             </tbody>
           </table>
         </div>
+        {filteredDiffs.length > limit && <button className="wb-btn" onClick={() => setLimit(limit + 120)}>Show more rows</button>}
       </div>
     </section>
   );

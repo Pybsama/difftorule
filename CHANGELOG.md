@@ -2,6 +2,13 @@
 
 All notable changes to DiffToRule are documented in this file.
 
+## Unreleased
+
+- Compare three rules on a calendar of 2018 purchase orders. Inspect disagreements, answer the policy question and review the results on later days.
+- Import semicolon-delimited CSV files, including notes. Decimal commas and leading zeros stay as text.
+- Convert SAP IBP planning views to one row per dimension and period with [the core adapter](packages/core/README.md#european-csv-and-sap-ibp-planning-views).
+- Replay a [local three-arm experiment](docs/benchmark-report.md#three-arm-model-comparison). The live extractor missed a quantity mismatch and a tax hold.
+
 ## [0.1.0] - 2026-12-15
 
 ### Added

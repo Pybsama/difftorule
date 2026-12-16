@@ -30,3 +30,6 @@ jobs:
 
       - name: Test
         run: pnpm test
+
+      - name: Test benchmark runner offline
+        run: node --test scripts/benchmark.test.mjs

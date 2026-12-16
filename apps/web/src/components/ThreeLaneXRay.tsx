@@ -23,6 +23,7 @@ interface ThreeLaneXRayProps {
   readonly notes: readonly EvidenceNote[];
   readonly targetStates: Readonly<Record<string, TargetInteractiveState>>;
   readonly blockedCells: readonly OperatorBlockDecision[];
+  readonly custom: boolean;
   readonly extractorMode: ExtractorMode;
   readonly liveConfig: LiveLlmSettings;
   readonly onChangeLiveConfig: (next: LiveLlmSettings) => void;
@@ -98,6 +99,7 @@ export function ThreeLaneXRay({
   notes,
   targetStates,
   blockedCells,
+  custom,
   extractorMode,
   liveConfig,
   onChangeLiveConfig,
@@ -170,7 +172,8 @@ export function ThreeLaneXRay({
     });
   }, [filterMode, notesByKey, rowGroups]);
 
-  const visibleGroups = filteredGroups.slice(0, 40);
+  const [limit, setLimit] = useState(40);
+  const visibleGroups = filteredGroups.slice(0, limit);
   const totalLane2Tokens =
     execution.tokenTotals.lane2InputTokens + execution.tokenTotals.lane2OutputTokens;
 
@@ -178,15 +181,12 @@ export function ThreeLaneXRay({
     <section className="wb-panel" aria-labelledby="step3-title">
       <div className="wb-panel-header">
         <div className="wb-panel-title-group">
-          <span className="wb-step-num">03</span>
           <div>
             <h2 id="step3-title" className="wb-panel-title">
-              3-Lane Operating Model X-Ray &amp; Permission Gate
+              Cell decisions
             </h2>
             <p className="wb-panel-subtitle">
-              Cycle <span className="mono">{execution.cycleId}</span> · Every cell routes through
-              Deterministic Code, Evidence-Grounded AI, or Human Governance. AI proposals never
-              self-approve.
+              Cycle <span className="mono">{execution.cycleId}</span> · Inspect the proposed value and the reason for each decision.
             </p>
           </div>
         </div>
@@ -196,7 +196,7 @@ export function ThreeLaneXRay({
               extractorMode === "live_llm" ? "wb-tag-live" : "wb-tag-recorded"
             }`}
           >
-            {extractorMode === "live_llm" ? "Live Model" : "Recorded Example"}
+            {extractorMode === "live_llm" ? "Live model" : extractorMode === "recorded" ? "Recorded extraction" : "No model"}
           </span>
           {notes.length > 0 && (
             <button
@@ -204,7 +204,7 @@ export function ThreeLaneXRay({
               className="wb-btn wb-btn-sm"
               onClick={() => setDrawerOpen((prev) => !prev)}
             >
-              {drawerOpen ? "Hide Live Model Drawer" : "Run with Live Model (BYO Key)"}
+              {drawerOpen ? "Close settings" : "Model settings"}
             </button>
           )}
         </div>
@@ -213,24 +213,24 @@ export function ThreeLaneXRay({
       <div className="wb-panel-body">
         <div className="wb-stat-strip">
           <div className="wb-stat-card lane1">
-            <div className="wb-stat-label">Lane 1 · Deterministic</div>
+            <div className="wb-stat-label">Rules</div>
             <div className="wb-stat-value">{execution.laneCounts.lane1Deterministic}</div>
             <div className="wb-stat-meta mono">0 tokens · $0.00</div>
           </div>
           <div className="wb-stat-card lane2">
-            <div className="wb-stat-label">Lane 2 · Grounded AI</div>
+            <div className="wb-stat-label">Note extraction</div>
             <div className="wb-stat-value">{execution.laneCounts.lane2AiGrounded}</div>
             <div className="wb-stat-meta mono">
-              {totalLane2Tokens} tokens · {formatUsd(execution.tokenTotals.lane2EstimatedUsd)}
+              {extractorMode === "recorded" ? "Simulated usage" : "Estimated cost"} · {totalLane2Tokens} tokens · {formatUsd(execution.tokenTotals.lane2EstimatedUsd)}
             </div>
           </div>
           <div className="wb-stat-card lane3">
-            <div className="wb-stat-label">Lane 3 · Human Gov</div>
+            <div className="wb-stat-label">Manual review</div>
             <div className="wb-stat-value">{execution.laneCounts.lane3Human}</div>
             <div className="wb-stat-meta mono">0 tokens · Escalated / Blocked</div>
           </div>
           <div className="wb-stat-card allow">
-            <div className="wb-stat-label">Permission Gate</div>
+            <div className="wb-stat-label">Decisions</div>
             <div className="wb-stat-value">
               {effectivePermissionCounts.allow} / {effectivePermissionCounts.review} /{" "}
               {effectivePermissionCounts.block}
@@ -242,7 +242,7 @@ export function ThreeLaneXRay({
         <div className="wb-callout">
           <div className="wb-toolbar">
             <strong style={{ fontSize: "12.5px" }}>
-              Policy Auto-Apply Governance (Per Target Column)
+              Apply automatically
             </strong>
             <div className="wb-toolbar-group">
               {recipe.columnPolicies.map((policy) => {
@@ -282,10 +282,9 @@ export function ThreeLaneXRay({
           <div className="wb-drawer">
             <div className="wb-toolbar">
               <div>
-                <strong>Bring Your Own OpenAI-Compatible Endpoint</strong>
+                <strong>OpenAI-compatible endpoint</strong>
                 <div style={{ fontSize: "12px", color: "var(--ink-secondary)" }}>
-                  Kept strictly in React memory for this session. Never persisted to{" "}
-                  <span className="mono">localStorage</span> and never called automatically.
+                  Running a model sends matching rows and notes to this endpoint. While live mode is active, changes to rules and approvals can send them again. The key stays in memory for this page session.
                 </div>
               </div>
               <div className="wb-toolbar-group">
@@ -295,7 +294,7 @@ export function ThreeLaneXRay({
                     className="wb-btn wb-btn-sm"
                     onClick={onUseRecordedModel}
                   >
-                    Revert to Recorded Example
+                    {custom ? "Disable model" : "Use recorded extraction"}
                   </button>
                 )}
                 <button
@@ -308,7 +307,7 @@ export function ThreeLaneXRay({
                   }
                   onClick={onRunLiveModel}
                 >
-                  Run Live Model
+                  Run live model
                 </button>
               </div>
             </div>
@@ -371,14 +370,14 @@ export function ThreeLaneXRay({
               className={`wb-btn wb-btn-sm${filterMode === "all" ? " wb-btn-primary" : ""}`}
               onClick={() => setFilterMode("all")}
             >
-              All Rows ({rowGroups.length})
+              All keys ({rowGroups.length})
             </button>
             <button
               type="button"
               className={`wb-btn wb-btn-sm${filterMode === "attention" ? " wb-btn-primary" : ""}`}
               onClick={() => setFilterMode("attention")}
             >
-              REVIEW / BLOCK Only (
+              Needs attention (
               {rowGroups.filter((g) => g.traces.some((t) => t.permission !== "ALLOW")).length})
             </button>
             {notes.length > 0 && (
@@ -387,17 +386,19 @@ export function ThreeLaneXRay({
                 className={`wb-btn wb-btn-sm${filterMode === "notes" ? " wb-btn-primary" : ""}`}
                 onClick={() => setFilterMode("notes")}
               >
-                With Evidence Notes (
+                With notes (
                 {rowGroups.filter((g) => (notesByKey.get(g.key)?.length ?? 0) > 0).length})
               </button>
             )}
           </div>
           <span className="wb-pill wb-pill-neutral">
-            Showing {visibleGroups.length} / {filteredGroups.length} rows
+            Showing {visibleGroups.length} of {filteredGroups.length} keys
           </span>
         </div>
 
+        {extractorMode === "live_llm" && <p className="wb-callout wb-callout-lane2">Check every note before export. A model can return an empty extraction and leave a rule active even when a note mentions a hold or a shortfall.</p>}
         <div className="wb-xray-list">
+          {filteredGroups.length === 0 && <p>No keys match this filter.</p>}
           {visibleGroups.map((group) => {
             const rowNotes = notesByKey.get(group.key) ?? [];
             const hasBlock = group.traces.some(
@@ -458,7 +459,7 @@ export function ThreeLaneXRay({
                 )}
 
                 <div className="wb-trace-grid">
-                  {group.traces.map((trace) => {
+                  {group.traces.map((trace, index) => {
                     const opBlocked =
                       trace.permission === "REVIEW" &&
                       isCellBlocked(
@@ -475,7 +476,7 @@ export function ThreeLaneXRay({
                       trace.beforeValue;
 
                     return (
-                      <div key={`${group.key}-${trace.targetColumn}`} className="wb-trace-item">
+                      <div key={`${index}-${trace.targetColumn}`} className="wb-trace-item">
                         <div className="wb-toolbar">
                           <span className="mono" style={{ fontWeight: 600 }}>
                             {trace.targetColumn}
@@ -556,6 +557,7 @@ export function ThreeLaneXRay({
             );
           })}
         </div>
+        {filteredGroups.length > limit && <button className="wb-btn" onClick={() => setLimit(limit + 40)}>Show more keys</button>}
       </div>
     </section>
   );
