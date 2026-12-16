@@ -31,6 +31,14 @@ Requires Node.js `>=20.0.0`.
 - `difftorule apply --recipe recipe.json --input next_raw.xlsx --notes notes.csv --out next_updated.xlsx --report audit_report.json` runs the 3-lane workflow and permission gate (`ALLOW`, `REVIEW`, `BLOCK`).
 - `difftorule export-sql --recipe recipe.json --table raw_orders --out model.sql` exports ANSI/Postgres CTE SQL for `lane1_deterministic` policies without `abstain` fallbacks.
 
+## Discovery report for pull requests
+
+```bash
+difftorule discover --before raw.csv --after final.csv --keys po_line_id --targets status --markdown > discovery.md
+```
+
+Each target gets a table of candidate groups, the unanimity rate, single-row flip sensitivities and the top Q(x) question when available. Review the row keys and labels before sharing. `--out recipe.json` still writes the recipe as JSON. Choose either `--markdown` or `--json` for stdout.
+
 ## Links
 
 - GitHub repository: [https://github.com/codercor/difftorule](https://github.com/codercor/difftorule)

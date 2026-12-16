@@ -5,7 +5,7 @@ import {
   runDiscoveryPipeline,
   type ApprovedColumnPolicy,
 } from "difftorule-core";
-import { formatTargetDiscoverySummary } from "../format.js";
+import { formatTargetDiscoveryMarkdown, formatTargetDiscoverySummary } from "../format.js";
 import {
   deriveCycleIdFromPath,
   deriveRecipeIdFromText,
@@ -86,6 +86,12 @@ export async function runDiscoverCommand(rawOptions: unknown): Promise<void> {
 
   if (opts.out !== undefined) {
     await writeJsonFile(opts.out, recipe);
+  }
+
+  if (opts.markdown) {
+    const sections = discovery.orderedReports.map(formatTargetDiscoveryMarkdown);
+    process.stdout.write(`## Rule discovery (${discovery.pairs.length} matched pairs)\n\n${sections.join("\n\n")}\n`);
+    return;
   }
 
   const payload = {
