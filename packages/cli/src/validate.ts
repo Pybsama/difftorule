@@ -88,12 +88,18 @@ export interface DiscoverOptions {
   readonly out?: string;
   readonly recipeId?: string;
   readonly cycleId?: string;
+  readonly markdown: boolean;
   readonly approve: boolean;
   readonly json: boolean;
 }
 
 export function parseDiscoverOptions(raw: unknown): DiscoverOptions {
   const obj = asObject(raw, "discover options");
+  const markdown = readBoolean(obj, "markdown", false);
+  const json = readBoolean(obj, "json", false);
+  if (markdown && json) {
+    throw new Error("Choose either --markdown or --json for discovery output.");
+  }
   const predictors = readOptionalString(obj, "predictors");
   const sheet = readOptionalString(obj, "sheet");
   const out = readOptionalString(obj, "out");
@@ -110,7 +116,8 @@ export function parseDiscoverOptions(raw: unknown): DiscoverOptions {
     ...(recipeId !== undefined ? { recipeId } : {}),
     ...(cycleId !== undefined ? { cycleId } : {}),
     approve: readBoolean(obj, "approve", false),
-    json: readBoolean(obj, "json", false),
+    markdown,
+    json,
   };
 }
 

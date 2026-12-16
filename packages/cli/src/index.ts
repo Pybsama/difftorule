@@ -43,6 +43,7 @@ program
   .option("--recipe-id <id>", "Recipe identifier for the generated manifest")
   .option("--cycle-id <id>", "Cycle identifier for the training pair")
   .option("--approve", "Approve auto-apply on discovered Lane 1 policies", false)
+  .option("--markdown", "Print discovery and Q(x) tables in Markdown", false)
   .option("--json", "Emit structured JSON output", false)
   .action(async (options: unknown) => {
     await runDiscoverCommand(options);

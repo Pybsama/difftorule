@@ -182,6 +182,40 @@ describe("difftorule E2E", () => {
     expect(Reflect.get(financeNext, "label")).toBe("[recorded]");
   });
 
+  it("discover --markdown prints Q(x), groups and flips without changing the JSON recipe", async () => {
+    const jan = FIXTURE_PACKS.bpi2019.trainCycles[0];
+    if (!jan) throw new Error("Missing January training cycle");
+    const raw = path.join(tmpDir, "before.csv");
+    const final = path.join(tmpDir, "after.csv");
+    const out = path.join(tmpDir, "draft.json");
+    await writeFile(raw, jan.rawCsv);
+    await writeFile(final, jan.finalCsv);
+    const result = await runCli([
+      "discover", "--before", raw, "--after", final, "--keys", "date",
+      "--targets", "high_volume_flag", "--cycle-id", "jan|a\nb", "--out", out, "--markdown",
+    ]);
+    expect(result.exitCode).toBe(0);
+    expect(result.stdout).toContain("### Target: high_volume_flag");
+    expect(result.stdout).toContain("| 2 | 3 | 96.8% |");
+    expect(result.stdout).toContain('| 1 | IF goods_received >= 1 THEN "FLAG" ELSE "NORMAL" | 0/31 |');
+    expect(result.stdout).toContain("| Q(x) | Source | Q-score |");
+    expect(result.stdout).toContain('what should "high_volume_flag" be? | counterfactual | 2 |');
+    expect(result.stdout).toContain("| jan\\|a<br>b:2018-01-02 | NORMAL → FLAG | 3 → 9 | Yes |");
+    const recipe = parseFrozenRecipe(JSON.parse(await readFile(out, "utf8")));
+    expect(recipe.columnPolicies[0]?.humanApprovedAutoApply).toBe(false);
+  });
+
+  it("rejects conflicting discovery formats before writing a recipe", async () => {
+    const out = path.join(tmpDir, "conflict.json");
+    const result = await runCli([
+      "discover", "--before", "before.csv", "--after", "after.csv", "--keys", "id",
+      "--targets", "label", "--json", "--markdown", "--out", out,
+    ]);
+    expect(result.exitCode).not.toBe(0);
+    expect(result.stderr).toContain("either --markdown or --json");
+    await expect(readFile(out)).rejects.toMatchObject({ code: "ENOENT" });
+  });
+
   it("runs discover -> clarify -> export-sql -> eval -> apply end-to-end on temporary .csv files", async () => {
     const workDir = path.join(tmpDir, "csv-e2e");
     await mkdir(workDir, { recursive: true });

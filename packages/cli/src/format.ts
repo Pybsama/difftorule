@@ -87,6 +87,71 @@ export function formatTargetDiscoverySummary(report: TargetSynthesisReport): str
   return lines.join("\n");
 }
 
+// Keep spreadsheet text in one Markdown cell, even for composite keys and multiline labels.
+function markdownCell(value: string): string {
+  return value
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replace(/[\\|`*\[\]~]/g, "\\$&")
+    .replace(/\r\n?|\n/g, "<br>");
+}
+
+function markdownTable(headers: string[], rows: string[][]): string {
+  const line = (cells: string[]) => `| ${cells.map(markdownCell).join(" | ")} |`;
+  return [line(headers), line(headers.map(() => "---")), ...rows.map(line)].join("\n");
+}
+
+export function formatTargetDiscoveryMarkdown(report: TargetSynthesisReport): string {
+  const sections = [
+    `### Target: ${markdownCell(report.targetColumn)}`,
+    markdownTable(
+      ["Equivalence groups", "Perfect rules", "Unanimity (unanimityAgreementRate)"],
+      [[String(report.equivalenceGroups.length), String(report.perfectRulesCount), formatPct(report.unanimityAgreementRate)]],
+    ),
+  ];
+  if (report.searchTruncated) {
+    sections.push(`**Search truncated:** ${markdownCell(report.truncationReasons.join("; "))}`);
+  }
+
+  const question = report.recommendedQuestion;
+  sections.push(
+    question === null
+      ? "**Q(x):** No question recommended."
+      : markdownTable(
+          ["Q(x)", "Source", "Q-score"],
+          [[question.promptText, question.source, String(question.qScore)]],
+        ),
+  );
+
+  if (report.equivalenceGroups.length > 0) {
+    sections.push(markdownTable(
+      ["Group", "Representative formula", "Errors", "Complexity", "Members"],
+      report.equivalenceGroups.map((group, index) => [
+        String(index + 1),
+        group.representative.readableFormula,
+        `${group.trainErrors}/${group.trainTotal}`,
+        String(group.representative.complexity),
+        String(group.members.length),
+      ]),
+    ));
+  }
+
+  if (report.flipSensitivities.length > 0) {
+    sections.push(markdownTable(
+      ["Cycle:Key", "Label flip", "Perfect rules", "Best ejected"],
+      report.flipSensitivities.map((flip) => [
+        `${flip.cycleId}:${flip.key}`,
+        `${flip.originalValue} → ${flip.flippedValue}`,
+        `${flip.previousPerfectCount} → ${flip.flippedPerfectCount}`,
+        flip.trueRuleEjectedToNearOptimal ? "Yes" : "No",
+      ]),
+    ));
+  } else {
+    sections.push("No single-row flip sensitivities reported.");
+  }
+  return sections.join("\n\n");
+}
+
 export function formatHoldoutReport(report: HoldoutMetricsReport): string {
   const lines: string[] = [];
   lines.push(`Holdout Evaluation (recipe: ${report.recipeId})`);
